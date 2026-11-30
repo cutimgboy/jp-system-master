@@ -1,0 +1,1420 @@
+{
+  "nav": {
+    "home": "Home",
+    "trading": "Trading",
+    "markets": "Mercado",
+    "leaderboard": "Leaderboard",
+    "learn": "Matuto",
+    "aboutUs": "Tungkol sa Amin",
+    "activity": "Promo",
+    "login": "Mag-log In",
+    "demoTrading": "Demo Trading",
+    "openPlatform": "Buksan ang Platform",
+    "tradingDropdown": {
+      "binaryOptions": "Binary Options Trading",
+      "platform": "Trading Platform",
+      "tools": "Mga Gamit sa Trading"
+    },
+    "marketsDropdown": {
+      "forex": "Forex",
+      "indices": "Mga Indeks",
+      "commodities": "Mga Komodidad",
+      "crypto": "Cryptocurrency",
+      "stocks": "Mga Aksyon"
+    },
+    "learnDropdown": {
+      "beginners": "Bagong Trader",
+      "advanced": "Advanced na Trader"
+    },
+    "aboutDropdown": {
+      "aboutUs": "Tungkol sa Amin",
+      "getHelp": "Humingi ng Tulong"
+    },
+    "qrModal": {
+      "title": "I-scan para Mag-login sa Mobile",
+      "subtitle": "Global Popular Asset Investment Platform"
+    },
+    "search": "Maghanap"
+  },
+  "languageSwitcher": {
+    "title": "Pumili ng Wika",
+    "en": "English",
+    "zh-Hans": "简体中文",
+    "zh-Hant": "繁體中文",
+    "vi": "Tiếng Việt",
+    "th": "ไทย",
+    "id": "Bahasa Indonesia",
+    "ms": "Bahasa Melayu",
+    "fil": "Filipino",
+    "ko": "한국어",
+    "es": "Español",
+    "ar": "العربية",
+    "pt": "Português",
+    "tr": "Türkçe",
+    "ru": "Русский",
+    "hi": "हिन्दी",
+    "ja": "日本語",
+    "bn": "বাংলা",
+    "ur": "اردو"
+  },
+  "home": {
+    "hero": {
+      "title": "Mag-trade Agad, Sakupin ang Pagkakataon sa Pandaigdigang Mercado",
+      "subtitle": "Maranasan ang pagiging simple ng binary options trading na may mapagkumpitensyang kita at user-friendly na platform",
+      "cta": "Mag-sign Up",
+      "demoCta": "Subukan ang Demo Trading",
+      "fallingTitle": "Global Assets sa Iyong Kamay",
+      "fallingSubtitle": "30+ top-tier na assets, sa isang screen"
+    },
+    "whyChooseUs": {
+      "title": "Bakit Piliin ang JPM Trading?",
+      "features": [
+        {
+          "title": "Pinakamataas na Payout sa Industriya +92%",
+          "desc": "Hanggang 92% na payout ratio, nangungunang antas sa industriya, pinakamalaki ang halaga ng bawat kalakalan"
+        },
+        {
+          "title": "Mababang Panimulang Puhunan",
+          "desc": "Magsimula sa $1 lamang, simulan ang iyong paglalakbay sa kita nang walang presyon"
+        },
+        {
+          "title": "Flexible na Oras ng Trading",
+          "desc": "Expiry time na kasing iikli ng 30 segundo, flexible na pagpili sa loob ng 5 minuto, makuha ang bawat pagbabago ng merkado"
+        },
+        {
+          "title": "Intuitibong Platform sa Trading",
+          "desc": "Simpleng operasyon, one-click trading, ang baguhan ay maaaring magsimula agad"
+        },
+        {
+          "title": "0 Bayarin sa Trading",
+          "desc": "Anuman ang instrumento o dalas, palaging 0 komisyon, lahat ng kita ay sa iyo"
+        },
+        {
+          "title": "Seguridad ng Pondo, Global na Pagsunod",
+          "desc": "Hiwalay na pag-iingat ng pondo, mahigpit na pagsunod sa maraming regulasyong internasyonal, nagtatayo ng seguridad na antas-bangko"
+        },
+        {
+          "title": "Propesyonal na Suporta 24/7",
+          "desc": "Propesyonal na team na online buong araw, laging tumutugon, trading na walang alalahanin"
+        },
+        {
+          "title": "Mga Global na Mainit na Asset, Isang Screen",
+          "desc": "Ginto, Bitcoin, Nasdaq at marami pang nangungunang global na asset, mga pagkakataon sa isang screen"
+        },
+        {
+          "title": "Zero-Latency na Order, Makuha ang Bawat Segundo",
+          "desc": "Millisecond matching engine, zero-latency na pagpapatupad ng order, tumpak na pag-lock sa instant na paggalaw ng merkado"
+        }
+      ]
+    },
+    "reviews": {
+      "title": "Mga Review at Rating ng User",
+      "verified": "Naberipika",
+      "items": [
+        {
+          "date": "2025-06-15",
+          "rating": 5,
+          "country": "Tsina",
+          "flag": "🇨🇳",
+          "text": "Tatlong buwan na, mabilis ang order execution, flexible ang expiry. 30 segundo hanggang 5 minuto pwede piliin, bagay sa quick trades. Mabilis din ang withdrawal.",
+          "author": "T*********"
+        },
+        {
+          "date": "2025-06-02",
+          "rating": 5,
+          "country": "Singapore",
+          "flag": "🇸🇬",
+          "text": "Subukan ilang platform, talagang mataas ang payout ng JPM, totoo ang 92%. Malinis ang interface walang ads, smooth gamitin, beginner-friendly.",
+          "author": "L******"
+        },
+        {
+          "date": "2025-05-21",
+          "rating": 5,
+          "country": "Hapon",
+          "flag": "🇯🇵",
+          "text": "Mabilis ang execution, malinaw ang charts. Tatlong buwan na nagtttrade ng gold at BTC, walang issue ang withdrawal. Mabilis mag-reply ang support.",
+          "author": "Y****"
+        },
+        {
+          "date": "2025-05-08",
+          "rating": 4,
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "text": "Mula sa $1, walang pressure. Tatlong linggo may maliit na profit. Sana mas maraming currency pairs, pero overall satisfied.",
+          "author": "M******"
+        },
+        {
+          "date": "2025-04-27",
+          "rating": 5,
+          "country": "Rusya",
+          "flag": "🇷🇺",
+          "text": "Stable ang platform kahit malakas ang volatility. Paborito ko ang zero fees, kung magkano ang kinita ay iyon ang mapupunta sayo. 2 oras ang withdrawal.",
+          "author": "A*****"
+        },
+        {
+          "date": "2025-04-15",
+          "rating": 5,
+          "country": "USA",
+          "flag": "🇺🇸",
+          "text": "Dalawang taon na sa options, pinakamalinis ang interface ng JPM. Zero-latency orders walang slippage, demo account nakatulong sa strategy testing.",
+          "author": "J****"
+        },
+        {
+          "date": "2025-04-03",
+          "rating": 5,
+          "country": "UAE",
+          "flag": "🇦🇪",
+          "text": "Mula sa demo isang linggo, tapos real account. Mabilis pumasok ang profit, 24/7 ang support. Maganda para sa mga bago.",
+          "author": "K***"
+        },
+        {
+          "date": "2025-03-22",
+          "rating": 5,
+          "country": "Vietnam",
+          "flag": "🇻🇳",
+          "text": "Malinis ang interface, malinaw ang order flow. Gusto ko ang no-fee feature, akin lahat ang profit. Tatlong araw ang unang withdrawal, reliable.",
+          "author": "N******"
+        },
+        {
+          "date": "2025-03-10",
+          "rating": 5,
+          "country": "Korea",
+          "flag": "🇰🇷",
+          "text": "Talagang maganda ang zero fees. Mula $1 hanggang daan-daang dolyar. May mobile app, pwede magtrade habang nagco-commute. Nairekomenda ko na.",
+          "author": "P***"
+        },
+        {
+          "date": "2025-02-26",
+          "rating": 4,
+          "country": "Indonesia",
+          "flag": "🇮🇩",
+          "text": "Sa $5 pwede na magtrade, tama ang direction 90%+ ang payout. Medyo satisfied, minsan mabagal sa weak signal. Sana maayos.",
+          "author": "S******"
+        },
+        {
+          "date": "2025-02-14",
+          "rating": 5,
+          "country": "Pilipinas",
+          "flag": "🇵🇭",
+          "text": "User-friendly para sa bago at pro. Madaling basahin ang charts, mabilis ang execution. Kumpara sa iba, mas mataas ang payout.",
+          "author": "R****"
+        },
+        {
+          "date": "2025-02-01",
+          "rating": 5,
+          "country": "Thailand",
+          "flag": "🇹🇭",
+          "text": "Malinis ang platform, walang abala na ads. Totoong profitable, ilang oras ang withdrawal. Maraming assets — gold, bitcoin, forex.",
+          "author": "C***"
+        },
+        {
+          "date": "2025-01-20",
+          "rating": 5,
+          "country": "Espanya",
+          "flag": "🇪🇸",
+          "text": "Matagal na naghanap ng reliable na binary options platform. JPM delivers: mabilis, transparent, magandang support. 92% ay top sa industriya.",
+          "author": "D******"
+        },
+        {
+          "date": "2025-01-08",
+          "rating": 5,
+          "country": "Malaysia",
+          "flag": "🇲🇾",
+          "text": "Subukan maraming platform, ito ang pinaka-solid. Walang komisyon, mataas ang return, minimal fees. Maganda para sa mga bago.",
+          "author": "G***"
+        },
+        {
+          "date": "2024-12-25",
+          "rating": 4,
+          "country": "UK",
+          "flag": "🇬🇧",
+          "text": "Solid platform. Mabilis ang execution, decent ang coverage. Sana magdagdag ng indices. 24 oras ang withdrawal, walang problema.",
+          "author": "E****"
+        },
+        {
+          "date": "2024-12-11",
+          "rating": 5,
+          "country": "India",
+          "flag": "🇮🇳",
+          "text": "Mula $1, ngayon $500 per position. Matulungin ang learning center sa mga bago. 3 oras ang unang withdrawal, maganda ang serbisyo.",
+          "author": "H***"
+        }
+      ]
+    },
+    "forPros": {
+      "title": "Para sa Propesyonal na Trader",
+      "subtitle": "High-performance na trading experience para sa advanced na investor",
+      "features": [
+        {
+          "title": "Mataas na Payout Ratio",
+          "desc": "Hanggang 90%+ na kita sa matagumpay na trade",
+          "detail": "Industry-leading na payout, auto-settle sa expiry, real-time credit, bawat tumpak na taya ay sagana ang gantimpala."
+        },
+        {
+          "title": "Flexible na Oras ng Pag-expire",
+          "desc": "I-customize ang iyong trading cycle",
+          "detail": "Maraming timeframe mula 30 segundo hanggang ilang oras, kayang scalping, swing, o medium/long strategy nang flexible."
+        },
+        {
+          "title": "Suporta 24/7",
+          "desc": "Dedikadong account manager",
+          "detail": "Senior account manager sa 1-on-1 service, mabilis na VIP channel response, personalized na strategy advice at market insights."
+        },
+        {
+          "title": "Libreng demo trading",
+          "desc": "Kunin ang $50,000 demo funds",
+          "detail": "Makakuha agad ng $50,000 demo funds sa pag-sign up, praktisihin ang buong daloy ng trading at subukan ang mga estratehiya nang walang risk bago mag-live"
+        }
+      ]
+    },
+    "ourMarkets": {
+      "title": "Aming Mercado",
+      "browseAll": "Tignan Lahat ng Mercado",
+      "categories": {
+        "all": "Lahat",
+        "forex": "Forex",
+        "indices": "Mga Indeks",
+        "commodities": "Mga Komodidad",
+        "crypto": "Cryptocurrency",
+        "stocks": "Mga Aksyon"
+      },
+      "sort": {
+        "mostTraded": "Pinakamaraming Trade",
+        "topGainers": "Pinakamalaking Taas",
+        "topLosers": "Pinakamalaking Baba",
+        "mostVolatile": "Pinakavolatile"
+      },
+      "viewMore": "Tingnan lahat ng instrumento"
+    },
+    "forBeginners": {
+      "title": "Para sa Bagong Trader",
+      "subtitle": "Onboarding experience na disenyado para sa first-time investors",
+      "features": [
+        {
+          "title": "Intuitibong Demo Account",
+          "desc": "Magsanay nang walang panganib",
+          "detail": "Real-time na market data at virtual funds sa fully simulated environment para sa strategy practice na worry-free."
+        },
+        {
+          "title": "Komprehensibong Edukasyon",
+          "desc": "Mula baguhan hanggang eksperto",
+          "detail": "Mga video course, illustrated tutorials, at market analysis na gabay sa bawat hakbang para masterin ang binary options."
+        },
+        {
+          "title": "Dedikadong Suporta 24/7",
+          "desc": "Sagot kailanman mo kailangan",
+          "detail": "Multilingual support team online 24/7 may 1-on-1 expert guidance, walang tanong na walang sagot."
+        },
+        {
+          "title": "Flexible na Halaga ng Pamumuhunan",
+          "desc": "Magsimula mula sa $1 lamang",
+          "detail": "Mababang barrier para pumasok sa global market, maraming tier para makahanap ng tamang ritmo ang bawat investor."
+        }
+      ],
+      "cta": "Mag-sign Up",
+      "ctaTitle": "Handa na bang simulan ang iyong trading journey?",
+      "ctaSubtitle": "Libreng mag-sign up — $50,000 demo funds at totoong trading mula $1, kahit kailan at saan",
+      "ctaNote": "Libreng demo funds sa pag-sign up, walang kinakailangang credit card"
+    },
+    "globalTraders": {
+      "badge": "Global Trader Community · Online",
+      "title": "Mag-invest Globally kasama ang 3,000,000 Traders",
+      "subtitle": "Saklaw ang 180+ bansa at rehiyon, nagbabahaginan ng market insights, trading strategies, at profitable moments. Bawat trader ay kasama mo sa investment journey.",
+      "cta": "Sumali Na",
+      "stats": [
+        {
+          "value": "3M+",
+          "label": "Aktibong Traders"
+        },
+        {
+          "value": "180+",
+          "label": "Bansa"
+        },
+        {
+          "value": "$50B+",
+          "label": "Kabuuang Volume"
+        }
+      ],
+      "traders": [
+        {
+          "name": "Alex Chen",
+          "country": "Singapore",
+          "flag": "🇸🇬",
+          "pnl": "+92%"
+        },
+        {
+          "name": "Maria Silva",
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "pnl": "+87%"
+        },
+        {
+          "name": "Yuki Tanaka",
+          "country": "Japan",
+          "flag": "🇯🇵",
+          "pnl": "+91%"
+        },
+        {
+          "name": "Mohammed Ali",
+          "country": "UAE",
+          "flag": "🇦🇪",
+          "pnl": "+85%"
+        },
+        {
+          "name": "Olga Petrov",
+          "country": "Russia",
+          "flag": "🇷🇺",
+          "pnl": "+89%"
+        },
+        {
+          "name": "Sarah Johnson",
+          "country": "USA",
+          "flag": "🇺🇸",
+          "pnl": "+90%"
+        }
+      ]
+    },
+    "threeSteps": {
+      "title": "Tatlong Hakbang para Magsimula",
+      "subtitle": "Mabilis na account opening, 30 segundo para magsimula",
+      "steps": [
+        {
+          "title": "Magparehistro ng Account",
+          "subtitle": "30 segundo ang pagrehistro",
+          "desc": "Punan ang impormasyon, i-verify ang email para i-activate. Online lahat, walang paghihintay."
+        },
+        {
+          "title": "Magdeposito",
+          "subtitle": "Mula $1 lang",
+          "desc": "Suporta sa bank cards, e-wallets, crypto. Walang fees, instant."
+        },
+        {
+          "title": "Magsimulang Magtrade",
+          "subtitle": "300+ popular global assets",
+          "desc": "Pumili ng asset at direksyon, one-click order. Auto-settle, real-time payout."
+        }
+      ]
+    }
+  },
+  "trading": {
+    "hero": {
+      "title": "Mag-trade ng Binary Options sa Daan-daang Mercado sa Pamamagitan ng Award-Winning Platform Namin",
+      "cta": "Gumawa ng Account",
+      "demoCta": "Subukan ang Demo Account"
+    },
+    "whyTrade": {
+      "title": "Bakit Mag-trade ng Binary Options sa JPM Trading?",
+      "subtitle": "Anim na core advantages na bantay sa bawat trade mo",
+      "features": [
+        {
+          "title": "Simple at Transparent",
+          "desc": "Hulaan lang ang taaas o baba",
+          "detail": "Walang complex indicators — isang click para call/put, malinaw na P&L, ibalik ang trading sa simpleng essence."
+        },
+        {
+          "title": "Madaling Gamitin na Platform",
+          "desc": "One-click trading",
+          "detail": "Intuitive na interface, smooth, beginner-friendly, buong features walang download — gamitin agad."
+        },
+        {
+          "title": "Propesyonal na Suporta",
+          "desc": "Tulong ng eksperto 24/7",
+          "detail": "Senior analyst team online 24/7, sumasagot sa market analysis at strategy, kasama mo sa bawat hakbang."
+        },
+        {
+          "title": "Mabilis na Deposit at Withdrawal",
+          "desc": "Maraming paraan ng pagbabayad",
+          "detail": "Bank cards, e-wallets, crypto, atbp — walang fees, instant, palaging flexible ang pondo."
+        },
+        {
+          "title": "Mabilis na Execution",
+          "desc": "Millisecond na trade execution",
+          "detail": "Industry-leading order speed, real-time price sync, walang slippage — bawat desisyon tama sa target."
+        },
+        {
+          "title": "Bilyon sa Volume",
+          "desc": "Higit sa bilyon ang natrade ng mga klien",
+          "detail": "Pinagkakatiwalaan ng milyun-milyong trader sa buong mundo, malalim na liquidity sigurado ang stable order fills — scale na patunay ng lakas."
+        }
+      ]
+    },
+    "platforms": {
+      "title": "Mag-trade sa Iba't Ibang Platform, sa Iyong Paraan",
+      "web": {
+        "title": "Web Platform",
+        "desc": "Mag-trade direkta sa browser, walang kailangang i-download",
+        "link": "Matuto Pa",
+        "comingSoon": "Coming Soon, Abangan"
+      },
+      "mobile": {
+        "title": "Mobile App",
+        "desc": "Mag-trade kahit saan, kahit kailan",
+        "link": "Matuto Pa"
+      }
+    },
+    "benefits": {
+      "title": "Mga Benepisyo ng Pagbubukas ng JPMTrading Account",
+      "subtitle": "Lahat ng kakayahan ng app: demo funds, mataas na payout, mga kampanya at mabilis na withdrawal, nagpoprotekta sa iyong trading",
+      "features": [
+        {
+          "title": "Libreng demo trading",
+          "desc": "Kunin ang libreng $50,000 demo funds, kilalanin ang platform at subukan ang mga estratehiya nang walang risk"
+        },
+        {
+          "title": "Hanggang 92% na payout",
+          "desc": "Industry-leading na payout rate, tamang hula ay may malaking balik"
+        },
+        {
+          "title": "Mga kampanya at companion tasks",
+          "desc": "Limang kampanya mula baguhan hanggang advanced pati ang weekly board prizes, tuloy-tuloy na rewards"
+        },
+        {
+          "title": "Mabilis na withdrawal",
+          "desc": "Maraming payment methods, kabilis na 2 oras, walang withdrawal fee"
+        },
+        {
+          "title": "Serbisyo sa customer 24/7",
+          "desc": "Propesyonal na team online araw-araw, suporta sa 11 wika"
+        },
+        {
+          "title": "Market insights at analysis",
+          "desc": "Real-time na quotes, propesyonal na charting tools at malalim na report para sa mas matalinong desisyon"
+        }
+      ],
+      "stats": [
+        {
+          "value": "92%",
+          "label": "Pinakamataas na payout"
+        },
+        {
+          "value": "$50,000",
+          "label": "Libreng demo funds"
+        },
+        {
+          "value": "2h",
+          "label": "Pinakamabilis na withdrawal"
+        },
+        {
+          "value": "11+",
+          "label": "Maraming wika"
+        }
+      ]
+    },
+    "readMore": {
+      "title": "Magbasa Pa Bago Mag-trade",
+      "items": [
+        {
+          "title": "Gabay para sa Baguhan sa Binary Options",
+          "desc": "Maunawaan ang mga pangunahing konsepto, mekanismo, at proseso ng trading ng binary options",
+          "articleId": "basics-1",
+          "category": "basics",
+          "link": "Basahin ang Gabay"
+        },
+        {
+          "title": "Tumaas o Baba: Paano Piliin ang Direksyon",
+          "desc": "Masterin ang mga pangunahing paraan ng paghuhusga ng market direction",
+          "articleId": "basics-2",
+          "category": "basics",
+          "link": "Basahin ang Gabay"
+        },
+        {
+          "title": "5 Karaniwang Estratehiya sa Binary Options Trading",
+          "desc": "Mula sa trend-following hanggang reversal strategies, hanapin ang paraang akma sa iyo",
+          "articleId": "strategies-1",
+          "category": "strategies",
+          "link": "Basahin ang Gabay"
+        }
+      ]
+    },
+    "demo": {
+      "badge": "Libreng Demo Account",
+      "title": "Kunin ang $50,000 na Libreng Demo Pondo",
+      "subtitle": "Sa pagrehistro, agad makakatanggap ng $50,000 virtual na pondo — magsanay nang walang risk gamit ang totoong market data, bago pumasok sa tunay na merkado.",
+      "features": [
+        {
+          "title": "Walang gastong pagsisimula",
+          "desc": "Walang depositong kailangan — $50,000 virtual na pondo agad sa pagrehistro."
+        },
+        {
+          "title": "Sabay sa totoong market",
+          "desc": "Parehong-pareho ang quote ng demo sa totoong merkado, bawat pagsasanay ay para nang totoang trading."
+        },
+        {
+          "title": "Pagsubok nang walang risk",
+          "desc": "Hindi masakit ang pagkatalo, paulit-ulit mong pinupino ang stratehiya hanggang mahanap ang tamang ritmo."
+        },
+        {
+          "title": "Isang tap patungo sa totoong account",
+          "desc": "Kapag bihasa na ang stratehiya, ilipat agad sa totoong account — mula demo hanggang live nang walang putol."
+        }
+      ],
+      "balanceLabel": "Demo na Pondo",
+      "pnlLabel": "Kita/Lugi Ngayong Linggo",
+      "cta": "Kunin ang Libreng Demo Pondo"
+    },
+    "realAccount": {
+      "title": "Totoong Account, Mas Maraming Sorpresa",
+      "subtitle": "Ang mga may totoong account ay maaaring sumali sa mga eksklusibong aktibidad at companion na gawain — may premyo habang nagtitrade.",
+      "items": [
+        {
+          "title": "Promo sa deposito ng bagong user",
+          "desc": "Eksklusibong bonus sa unang deposito, maraming payment channel, walang bayad at agarang maikakaltas."
+        },
+        {
+          "title": "Companion na gawain para sa baguhan",
+          "desc": "Mula sa unang deposito hanggang unang trade, hakbang-hakbang na pagbukas ng misyon at premyo."
+        },
+        {
+          "title": "Weekly leaderboard challenge",
+          "desc": "Umakyat sa lingguhan trading leaderboard para sa cash prize, sabay-sabay na kompetisyon sa mga trader sa buong mundo."
+        },
+        {
+          "title": "Nakalaang companion na serbisyo",
+          "desc": "24/7 na suporta at team ng analysts kasama mo sa bawat hakbang, laging online ang market analysis at payo sa stratehiya."
+        }
+      ],
+      "cta": "Gumawa ng Totoong Account"
+    }
+  },
+  "markets": {
+    "hero": {
+      "title": "I-access ang Daan-daang Pandaigdigang Mercado",
+      "cta": "Gumawa ng Account",
+      "demoCta": "Subukan ang Demo Account"
+    },
+    "categories": {
+      "title": "Binary Options Mercado",
+      "items": [
+        {
+          "title": "Forex",
+          "desc": "Mag-trade ng mga pangunahing currency pair",
+          "link": "Tignan ang Forex"
+        },
+        {
+          "title": "Mga Indeks",
+          "desc": "Pandaigdigang stock index",
+          "link": "Tignan ang Indeks"
+        },
+        {
+          "title": "Mga Komodidad",
+          "desc": "Ginto, langis, at marami pa",
+          "link": "Tignan ang Komodidad"
+        },
+        {
+          "title": "Mga Aksyon",
+          "desc": "Mga sikat na indibidwal na stock",
+          "link": "Tignan ang Aksyon"
+        },
+        {
+          "title": "Cryptocurrency",
+          "desc": "BTC, ETH, at marami pa",
+          "link": "Tignan ang Crypto"
+        },
+        {
+          "title": "Mga Bond at Rate",
+          "desc": "Fixed income market",
+          "link": "Tignan ang Bond"
+        }
+      ]
+    },
+    "category": {
+      "forex": {
+        "title": "Forex Trading",
+        "subtitle": "Mag-trade ng mga pangunahing currency pair, mababang spread, malalim na liquidity, 24/5",
+        "count": "30 currency pairs"
+      },
+      "indices": {
+        "title": "Indices Trading",
+        "subtitle": "Mga pangunahing stock index sa mundo — macro trends sa isang basket",
+        "count": "30 indices"
+      },
+      "commodities": {
+        "title": "Commodities Trading",
+        "subtitle": "Gold, oil, natural gas — tangible assets para hedge sa inflation",
+        "count": "30 instruments"
+      },
+      "crypto": {
+        "title": "Crypto Trading",
+        "subtitle": "BTC, ETH at mga pangunahing digital asset — 24/7 global trading",
+        "count": "30 coins"
+      },
+      "stocks": {
+        "title": "Stock Trading",
+        "subtitle": "US tech giants at global blue chips — growth dividends",
+        "count": "30 stocks"
+      },
+      "stats": {
+        "instruments": "Instruments",
+        "change24h": "24h Change",
+        "tradeNow": "Trade Now"
+      }
+    },
+    "allMarkets": {
+      "title": "Lahat ng Mercado",
+      "search": "Maghanap ng mercado...",
+      "sell": "Benta",
+      "buy": "Bili",
+      "change": "Pagbabago"
+    },
+    "explore": {
+      "title": "Tuklasin ang Binary Options Trading",
+      "items": [
+        {
+          "title": "Ano ang Binary Options?",
+          "link": "Matuto ng Trading Basics"
+        },
+        {
+          "title": "Anong Mercado ang Pwede Mong I-trade?",
+          "link": "Matuto Pa Tungkol sa Bawat Mercado"
+        }
+      ]
+    },
+    "leaderboard": {
+      "preview": {
+        "title": "Linggo-linggong Leaderboard sa Trading",
+        "participants": "Mga Kalahok",
+        "viewAll": "Tingnan ang Buong Leaderboard"
+      },
+      "page": {
+        "title": "Linggo-linggong Leaderboard sa Trading",
+        "subtitle": "Lingguhang arena ng totoong pandaigdigang trading: patunayan ang iyong galing, makakuha ng cash reward at karangalan na sa iyo.",
+        "cta": "Gumawa ng Account",
+        "demoCta": "Subukan ang Demo Account",
+        "prize": "Cash Prize Pool",
+        "participants": "Mga Kalahok",
+        "weekRange": "Panahon"
+      },
+      "tabs": {
+        "winRate": "Win Rate",
+        "profit": "Tubo",
+        "amount": "Volume"
+      },
+      "table": {
+        "user": "User",
+        "trades": "Trades",
+        "winRate": "Win Rate",
+        "profit": "Tubo",
+        "amount": "Volume"
+      },
+      "empty": "Wala pang leaderboard data",
+      "deposit": {
+        "title": "Mga Deposit Highlight",
+        "subtitle": "Mga live update mula sa mga totoong user",
+        "deposited": "nagdeposit",
+        "unlocked": "reward na naka-unlock"
+      },
+      "disclaimer": {
+        "title": "Disclaimer at Pagsunod",
+        "data": "Paalala sa datos: Lahat ng datos ng trading sa leaderboard na ito ay batay sa rekord ng sistema ng platform, nagpapakita lamang ng aktibidad at panandaliang resulta ng mga user, hindi ito payo sa pamumuhunan o garantiya ng kita.",
+        "antiCheat": "Anti-cheating: Mahigpit na ipinagbabawal ng platform ang anumang manipulasyon ng trades, kabilang ang high-frequency trades na maliit na position, multi-account internal hedging, arbitrage gamit ang bonus funds, at automated scripts/EA. Kapag nadiskubre, maaaring kanselahin ang pagiging kwalipikado, tanggihan ang rewards, i-freeze ang account at bawiin ang mga tubo.",
+        "interpretation": "Panghuling karapatan sa interpretasyon: Sa mga kaso ng force majeure o abnormidad ng sistema, inilalaan ng platform ang panghuling karapatan sa interpretasyon ng mga patakaran at pamamahagi ng rewards."
+      },
+      "heroTag": "Global na Arena ng Totoong Trading · Tuwing Linggo",
+      "glory": {
+        "title": "Bakit dapat sumabak sa leaderboard tuwing linggo",
+        "subtitle": "Bawat trade ay hindi lang kita o lugi — ito rin ang entablado para ipakita sa buong mundo ang iyong galing sa trading",
+        "items": [
+          {
+            "title": "Makipagtunggali globally",
+            "desc": "Makipagsabayan sa mga tunay na trader mula sa buong mundo at subukan ang iyong stratehiya sa global na merkado"
+          },
+          {
+            "title": "Personal na karangalan",
+            "desc": "Pumasok sa leaderboard para maitampok sa buong platform at maging star trader na bantog"
+          },
+          {
+            "title": "Lingguhang cash reward",
+            "desc": "Nagre-refresh ang leaderboard kada linggo may $3,000 cash pool — gawing totoo ang galing at tubo"
+          },
+          {
+            "title": "Patunay ng pag-unlad",
+            "desc": "Win rate, profit at volume ay naitatala tuwing linggo, bawat progreso ay masusubaybayan"
+          }
+        ]
+      },
+      "steps": {
+        "title": "Tatlong hakbang papunta sa leaderboard",
+        "subtitle": "Bawat linggo ay panibagong simula, may pagkakataon ang lahat na umakyat sa tuktok",
+        "items": [
+          {
+            "title": "Gumawa ng totoong account",
+            "desc": "Mag-register at mag-deposit para makuha agad ang slot sa linggong ito"
+          },
+          {
+            "title": "Ipakita ang galing",
+            "desc": "Ipatupad ang iyong stratehiya sa totoong merkado, itatala ang win rate, profit at volume"
+          },
+          {
+            "title": "Umakyat at manalo",
+            "desc": "Ina-anunsyo ang leaderboard tuwing linggo, hahatiin ng mga nanguna ang cash pool at makukuha ang spotlight"
+          }
+        ]
+      },
+      "finalCta": {
+        "title": "Naghihintay ang leaderboard ngayong linggo",
+        "subtitle": "Bakit hindi ang pangalan mo ang susunod na matatandaan ng mga trader sa buong mundo?",
+        "button": "Mag-register Na"
+      }
+    },
+    "instrument": {
+      "chart": {
+        "title": "Tsart ng Presyo",
+        "ranges": {
+          "week": "1Lg",
+          "month": "1Bu",
+          "quarter": "3Bu",
+          "year": "1Ta"
+        },
+        "periodChange": "pagbabago sa saklaw",
+        "loading": "Naglo-load…"
+      },
+      "stats": {
+        "high": "24h Mataas",
+        "low": "24h Mababa",
+        "open": "Pagbubukas",
+        "volume": "Volume"
+      },
+      "overview": {
+        "title": "Pangkalahatang-ideya ng Instrumento"
+      },
+      "faq": {
+        "title": "Mga Madalas Itanong"
+      },
+      "company": {
+        "title": "Impormasyon ng Kumpanya",
+        "name": "Pangalan ng Kumpanya",
+        "ceo": "CEO",
+        "isin": "Kodigong ISIN",
+        "market": "Pamilihan",
+        "country": "Bansa",
+        "listingDate": "Petsa ng Paglilista",
+        "issuePrice": "Halaga ng IPO",
+        "foundedYear": "Taon ng Pagtatatag",
+        "fiscalYearEnd": "Katapusan ng Fiskal na Taon",
+        "employees": "Bilang ng Empleyado",
+        "website": "Website"
+      },
+      "tradingHours": {
+        "title": "Oras ng Trading",
+        "note": "Ang oras ng trading ay nakabatay sa iskedyul ng platform sa mga holiday.",
+        "allDay": "buong araw",
+        "closedAllDay": "Sarado buong araw",
+        "nextDay": "susunod na araw"
+      },
+      "cta": {
+        "trade": "Simulan ang Trading",
+        "demo": "Subukan ang Demo Account",
+        "note": "Gumawa ng account para i-trade ang instrumentong ito"
+      },
+      "ctaSection": {
+        "title": "Handa nang Mag-trade?",
+        "desc": "I-trade ang instrumentong ito anumang oras gamit ang real-time quotes sa JPM Trading."
+      },
+      "notFound": {
+        "title": "Hindi Natagpuan ang Instrumento",
+        "desc": "Maaaring naalis na ang instrumentong ito o hindi pa available.",
+        "back": "Bumalik sa Markets"
+      },
+      "meta": {
+        "title": "Detalye ng Instrumento"
+      },
+      "coin": {
+        "title": "Impormasyon ng Coin",
+        "marketCapRank": "Ranggo ng Market Cap",
+        "marketCap": "Market Cap",
+        "fullyDiluted": "Fully Diluted Market Cap",
+        "circulating": "Circulating Supply",
+        "maxSupply": "Max Supply",
+        "totalSupply": "Kabuuang Supply",
+        "issueDate": "Petsa ng Paglunsad",
+        "ath": "Pinakamataas sa Kasaysayan",
+        "atl": "Pinakamababa sa Kasaysayan"
+      }
+    }
+  },
+  "learn": {
+    "title": "Trading Education Center",
+    "metaDescription": "JPM Trading learning hub: mga artikulo tungkol sa binary options basics, trading strategies, at risk management para sistematikong mapaunlad ang iyong trading skills.",
+    "search": "Maghanap ng artikulo sa pag-aaral...",
+    "categories": {
+      "all": "📚 Lahat",
+      "basics": "📊 Binary Options Basics",
+      "strategies": "📈 Mga Estratehiya sa Trading",
+      "risk": "🛡️ Pamamahala ng Panganib",
+      "technical": "📉 Teknikal na Pagsusuri",
+      "fundamental": "📰 Fundamental na Pagsusuri",
+      "psychology": "🧠 Sikolohiya sa Trading",
+      "platform": "💻 Gabay sa Platform",
+      "legal": "⚖️ Legal at Regulasyon",
+      "payments": "💰 Deposit at Withdrawal"
+    },
+    "articles": [
+      {
+        "id": "basics-1",
+        "category": "basics",
+        "title": "Gabay para sa Baguhan sa Binary Options",
+        "desc": "Matuto ang mga pangunahing konsepto, mekanismo, at proseso ng binary options trading",
+        "content": "Ang binary options trading ay isang paraan ng pag-trade ng financial assets kung saan itataya mo ang direksyon ng presyo ng isang asset. Kung tamad ang iyong prediction, kikita ka ng isang fixed na payout; kung mali, mawawala ang iyong stake. Ito ang ginagawang simple ng binary options – walang kumplikadong ownership ng asset, direktang taya ka sa direksyon ng presyo.\n\nUpang magsimula, kailangan mo munang pumili ng isang asset na i-trade. Maaaring ito ay currency pairs (tulad ng EUR/USD), commodities (ginto, pilak), indices (S&P 500), o cryptocurrencies (Bitcoin, Ethereum). Ang bawat asset ay may sariling payout rate na ibinibigay ng platform bago ka tumaya.\n\nSusunod, magpasya ka kung ang presyo ay tataas (Call) o bababa (Put). Pagkatapos, piliin ang iyong investment amount at expiration time. Ang expiration time ay maaaring mula 30 segundo hanggang 1 buwan. Kapag nag-expire ang trade, awtomatiko nang mase-settle ang iyong position – kung nanalo ka, idadagdag ang payout sa iyong account; kung natalo, binawasan ang stake.\n\nBago ka magsimula ng live trading, lubos na-rekommend na magsanay muna gamit ang demo account. Ito ay may virtual na pera na nagbibigay-daan sa iyong makaranas ng real-time trading nang walang panganib. Gumamit ng demo account para makabisado ang platform at makakuha ng kumpiyansa bago gamitin ang tunay na pera.",
+        "readTime": "5 minuto"
+      },
+      {
+        "id": "basics-2",
+        "category": "basics",
+        "title": "Call vs Put: Paano Piliin ang Iyong Direksyon",
+        "desc": "Masterin ang pangunahing paraan ng pagtukoy sa direksyon ng mercado",
+        "content": "Ang pag-unawa sa pagkakaiba ng Call at Put ay fundamental sa binary options trading. Kapag pumili ka ng Call, iniisip mo na ang presyo ng asset ay magiging mas mataas kaysa sa presyo ng pagpasok kapag nag-expire ang trade. Ito ay tinatawag ding ‘bullish’ na position. Kailangan ang presyo ay tumawid sa iyong strike price bago mag-expire para manalo.\n\nKapag pumili ka ng Put, inaasahan mo na ang presyo ay bababa – ito ay isang ‘bearish’ na position. Para manalo sa Put trade, kailangan ang presyo ay lumagpas sa ibaba ng iyong strike price bago mag-expire ang takdang oras.\n\nHindi sapat ang pagpili ng direksyon lamang. Kailangan mo ring isaalang-alang ang timing. Ang expiration time ay kritikal – mas maikling expiration ay nangangailangan ng mas malakas na paggalaw ng presyo sa iyong direksyon. Ang mas mahabang expiration ay nagbibigay ng mas maraming oras para tumama ang iyong prediction ngunit may mas mababang payout.\n\nMahalaga ring maintindihan na ang binary options ay tungkol sa probability. Isang magandang diskarte ay maghanap ng mga setup kung saan ang technical analysis ay nagbibigay ng mataas na confidence na ang presyo ay lilipat sa isang direksyon. Huwag matuto ng intuition o emosyon – umasa sa data at analysis.",
+        "readTime": "4 minuto"
+      },
+      {
+        "id": "strategies-1",
+        "category": "strategies",
+        "title": "5 Karaniwang Binary Options Trading Strategy",
+        "desc": "Mula sa trend following hanggang reversal strategy, hanapin ang paraang akma sa iyo",
+        "content": "Ang Trend Following ay isang diskarte kung saan sumusunod ka sa direksyon ng pangkalahatang trend. Kapag ang market ay nagpapakita ng matinding upward trend, ikaw ay kukuha ng mga Call position. Kapag downward naman, kukuha ng Put. Ang trick ay kailangan mong tukuyin ang trend at sumama dito, hindi laban dito.\n\nAng Support at Resistance reversal ay isang diskarte kung saan iniintay mo ang presyo na tumama sa support level (punan) at kukuha ng Call dahil inaasahan mo na babalik pataas. Sa resistance naman, kukuha ng Put dahil inaasahan na bababa ulit. Ito ay requires ng patient na pag-antay sa tamang setup.\n\nAng News Trading ay diskarte kung saan kumukuha ka ng position base sa economic news at data releases. Kapag may magandang data (tulad ng mataas na NFP numbers), kukuha ng Call sa currency. Kapag bad news naman, kukuha ng Put. Ito ay requires ng mabilis na pagpapatupad at pag-unawa sa impact ng news.\n\nAng Martingale ay diskarte kung saan dinodoble mo ang iyong stake pagkatapos ng bawat pagkatalo, para mabawi lahat ng nauna mong pagkatalo加上 isang profit. Ito ay mabagsik na diskarte at kailangan ng malaking capital para mapanatili.\n\nAng Scalping ay diskarte ng pagkuha ng maraming maikling positions sa loob ng araw, kadalasan ay naghahanap ng maliliit na profits. Ito ay requires ng mataas na concentration at mabilis na pagpapatupad.",
+        "readTime": "6 minuto"
+      },
+      {
+        "id": "strategies-2",
+        "category": "strategies",
+        "title": "Paano Gumawa ng Trading Plan",
+        "desc": "Kumpletong gabay sa sistematikong pagbuo ng trading strategy",
+        "content": "Ang trading plan ay iyong roadmap sa consistent na profitability. Dito mo idodokumento ang iyong goals, risk tolerance, trading hours, at strategies na gagamitin mo. Without a written plan, traders tend to make impulsive decisions based sa emosyon kaysa sa analysis. Dapat malinaw sa plan mo kung anong assets ang iizi-trade mo, kailan ka magti-trade, at gaano karaming pera ang irerisk mo per trade.\n\nSimulan mo sa pag-set ng realistic financial goals. May gusto ka bang kumita ng extra income o mag-build ng long-term wealth? Ano ang monthly profit target mo, at ano ang maximum drawdown na kaya mong tanggapin? Ang mga parameter na ito ay forming lahat ng iba pang decisions sa plan mo. Dapat may rules din para sa risk management gaya \"risk maximum of 1-5% ng account per trade\".\n\nDapat may clear entry at exit criteria ang plan mo. I-specify kung anong indicators o price patterns ang magti-trigger ng trade, at ano ang conditions para sa pag-close nito. Dapat may rules din para sa kung kailan HINDI ka magti-trade – gaya kapag low liquidity period o kapag may economic news na darating. Regular na binibisita at ini-update ang plan mo bilang nagkakaron ka ng experience at nagbabago ang market conditions.\n\nDapat isama rin sa plan mo ang iyong daily routine. Ito ay pode zawierać pag-check ng calendar para sa economic releases, pag-aaral ng overnight developments, at pag-set ng specific na trading goals para sa araw na iyon. Ang disiplina sa pag-follow ng plan ay siyang magpapabukod sa matagumpay na traders mula sa mga nananalo lamang pansamantala.",
+        "readTime": "6 minuto"
+      },
+      {
+        "id": "risk-1",
+        "category": "risk",
+        "title": "Pamamahala ng Pera: Protektahan ang Iyong Trading Capital",
+        "desc": "Matuto ang mga pangunahing prinsipyo ng position sizing at capital allocation",
+        "content": "Ang money management ay ang pundasyon ng sustainable trading. Walang strategy ang mawawalaaga kung wala ang tamang proteksyon sa capital dahil sa inevitable na string ng losses. Pangunahing rule ay never risk more than you can afford to lose. Ito ay significado na ang trading capital mo ay dapat na reserved funds lamang, hindi para sa daily expenses o emergency savings.\n\nAng position sizing ay nagtutukoy kung magkano ang irerisk mo sa bawat trade. Ang mga professional traders ay karaniwang nagrerisk ng 1% hanggang 5% ng kanilang account sa bawat position. Ito ay nababahala na kahit pa sunod-sunod na talo ay hindi magbibigay ng malaking epekto sa account mo. Halimbawa, kung nagrerisk ka ng 2% per trade, kailangan mong magkaroon ng 50 consecutive losses bago maubos ang kalahati ng account mo – isang scenario na hindi likely kung ang strategy mo ay sound.\n\nAng capital allocation ay tungkol sa pag-spred ng iyong trading capital across other assets or strategies para mabawasan ang overall risk exposure. Iwasan ang pag-concentrate ng lahat ng funds mo sa isang asset o uri ng trade lang. Ang diversification ay nakakatulong sa pag-smooth ng equity curve mo at nababawasan ang psychological pressure ng individual trades. Dagdag pa, magkaroon ng savings na hindi mo ginagamit sa trading – ito ay nagbibigay ng psychological stability during drawdown periods.",
+        "readTime": "5 minuto"
+      },
+      {
+        "id": "risk-2",
+        "category": "risk",
+        "title": "Paano Mag-set ng Stop Loss at Take Profit",
+        "desc": "Epektibong pamahalaan ang panganib at gantimpala sa bawat trade",
+        "content": "Bagaman ang binary options at options sa kabuuan ay may fixed risk ari ng stake mo lamang, ang pag-set ng mental stop loss ay importante pa rin para sa disiplinado na trading. Ang stop loss ay isang pre-determined price level kung saan aaccept mo na mali ang trading thesis mo at isasara ang position. Ito ay nagpe-prevent sa common mistake ng pag-hold sa losing positions sa pag-asang magre-reverse.\n\nAng take profit levels ay dapat naka-set base sa realistic market expectations kaysa sa unrealistic ones. Suriin ang recent price swings at i-identify ang reasonable target zones kung saan ang presyo ay maaaring tumama ng resistance o support. Ang pag-set ng sobra-sobrang aggressive na targets ay madalas nagbabagsak sa mga trader nang dahil ang presyo ay bumabalik bago makarating sa target.\n\nAng risk-reward ratio ay gumagabay sa mga desisyon na ito. Kahit sa binary options na may fixed payouts, dapat mong i-target ang mga strategies kung saan ang success rate at payout percentage ay nagco-combine para sa positive expectation. Kumpyutin ang breakeven rate na kailangan (para sa 80% payout, kailangan mo ng roughly 56%). Pagkatapos, bumuo ng diskarte na consistent na lumalampas sa threshold na ito.",
+        "readTime": "5 minuto"
+      },
+      {
+        "id": "technical-1",
+        "category": "technical",
+        "title": "Candlestick Chart Basics: Pagbasa sa Market Signal",
+        "desc": "Masterin ang pinakagamit na tool sa chart analysis",
+        "content": "Ang candlestick charts ay nagpapakita ng price action sa visual na format na nagdi-disclose ng market sentiment at potential reversals. Ang bawat candlestick ay nagpapakita ng apat na major price points: open, close, high, at low sa loob ng time period. Ang katawan ng candlestick ay filled o hollow, na nagdi-indicate kung ang presyo ay umalis o bumababa sa time period na iyon.\n\nAng single candlestick patterns ay nagbibigay ng mabilis na signals tungkol sa likely price movement. Ang Doji ay form kapag ang open at close ay halos magkapareho, na nagdi-indicate ng market uncertainty. Ang Hammer ay may maliit na katawan na may mahabang lower wick, na nagdi-suggest na ang buyers ay nag-push back ang presyo pagkatapos ng initial selling pressure. Ang engulfing pattern ay nangyayari kapag ang katawan ng candlestick ay fully natatakip ang katawan ng previous candlestick, na nagdi-indicate ng potential trend reversal.\n\nAng multiple candlestick patterns ay nagbibigay ng mas malakas na signals. Ang Three White Soldiers (tatlong sunod-sunod na rising green candles) ay nagpapakita ng matibay na buying pressure at likely continuation. Sa kabaliktaran, ang Three Black Crows (tatlong sunod-sunod na falling red candles) ay nagpapakita ng sellers' dominance. Ang morning star at evening star patterns na binubuo ng tatlong candlesticks ay madalas nagdi-indicate ng major reversals sa bottom at top ng trend ayon sa pagkakabanggit.",
+        "readTime": "6 minuto"
+      },
+      {
+        "id": "technical-2",
+        "category": "technical",
+        "title": "Karaniwang Technical Indicators na Ipinaliwanag",
+        "desc": "Praktikal na aplikasyon ng RSI, MACD, Bollinger Bands at marami pa",
+        "content": "Ang technical indicators ay mathematical formulas na ginagamit para i-analyze ang price data at i-identify ang trading opportunities. Ang RSI (Relative Strength Index) ay sumusukat ng magnitude ng recent gains at losses para matukoy kung ang isang asset ay overbought o oversold. Ang RSI na lampas 70 ay nagdi-indicate ng overbought conditions at potential downward reversal, habang ang RSI na bababa sa 30 ay nagdi-indicate ng oversold conditions at potential upward reversal.\n\nAng MACD (Moving Average Convergence Divergence) ay gumagamit ng dalawang moving averages para i-identify ang changes sa strength, direction, at momentum ng trend. Kapag ang MACD line ay tumawid sa itaas ng signal line, nagge-generate ito ng buy signal; kapag tumawid ito sa ibaba, nagge-generate ito ng sell signal. Ang MACD histogram ay nagpapakita ng difference sa pagitan ng MACD line at signal line, na nagbibigay ng early signals tungkol sa changes sa momentum.\n\nAng Bollinger Bands ay binubuo ng middle band (20-day moving average) at dalawang outer bands na kumakatawan sa standard deviation ng presyo. Kapag ang bands ay kumikipot, nagdi-indicate ito ng calm market at increased likelihood ng volatility expansion sa malapit na future. Kapag ang presyo ay bumreak sa labas ng outer band, madalas itong kumikilos bilang signal para sa potential reversal. Ang pag-combine ng several indicators ay nagbibigay ng mas malakas na confirmation kumpara sa paggamit ng isang indicator lamang.",
+        "readTime": "7 minuto"
+      },
+      {
+        "id": "fundamental-1",
+        "category": "fundamental",
+        "title": "Paano Nakakaapekto ang Economic Data sa Mercado",
+        "desc": "Epekto ng mga mahalagang data tulad ng NFP, CPI sa trading",
+        "content": "Ang economic data ay bumubuo sa batayan ng fundamental analysis at direktaang nakakaapekto sa paggalaw ng presyo. Ang NFP (Non-Farm Payrolls) ay sumusukat sa bilang ng bagong trabaho na nalikha sa labas ng US agricultural sector. Ito ay released buwanang at nagiging sanhi ng mataas na volatility sa forex market at indices. Ang mas magandang numero kumpara sa expectations ay nagdi-indicate ng strong economy, na karaniwang nagbubunga ng paglakas ng USD at pagbaba ng bond prices.\n\nAng CPI (Consumer Price Index) ay sumusukat sa pagbabago sa presyo ng goods at services mula sa perspective ng consumer. Ito ay pangunahing indicator ng inflation at nakakaapekto sa decisions ng central bank policy. Ang mas mataas na CPI kumpara sa expectations ay maaaring magpakita ng inflation risk, na nagtutulak sa central bank na isa-isip ang pagtaas ng interest rates – na karaniwang sumusuporta sa domestic currency. Ang binary options traders ay dapat alam ang timing ng release ng data na ito at ang mga risk considerations na involved.\n\nAng ibang influential na data ay kinabibilangan ng GDP, retail sales, consumer confidence index, at manufacturing data. Ang economic calendar ay tumutulong sa traders na i-track ang timing ng mga importanteng data releases. Gayunpaman, ang reaction ng market sa data ay hindi guaranteed – ang market ay maaaring nauna nang nag-price in batay sa expectations. Minsan, ang \"buy the rumor, sell the news\" (data ay maganda ngunit hindi kasing dami ng inaasahan) ay nagiging sanhi ng negative reaction. Laging isaalang-alang ang context at market expectations kapag nagti-trade sa panahon ng news events.",
+        "readTime": "6 minuto"
+      },
+      {
+        "id": "fundamental-2",
+        "category": "fundamental",
+        "title": "Central Bank Policy at Market Trend",
+        "desc": "Paano nakakaapekto ang interest rate decision at monetary policy sa iba't ibang asset",
+        "content": "Ang central banks ay may kritikal na papel sa pag-determina ng value ng currency at ng overall economic conditions. Ang decisions sa interest rates ay may direktang epekto sa investment at spending decisions. Kapag ang central bank ay nagtaas ng interest rates, ito ay nagiging mas mahal ang pagkuha ng credit at mas attractive ang pag-save – na karaniwang sumusuporta sa domestic currency. Sa kabaliktaran, ang mas mababang rates ay nag-e-encourage ng borrowing at spending, na madalas nagpapahina ng currency.\n\nAng loose monetary policy (quantitative easing, low interest rates) ay may tendency na nagpapahina ng currency dahil sa abundant money supply na nagdi-diminish ng relative value. Gayunpaman, ito ay maaari ring mag-increase ng inflationary pressures at mag-drive ng Commodity prices pataas. Ang traders ay dapat maingat na subaybayan ang statements ng central banks para sa signals tungkol sa possible policy changes.\n\nAng market trend concept ay tumutukoy sa long-term price movement sa isang direksyon. Ang uptrend ay kinakikitaan ng consistently higher highs at higher lows. Ang downtrend ay may lower highs at lower lows. Ang pag-identify ng current trend at potential changes ay mahalaga para i-adjust ang trading strategies. Gayunpaman, ang trends ay hindi tumatagal magpakailanman – ang reversals ay maaaring mangyari bigla batay sa news o changes sa sentiment.\n\nAng relationships sa pagitan ng assets gaya USD at Gold (karaniwang inverse), o USD at Oil (karaniwang positive), ay nagbibigay ng additional information para sa traders. Ang pag-unawa kung paano ang changes sa isang asset ay maaaring makaapekto sa iba ay tumutulong sa paggawa ng mas accurate na predictions.",
+        "readTime": "6 minuto"
+      },
+      {
+        "id": "psychology-1",
+        "category": "psychology",
+        "title": "Pagtagumpay sa Emotional Trap sa Trading",
+        "desc": "Paano nakakaapekto ang kasakiman at takot sa iyong trading decision",
+        "content": "Ang emosyon ay pangunahing kaaway ng traders at nagiging sanhi ng karamihan sa mga trading mistakes. Ang greed ay nagti-trigger sa traders na mag-hold ng positions nang matagal nang profitable na ito, sa pag-asang makakakuha ng mas maraming profits. Ito ay madalas na nagiging sanhi ng Profitable turning to Loss nang dumating ang reversal. Ang fear naman ay nagiging sanhi ng traders na mag-close ng positions nang maaga o mawalan ng opportunities dahil sa labis na pag-aalala tungkol sa losses.\n\nAng FOMO (Fear of Missing Out) ay emosyon na nagti-trigger sa traders na pumasok sa trades nang masyado ng late, matapos ang major moves na nangyari na. Nakikita nila ang presyo na tumataas at nakakaramdam sila ng kailangan habulin ito ng walang valid technical na dahilan. Ito ay nagdadala sa pagbili sa tuktok at pagbenta sa ilalim – na kabaliktaran ng isang sound na diskarte. Iwasan ang paggawa ng trading decisions batay sa emosyon kaysa sa analysis.\n\nAng need for \"revenge trading\" ay isang common na trap pagkatapos ng losses. Kapag ang traders ay natalo, madalas nilang maramdaman ang frustration at gustong mabawi agad sa pamamagitan ng paggawa ng mga desisyong nagmamadali. Ito ay karaniwang nagtatapos sa mas malaking losses. Pagkatapos ng isang pagkatalo, kumuha ng hakbang pabalik, magkaroon ng isang fresh na mindset, at pagkatapos ay magpatuloy.\n\nPara makaiwas sa emosyon, bumuo ng isang trading system at striktong sundin ito. Ang isang malinaw na trading plan na may mga defined na entry, exit, at risk management parameters ay nagbabawas ng emosyonal na paggawa ng desisyon. Ang paper trading para sa practice bago gumamit ng real na pera ay tumutulong sa pag-control ng emosyon kapag nagti-trade na ng tunay na capital.",
+        "readTime": "6 minuto"
+      },
+      {
+        "id": "psychology-2",
+        "category": "psychology",
+        "title": "Paraan ng Pagpapanatili ng Trading Discipline",
+        "desc": "Pagbuo ng matatag na trading habit at mindset",
+        "content": "Ang disiplina sa trading ay nangangahulugan ng consistent na pagsunod sa iyong trading plan nang hindi binabawasan ng emosyon ang mga desisyon. Ito ay nangangailangan ng commitment na sundin ang iyong trading system kahit kailan ang mga desisyon ay sumasalungat sa kasalukuyang nararamdaman mo. Ang mga successful na traders ay naiintindihan na ito ay isang marathon, hindi isang sprint – ang consistency ay mas importante kaysa sa pagiging spectacular.\n\nPara mabuo ang disiplina, magtakda ng malinaw na trading rules at isulat sa isang dokumento. Halimbawa, \"Magti-trade lamang ng 3 trades bawat araw\" o \"Ititigil ang trading pagkatapos ng 2 consecutive losses.\" Ang mga patakarang ito ay dapat nakabatay sa risk management at hindi sa profit targets. Sa ganitong paraan, inilalagay mo ang statistical advantage sa iyong tabi.\n\nAng trading journal ay isang mahalagang tool para sa pag-unlad ng disiplina. Mag-record ng bawat trade kasama ang dahilan ng pag-enter, ano ang nangyari, at paano ka nakaramdam. Mag-analisa ng journal weekly para makilala ang mga patterns sa iyong mga desisyon. May tendency ka bang kumuha ng certain trades nang nauutusan ka ng frustration? May tendency ka bang missed ang trades na tumutugon sa criteria mo dahil sa takot? Ang mga sagot sa mga tanong na ito ay tumutulong sa iyong pag-unlad.\n\nAng consistency ay nangangailangan din ng tamang energy management. Ang pag-trade nang pagod o stressed ay nagiging sanhi ng mga pagkakamali. Magtakda ng fixed trading schedule at kumuha ng sapat na rest breaks. Huwag mag-trade nang ikaw ay may sakit o may personal na problems na nakakaabala sa focus. Panatilihin ang balance sa pagitan ng trading at buhay para masiguro na ikaw ay palaging nasa tamang mental state para sa paggawa ng mga mahusay na trading decisions.",
+        "readTime": "5 minuto"
+      },
+      {
+        "id": "platform-1",
+        "category": "platform",
+        "title": "Paano Magrehistro at I-verify ang Iyong Account",
+        "desc": "Hakbang-hakbang na proseso ng pagbubukas ng account",
+        "content": "Ang pagbubukas ng JPM Trading account ay straightforward at maisasagawa sa loob ng ilang minuto. Pumunta sa registration page at kumpletuhin ang form gamit ang iyong basic information: pangalan, email address, at numero ng telepono. Mag-create ng isang matibay na password para sa iyong account. Siguraduhin na ang password ay naglalaman ng kumbinasyon ng malaking titik, maliit na titik, numero, at espesyal na karakter.\n\nMatapos magsumite ng registration form, makakatanggap ka ng confirmation email. Mag-click sa link sa email para i-activate ang iyong account. Ito ay isang standard security step para masiguro na ang provided na email ay wasto. Kung hindi ka makakatanggap ng email sa loob ng ilang minuto, suriin ang spam folder o promotions folder.\n\nAng verification process (KYC - Know Your Customer) ay kinakailangan para sumunod sa international regulations at protektahan ang iyong account. Kailangan mong mag-upload ng kopya ng government-issued ID (passport, driver's license, o national ID card) at patunay ng address (utility bill o bank statement mula sa huling 3 buwan). Ang prosesong ito ay karaniwang tumatagal ng 1-2 business days.\n\nSa sandaling ma-verify ang iyong account, maaari ka nang magdeposit ng unang pondo at magsimulang mag-trade. Sinusuportahan ng JPM Trading ang iba't ibang payment methods kabilang ang credit/debit cards, bank transfer, at e-wallets. Para sa karagdagang seguridad, irerekomenda namin na i-enable mo ang two-factor authentication (2FA) sa iyong account kaagad pagkatapos ito malikha.",
+        "readTime": "4 minuto"
+      },
+      {
+        "id": "platform-2",
+        "category": "platform",
+        "title": "Gabay sa Mga Feature ng Trading Platform",
+        "desc": "Komprehensibong pangkalahatang-ideya ng bawat feature sa trading interface",
+        "content": "Ang JPM Trading Platform ay idinisign para sa user-friendly experience na may lahat ng kailangang features para sa successful trading. Ang main chart display ay nagpo-offer ng iba't ibang chart types kabilang ang line, candlestick, at bar. Pwede mong i-customize ang time frames mula 30 segundo hanggang 1 buwan para sa other kinds ng analysis. Ang technical indicators ay pwedeng idagdag gamit ang ilang clicks para i-enhance ang iyong analysis.\n\nAng one-click trading feature ay nagbibigay-daan sa iyong magsagawa ng trades nang mabilis nang hindi nag-navigate sa bagong page. Ito ay importante sa mabilis na nagbabagong markets kung saan ang speed ng execution ay maaaring makaapekto sa mga trading decisions. Pwede mong i-set ang default investment amount at expiration time para mabilis na maisagawa ang trades.\n\nAng watchlist feature ay nagbibigay-daan sa iyong i-track ang mga assets na mayroon kang interest. Pwede mong idagdag ang anumang asset sa watchlist at i-access ito nang mabilis mula sa sidebar menu. Ang feature na ito ay nagse-save ng oras dahil hindi mo na kailangang hanapin ang parehong asset sa bawat pag-trade.\n\nAng portfolio section ay nagpapakita ng lahat ng iyong open trades at trading history. Pwede mong i-filter batay sa date, asset, o status ng trade. Ang performance summary ay nagpo-provide ng mga trading statistics kabilang ang win rate, average profit, at average loss. Ang mga analysis tools na ito ay tumutulong sa iyo na i-identify ang lakas at weakness ng iyong trading strategy. Ang account settings ay nagbibigay-daan sa iyo na i-customize ang trading experience, baguhin ang password, at kontrolin ang risk parameters.",
+        "readTime": "5 minuto"
+      },
+      {
+        "id": "legal-1",
+        "category": "legal",
+        "title": "Legal na Status ng Binary Options",
+        "desc": "Kasalukuyang regulatory landscape para sa binary options trading sa iba't ibang bansa",
+        "content": "Ang legal na status ng binary options ay iba-iba ayon sa hurisdiksyon, at ang traders ay dapat umunawa sa mga lokal na batas bago tumaya. Sa European Union, ang binary options ay ipinagbabawal ng European Securities and Markets Authority (ESMA) para sa retail traders simula 2018. Ang pagbabawal na ito ay pansamantalang natureza ngunit na-extend ng paulit-ulit dahil sa mga alalahaning ito ay may mataas na panganib.\n\nSa United States, ang binary options ay legal ngunit mahigpit na regulated. Ang binary options ay itinatanggap sa mga approved na exchanges, at ang traders ay dapat gumamit ng licensed na platforms. Ang Commodity Futures Trading Commission (CFTC) ay nagpo-regulate ng mga trading na ito, at mayroong maraming mga kumpanya na walang lisensya na sumubok na akitin ang mga traders – dapat maging maingat ang mga traders.\n\nSa Asia, ang mga batas ay mas varied. Ang ilang mga bansa gaya ng Japan at Malaysia ay may mahigpit na pagbabawal, habang ang ibang mga bansa gaya ng Hong Kong at Singapore ay nagpo-regulate ng trading sa ilalim ng umiiral na securities laws. Sa Australia, ang binary options ay legal at regulated ng ASIC (Australian Securities and Investments Commission).\n\nBago ka magsimulang mag-trade, kritikal na i-verify ang legal na status sa iyong bansa at gumamit lamang ng mga platforms na inaprubahan ng mga concerned na authorities. Ang mga bansa na nagpapagbawal ng trading ay maaaring ituring ito bilang paglabag sa criminal laws. Laging magsagawa ng sariling pananaliksik tungkol sa iyong lokal na legal na kinakailangan.",
+        "readTime": "5 minuto"
+      },
+      {
+        "id": "legal-2",
+        "category": "legal",
+        "title": "Paano Makilala ang Compliant na Trading Platform",
+        "desc": "Mga pangunahing pamantayan sa pagtukoy ng kaligtasan ng platform",
+        "content": "Ang pagkilala sa isang compliant na trading platform ay isang kritikal na hakbang para sa proteksyon ng iyong mga investments. Ang mga reputable na platforms ay karaniwang mayroong mga lisensya mula sa mga kinikilalang financial authorities. Humanap ng impormasyon tungkol sa regulasyon sa ibaba ng webpage o sa seksyong \"Tungkol sa Amin\". Ang mga lisensya mula sa CySEC (Cyprus), FCA (UK), o ASIC (Australia) ay ilan sa mga iginagalang na markers ng regulators.\n\nAng transparency ay isa pang mahalagang indicator ng isang mapagkakatiwalaang platform. Dapat magbigay ng malinaw na impormasyon ang platform tungkol sa kumpanya sa likuran nito, kabilang ang registered address at contact details. Dapat may malinaw na terms and conditions para sa deposits, withdrawals, at trading. Ang absence ng impormasyon na ito ay isang warning sign.\n\nAng responsive customer support ay isang tanda ng isang propesyonal na platform. Ang mga mahusay na platforms ay nagpo-provide ng customer support sa pamamagitan ng various channels gaya ng live chat, email, at telepono. Subukan ang response time bago ka gumawa ng deposit. Gayundin, tingnan kung ang platform ay may magandang operating history at kung ito ay may positibong reputasyon sa trading community.\n\nAng mga compliant na platforms ay dapat ding may mahigpit na security measures gaya ng SSL encryption, two-factor authentication, at segregation ng client funds. Hindi ito magsasabi ng guaranteed returns o gagamit ng aggressive na sales tactics. Kung ang isang bagay ay masyadong maganda para maging totoo, posible na ito ay totoo. Laging magsagawa ng nararapat na pagsisiyasat bago magtiwala sa anumang platform ng iyong mga pondo.",
+        "readTime": "5 minuto"
+      },
+      {
+        "id": "payments-1",
+        "category": "payments",
+        "title": "Mga Paraan at Proseso ng Deposit",
+        "desc": "Mga suportadong paraan ng pagbabayad at mga hakbang sa deposit",
+        "content": "Sinusuportahan ng JPM Trading ang iba't ibang paraan ng deposit para sa kaginhawahan ng international traders. Ang credit at debit cards ay ang pinakasikat na paraan na may agarang processing. Tinatanggap namin ang Visa, Mastercard, at Maestro. Ang mga card deposit ay karaniwang lalabas kaagad sa iyong account, na nagbibigay-daan sa iyong magsimulang mag-trade kaagad. Gayunpaman, ang ilang mga bank ay maaaring mag-block ng mga transaksyon sa mga trading platform – sa ganitong kaso, kontakin ang iyong bank.\n\nAng bank transfer ay isang opsyon para sa mas malaking deposits. Ang oras ng processing ay karaniwang 2-5 business days depende sa bank. Sinusuportahan ng JPM Trading ang mga transfer sa USD, EUR, at iba pang major currencies. Para sa mga international transfer, ang mga bank charge ng fees angbank. Ang e-wallets gaya ng Skrill, Neteller, at WebMoney ay nag-aalok ng convenient na alternatibo na may agarang processing.\n\nPara magdeposit, mag-log in sa iyong JPM Trading account at mag-navigate sa deposit section. Pumili ng ginustong paraan ng pagbabayad at ilagay ang halagang gusto mong i-deposit. Ikaw ay i-redirect sa isang secure na payment page para makumpleto ang transaksyon. Hindi nagti-charge ang JPM Trading ng anumang fees para sa deposits, ngunit suriin ang iyong payment provider para sa anumang mga nauugnay na charges.\n\nAng minimum deposit ay $10 o ang katumbas sa ibang currencies. Para sa maximum deposits, ito ay iba-iba batay sa paraan ng pagbabayad at antas ng iyong account. Ang mga account na may kumpletong verification ay may mas mataas na limits. Laging tiyaking ganap na na-verify ang iyong account para sa pinakamataas na limitasyon.",
+        "readTime": "4 minuto"
+      },
+      {
+        "id": "payments-2",
+        "category": "payments",
+        "title": "Proseso ng Withdrawal at Oras ng Pagproseso",
+        "desc": "Paano mabilis at ligtas na i-withdraw ang iyong pondo",
+        "content": "Ang pag-withdraw ng funds mula sa JPM Trading ay simple at secure. Para magsimula ng withdrawal, mag-log in sa iyong account at mag-navigate sa wallet o withdrawal section. Pumili ng paraan ng withdrawal na gusto mong gamitin – ito ay karaniwang dapat katulad ng iyong deposit method para sa mga layuning pangkalusugan. Ilagay ang halagang gusto mong i-withdraw at i-confirm ang request.\n\nAng oras ng processing ay iba-iba batay sa paraan ng pagbabayad. Ang e-wallets ay karaniwang napoproseso sa loob ng 24 na oras ng trabaho, na ginagawa itong pinakamabilis na opsyon para sa withdrawals. Ang credit at debit cards ay nangangailangan ng 3-5 business days bago lumabas ang mga pondo sa iyong account. Ang bank transfer ay ang pinakamabagal, na karaniwang kumukuha ng 5-7 business days depende sa bank at bansa.\n\nAng JPM Trading ay nagpo-proseso ng mga withdrawal request mula Lunes hanggang Biyernes. Ang anumang mga request na ginawa sa weekend o holidays ay ipoproseso sa susunod na business day. Para sa seguridad ng iyong account, ang lahat ng withdrawals ay maaaring dumaan sa verification process. Ito ay isang standard na pamamaraan at tumutulong na protektahan ang iyong mga pondo mula sa unauthorized access.\n\nTandaan na ang JPM Trading ay hindi nagti-charge ng withdrawal fees, ngunit ang mga bank o e-wallet providers ay maaaring mag-charge ng kanilang sariling transaction fees. Ang minimum withdrawal ay $10, at dapat mayroon kang sapat na balance sa iyong account para makumpleto ang withdrawal. Matapos ma-approve ang withdrawal, ang mga pondo ay ide-debit mula sa iyong JPM Trading account at ipoproseso sa pamamagitan ng napiling paraan ng pagbabayad.",
+        "readTime": "4 minuto"
+      }
+    ],
+    "readMore": "Magbasa Pa",
+    "backToList": "Bumalik sa mga Artikulo",
+    "relatedTitle": "Mga Kaugnay na Artikulo",
+    "relatedArticleSubtitle": "Magpatuloy sa paggalugad ng mga aralin sa kategoryang ito"
+  },
+  "about": {
+    "hero": {
+      "title": "Tungkol sa JPM Trading",
+      "subtitle": "Ang JPM Trading ay isang kumpanya ng teknolohiyang pinansyal na awtorisado at pinangangasiwaan ng mga awtoridad, nakatuon sa pagbibigay sa mga mamumuhunan ng simple at maginhawang karanasan sa pangangalakal. Isang makabagong at iba't ibang platform ng pangangalakal, paulit-ulit pinararangalan ng mga parangal tulad ng Pinakamahusay na Mobile Trading Platform at Pinakamapanlikhang Broker.",
+      "description": "Sa pamamagitan ng platform ng JPM Trading, maaari kang mag-invest at mag-trade sa mas malawak na internasyonal na mga pamilihan sa pananalapi, sumasaklaw sa daan-daang sikat na instrumento kabilang ang mga stock, indeks, commodities, at forex. Nakatuon kami sa pagbibigay ng sobrang bilis ng pagpapatupad at maaasahang performance, sinusuportahan ng serbisyo sa customer sa buong araw, tumutulong sa iyo na agad mahuli ang mga pagkakataon sa pamumuhunan at pangangalakal."
+    },
+    "overview": {
+      "title": "Pangkalahatang-ideya ng Kumpanya",
+      "description": "Ang JPM Trading ay isang nangungunang pandaigdigang tagapagbigay ng serbisyo sa online na pangangalakal pinansyal, nakabase sa London, na may mga opisina sa mga sentrong pinansyal tulad ng Singapore, Dubai, at Cyprus. Hawak ng kumpanya ang mga lisensya sa serbisyong pinansyal sa maraming hurisdiksyon. Ang mga pondo ng customer ay hiwalay na pinapanatili sa mga nangungunang institusyong pinansyal tulad ng Barclays at HSBC. Sa higit sa 10 taon ng karanasan sa industriya, ang aming serbisyo ay sumasaklaw sa 180+ bansa at rehiyon, naglilingkod sa higit sa 3,000,000 aktibong trader, na may buwanang dami ng pangangalakal na lumampas sa bilyun-bilyong dolyar ng US.",
+      "stats": [
+        {
+          "title": "10+ Taon",
+          "desc": "Malalim na karanasan sa industriya ng serbisyong pinansyal"
+        },
+        {
+          "title": "3,000,000+",
+          "desc": "Mga aktibong trader sa buong mundo"
+        },
+        {
+          "title": "180+",
+          "desc": "Mga bansa at rehiyong sakop"
+        },
+        {
+          "title": "$50B+",
+          "desc": "Kumulatif na dami ng pangangalakal"
+        },
+        {
+          "title": "5+",
+          "desc": "Mga awtorisadong lisensya sa regulasyon"
+        },
+        {
+          "title": "24/7",
+          "desc": "Suporta sa customer sa buong araw"
+        }
+      ]
+    },
+    "advantages": {
+      "title": "Mga Bentahe na Tatamasan Mo",
+      "features": [
+        {
+          "title": "Mabilis na Withdrawal",
+          "desc": "Mabilis na ma-access ang iyong pondo, maraming paraan ng pagbabayad ang mapagpipilian"
+        },
+        {
+          "title": "Flexible na Trading Options",
+          "desc": "I-customize ang iyong trading experience, mula 30 segundo hanggang ilang oras"
+        },
+        {
+          "title": "Platform na Maaasahan",
+          "desc": "Maaasahan at matatag na performance, bilis ng pagpapatupad sa antas ng millisecond"
+        },
+        {
+          "title": "World-Class na Customer Experience",
+          "desc": "Suporta na lumampas sa inaasahan, propesyonal na team online sa buong araw"
+        }
+      ]
+    },
+    "awards": {
+      "title": "Pagkilala ng Industriya",
+      "subtitle": "Paulit-ulit pinararangalan ng mga parangal sa industriya, kinikilala ng mga awtoridad sa buong mundo",
+      "items": [
+        {
+          "title": "Pinakamahusay na Trading Platform 2024",
+          "organization": "Global Finance Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Pinakamapanlikhang Broker",
+          "organization": "Forex Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Pinakamahusay na Mobile Trading Platform",
+          "organization": "Trading Tech Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Parangal sa Kahusayan sa Edukasyon",
+          "organization": "Finance Education Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Pinakamahusay na Customer Service",
+          "organization": "Client Choice Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Nangungunang Binary Options Platform",
+          "organization": "Digital Trading Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Pinakaligtas na Broker",
+          "organization": "International Finance Magazine",
+          "year": "2023"
+        },
+        {
+          "title": "Parangal sa FinTech Breakthrough ng Taon",
+          "organization": "FinTech Breakthrough Awards",
+          "year": "2023"
+        }
+      ]
+    },
+    "products": {
+      "title": "Aming Mga Produkto at Serbisyo",
+      "items": [
+        {
+          "title": "Binary Options Trading",
+          "desc": "Sumasaklaw sa daan-daang sikat na pandaigdigang instrumento kabilang ang forex, indeks, commodities, cryptocurrency, at stocks, hanggang 92% payout, 30-segundong mabilis na expiry, at one-click na madaling trading",
+          "link": "Magsimulang Mag-trade"
+        },
+        {
+          "title": "Trading Platform",
+          "desc": "Bilis ng pagpapatupad sa antas ng millisecond, walang putol na karanasan sa web at mobile, propesyonal na mga charting tool at real-time na presyo, para sa pinakamahusay na karanasan sa trading",
+          "link": "Tignan ang Aming Platform"
+        },
+        {
+          "title": "Edukasyon",
+          "desc": "Mula sa basics para sa baguhan hanggang sa mga advanced na estratehiya, isang sistematikong learning center, video tutorials, at pagsusuri ng merkado, upang tulungan kang patuloy na mapabuti ang iyong mga kasanayan sa trading",
+          "link": "Matuto ng Trading"
+        }
+      ]
+    },
+    "philosophy": {
+      "title": "Aming Pilosopiya",
+      "subtitle": "Nakaugat sa pananagutan, inklusibidad, transparency, at inobasyon, na bubuo sa trading ecosystem na maaari mong pagkatiwalaan",
+      "items": [
+        {
+          "title": "Pananagutan",
+          "desc": "Ang trading ay nagpapahiwatig ng makabuluhang panganib at seryoso naming tinutrato ito. Nagpapatakbo ang JPM Trading sa pamamagitan ng mga awtorisadong regulated na entity sa maraming hurisdiksyon, pinapanatili ang pinakamataas na pamantayan ng seguridad, katatagan, at operasyonal na integridad."
+        },
+        {
+          "title": "Inklusibidad",
+          "desc": "Binibigyang-prioridad ang kadalian ng paggamit at inklusibidad upang matugunan ang iba't ibang pangangailangan ng user. Kahit nagpapahusay ka ng iyong mga kasanayan sa trading o nagpapatupad ng mas kumplikadong estratehiya, nagbibigay kami ng mga kinakailangang tool at suporta upang matulungan kang makamit ang iyong mga layunin sa trading."
+        },
+        {
+          "title": "Transparency",
+          "desc": "Pagsunod sa mahigpit na regulasyon upang matiyak ang patas at transparent na environment sa trading. Nagbibigay ng komprehensibong impormasyon tungkol sa mga produkto, presyo, data ng pagpapatupad, at kondisyon ng merkado, kung saan lahat ng bayarin ay malinaw na nakalista nang maaga upang makapagdesisyon ka nang tama."
+        },
+        {
+          "title": "Inobasyon",
+          "desc": "Patuloy na pinapabuti ang bilis ng pagpapatupad, pinapatibay ang kakayahan sa data analytics, at gumagawa ng mas matalinong trading platform. Kami ay nakatuon sa pagpapaunlad sa industriya ng teknolohiyang pinansyal, habang nagbibigay sa mga trader ng kinakailangang competitive edge."
+        }
+      ]
+    },
+    "offices": {
+      "title": "Mga Pandaigdigang Opisina",
+      "subtitle": "Sinasaklaw ang mga pangunahing sentrong pinansyal sa buong mundo, nagbibigay ng lokal na serbisyo para sa iyo",
+      "link": "Mga Opisina sa Apat na Kontinente",
+      "items": [
+        {
+          "city": "London",
+          "country": "United Kingdom",
+          "address": "1 Canada Square, Canary Wharf, London E14 5AB",
+          "image": "/images/offices/london.jpg"
+        },
+        {
+          "city": "Singapore",
+          "country": "Singapore",
+          "address": "8 Marina Boulevard, Marina Bay Financial Centre, Singapore 018981",
+          "image": "/images/offices/singapore.jpg"
+        },
+        {
+          "city": "Dubai",
+          "country": "United Arab Emirates",
+          "address": "Gate Village 4, DIFC, Dubai, UAE",
+          "image": "/images/offices/dubai.jpg"
+        },
+        {
+          "city": "Limassol",
+          "country": "Cyprus",
+          "address": "289, 28 Oktovriou, Limassol 3035, Cyprus",
+          "image": "/images/offices/cyprus.jpg"
+        }
+      ]
+    }
+  },
+  "activity": {
+    "hero": {
+      "tag": "Maraming aktibidad na nagpapatakbo ngayon",
+      "title": "Diverse na Aktibidad, Mas Malaking Gantimpala",
+      "subtitle": "Mula baguhan hanggang bihasa, may aktibidad na bagay sa iyo — sumali at gawing mas mahalaga ang bawat trade.",
+      "cta": "Sumali sa Aktibidad"
+    },
+    "activities": {
+      "title": "Limang Pangunahing Aktibidad",
+      "subtitle": "Sumasaklaw sa bawat yugto ng trading journey, iba't ibang laro at gantimpala.",
+      "rewardLabel": "Gantimpala",
+      "howLabel": "Paano sumali: ",
+      "items": [
+        {
+          "tag": "Eksklusibo sa bagong user",
+          "title": "Planong Pang-umpisa ng Baguhan",
+          "desc": "Isang kumpletong programang gabay para sa baguhan, mula unang deposito hanggang unang trade.",
+          "reward": "Maramihang gantimpala sa baguhan + eksklusibong starter pack",
+          "how": "Magrehistro at mag-sign up nang isang tap sa Activity Center sa app."
+        },
+        {
+          "tag": "May premyo sa pag-imbita",
+          "title": "Gantimpala sa Pag-imbita ng Kaibigan",
+          "desc": "Ibahagi ang personal na invite link — kapag nagrehistro at nagtrade ang kaibigan, parehong may premyo.",
+          "reward": "Walang limitasyong gantimpala sa imbitasyon",
+          "how": "Gumawa ng invite link sa app at ibahagi sa mga kaibigan."
+        },
+        {
+          "tag": "Sukli sa trading",
+          "title": "Gantimpala sa Trading Rebate",
+          "desc": "Bawat trade ay may rebate — mas maraming trade, mas malaking sukli.",
+          "reward": "Patuloy na nadadaragdag na kita sa rebate",
+          "how": "Magtrade gamit ang totoong account, awtomatikong nababuo ang rebate."
+        },
+        {
+          "tag": "Buwanang hamon",
+          "title": "Buwanang Trading Check-in Challenge",
+          "desc": "Mag-check-in ng trading buwan-buwan, buuin ang ritmo — ang pagtitiyaga mismo ay may premyo.",
+          "reward": "Sunud-sunod na check-in rewards",
+          "how": "Mag-sign up sa app ngayong buwan at kumpletuhin ang trading check-ins."
+        },
+        {
+          "tag": "Landas ng progreso",
+          "title": "Trading Advancement Challenge",
+          "desc": "Hamon sa galing para sa mga bihasang trader — patunayan ang galing at manalo ng mas malaki.",
+          "reward": "Tiered na malalaking premyo",
+          "how": "Awtomatikong qualified kapag naabot ang requirement."
+        }
+      ]
+    },
+    "more": {
+      "title": "Marami pang bagong aktibidad",
+      "desc": "Bagong laro at sorpresa na patuloy, abangan."
+    },
+    "benefits": {
+      "title": "Gawing Panahon ng Paglaki at Kita ang Trading Time",
+      "subtitle": "Pagsamahin ang aktibidad sa pang-araw-araw na trading — mas may halaga ang bawat sesyon.",
+      "items": [
+        {
+          "title": "May premyo habang nagtitrade",
+          "desc": "Rebate at check-in rewards habang normal na nagtitrade — dagdag na kita bukod sa profit."
+        },
+        {
+          "title": "Gamitin ang premyo para bawasan ang gastos",
+          "desc": "Ang starter pack at rebate ay maaari nang gamitin sa trading, binabawasan ang gastos sa pagsubok."
+        },
+        {
+          "title": "Ang gawi ay daan sa progreso",
+          "desc": "Ang check-ins at challenges ay tumutulong gumawa ng matatag na ritmo at mapataas ang galing."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Sumali sa Tatlong Hakbang",
+      "subtitle": "Walang kumplikadong rules, pumili ng aktibidad at magsimula na.",
+      "items": [
+        {
+          "title": "Buksan ang Activity Center",
+          "desc": "Tingnan lahat ng aktibidad sa app."
+        },
+        {
+          "title": "Isang tap na sign up",
+          "desc": "Piliin ang aktibidad na bagay sa iyo at sumali agad."
+        },
+        {
+          "title": "Magtrade at kunin ang premyo",
+          "desc": "Abutin ang goal, awtomatikong ipapadala ang premyo."
+        }
+      ],
+      "cta": "Sumali Na"
+    },
+    "note": "Ang detalye ng bawat aktibidad ay batay sa activity page sa app.",
+    "growth": {
+      "tag": "May kanya-kanyang entablado ang baguhan at bihasa",
+      "title": "Mula unang hakbang hanggang pagiging bihasa, may kasama ka sa bawat yugto",
+      "subtitle": "Bagong pasok ka man sa mundo ng trading o bihasang naghahanap ng susunod na antas, may handang growth tasks para sa iyo",
+      "beginner": {
+        "badge": "Para sa Baguhan",
+        "title": "Planong Pang-umpisa ng Baguhan",
+        "desc": "Dinisenyo para sa mga nagsisimula pa lamang — hakbang-hakbang na mga misyon upang kumpihin ang iyong unang mga trade",
+        "points": [
+          {
+            "title": "Mababang hadlang, madaling simula",
+            "desc": "Magsimula sa maliliit na misyon tulad ng pag-register at unang trade, may malinaw na gabay sa bawat hakbang"
+          },
+          {
+            "title": "Matuto kumita habang naglalakbay",
+            "desc": "Kumpletuhin ang misyon, may reward — makakakuha ng tunay na karanasan nang hindi basta-basta"
+          },
+          {
+            "title": "Itanim ang tamang gawi",
+            "desc": "Mula madali hanggang mahirap na disenyo ng misyon para maitaguyod ang maayos na ritmo ng trading"
+          }
+        ]
+      },
+      "advanced": {
+        "badge": "Para sa Bihasa",
+        "title": "Trading Advancement Challenge",
+        "desc": "Gawa para sa mga bihasang trader — mas matatapang na layunin para ilabas ang buong galing mo",
+        "points": [
+          {
+            "title": "Mas mataas na layunin, mas malaking gantimpala",
+            "desc": "Advanced na hamon mula sa dalas ng trading hanggang sa tubo — mas magaling, mas malaking balik"
+          },
+          {
+            "title": "Lampasan ang limitasyon",
+            "desc": "May mga yugtong layunin para manatili ang focus, hasain ang estratehiya at lampasan ang sarili"
+          },
+          {
+            "title": "Pagkilala sa karangalan at galing",
+            "desc": "Ang pagkumpleto ng hamon ay hindi lang gantimpala — ito rin ang tagumpay at karangalan ng mga eksperto"
+          }
+        ]
+      }
+    }
+  },
+  "footer": {
+    "trading": {
+      "title": "Trading",
+      "links": {
+        "binaryOptions": "Binary Options Trading",
+        "platform": "Trading Platform",
+        "webPlatform": "Web Platform",
+        "mobileApp": "Mobile App",
+        "demoTrading": "Demo Trading",
+        "fraudPrevention": "Pag-iwas sa Pandaraya",
+        "withdrawalGuide": "Gabay sa Withdrawal"
+      }
+    },
+    "markets": {
+      "title": "Mercado",
+      "links": {
+        "forex": "Forex",
+        "indices": "Mga Indeks",
+        "commodities": "Mga Komodidad",
+        "crypto": "Cryptocurrency",
+        "stocks": "Mga Aksyon",
+        "marketAnalysis": "Pagsusuri ng Mercado",
+        "allMarkets": "Lahat ng Mercado"
+      }
+    },
+    "learn": {
+      "title": "Matuto",
+      "links": {
+        "basics": "Trading Basics",
+        "riskManagement": "Pamamahala ng Panganib",
+        "strategies": "Mga Estratehiya sa Trading",
+        "technicalAnalysis": "Teknikal na Pagsusuri",
+        "psychology": "Sikolohiya sa Trading",
+        "glossary": "Glosaryo ng Pananalapi",
+        "demoTrading": "Demo Trading"
+      }
+    },
+    "aboutUs": {
+      "title": "Tungkol sa Amin",
+      "links": {
+        "leadership": "Leadership Team",
+        "whyUs": "Bakit Piliin Kami",
+        "security": "Paano Namin Sinisiguro ang Kaligtasan",
+        "history": "Aming Kasaysayan",
+        "offices": "Aming Mga Opisina",
+        "contact": "Makipag-ugnayan",
+        "help": "Tulong"
+      }
+    },
+    "bottom": {
+      "riskWarning": "Ang binary options trading ay nagdudulot ng malaking panganib at maaaring hindi angkop para sa lahat ng investor. Maaari mong mawala ang buong iyong pinuhunan.",
+      "terms": "Mga Tuntunin at Patakaran",
+      "privacy": "Patakaran sa Privacy",
+      "amlKyc": "Patakaran sa Anti-Money Laundering (AML) at Beripikasyon ng Identidad ng Customer (KYC)",
+      "cookies": "Mga Setting ng Cookie",
+      "contact": "Makipag-ugnayan",
+      "email": "support@jpmtrading.com",
+      "restrictedRegionsLabel": "Limitadong Rehiyon: ",
+      "restrictedRegions": "JPMTrading ay hindi nagbibigay ng mga serbisyo sa mga residente ng ilang hurisdiksyon, tulad ng Afghanistan, Albania, Estados Unidos, Bahamas, Barbados, Belarus, Belgium, Botswana, Burkina Faso, Burundi, Cambodia, Canada, Tsina, Cyprus, North Korea, Democratic Republic of the Congo, Republic of the Congo, Ghana, Gibraltar, Iceland, Iraq, Jamaica, Jordan, Mali, Mongolia, Morocco, Mozambique, Myanmar, Nicaragua, Pakistan, Panama, Senegal, Sudan, Syria, Tanzania, Trinidad at Tobago, Uganda, Ukraine, Venezuela, Yemen, Zimbabwe, Russia, Kosovo, South Sudan, Western Sahara, at Greece."
+    }
+  },
+  "common": {
+    "signUp": "Mag-sign Up",
+    "createAccount": "Gumawa ng Account",
+    "learnMore": "Matuto Pa",
+    "viewMore": "Tignan Pa",
+    "readMore": "Magbasa Pa",
+    "startTrading": "Magsimulang Mag-trade",
+    "tryDemo": "Subukan ang Demo Trading",
+    "sell": "Benta",
+    "buy": "Bili",
+    "change": "Pagbabago",
+    "previous": "Nakaraan",
+    "next": "Susunod",
+    "search": "Maghanap",
+    "home": "Home"
+  },
+  "search": {
+    "placeholder": "Maghanap ayon sa code o pangalan, hal. XAUUSD, Ginto",
+    "clear": "Burahin",
+    "history": "Kasaysayan ng paghahanap",
+    "hotTitle": "Mga Sikat na Trade",
+    "noResults": "Walang nahanap na resulta. Sumubok ng ibang keyword.",
+    "noQuotes": "Nilo-load ang mga quote, maghintay lang"
+  },
+  "notFound": {
+    "title": "Hindi Nahanap ang Pahina",
+    "description": "Maaaring inilipat o tinanggal na ang pahina na hinahanap mo.",
+    "back": "Bumalik sa Home"
+  },
+  "cookie": {
+    "notice": "Gumagamit kami ng cookies upang mapabuti ang karanasan sa pag-browse at saliksikin ang trapiko ng site. Ang mahahalagang cookie ay kailangan para gumana ang site; maaari mong pamahalaan ang mga kagustuhan anumang oras.",
+    "privacyLink": "Karagdagang detalye sa Patakaran sa Privacy",
+    "acceptAll": "Tanggapin lahat",
+    "rejectAll": "Mahalaga lamang",
+    "openSettings": "Mga Setting ng Cookie",
+    "modalTitle": "Mga Setting ng Cookie",
+    "save": "I-save ang mga kagustuhan",
+    "necessary": "Mahahalagang cookie",
+    "necessaryDesc": "Kailangan para sa mga pangunahing tampok tulad ng pagpili ng wika, seguridad at sesyon. Palagiang naka-on.",
+    "analytics": "Mga cookie sa analytics",
+    "analyticsDesc": "Tumutulong sa amin na maunawaan kung paano ginagamit ng mga bisita ang site.",
+    "marketing": "Mga cookie sa marketing",
+    "marketingDesc": "Ginagamit upang ipakita ang mga kaugnay na alok at sukatin ang epekto ng mga kampanya."
+  }
+}

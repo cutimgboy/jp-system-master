@@ -1,0 +1,1420 @@
+{
+  "nav": {
+    "home": "Home",
+    "trading": "Trading",
+    "markets": "Markets",
+    "leaderboard": "Leaderboard",
+    "learn": "Learn",
+    "aboutUs": "About Us",
+    "activity": "Promotions",
+    "login": "Log In",
+    "demoTrading": "Demo Trading",
+    "openPlatform": "Open Platform",
+    "tradingDropdown": {
+      "binaryOptions": "Binary Options Trading",
+      "platform": "Trading Platform",
+      "tools": "Trading Tools"
+    },
+    "marketsDropdown": {
+      "forex": "Forex",
+      "indices": "Indices",
+      "commodities": "Commodities",
+      "crypto": "Cryptocurrencies",
+      "stocks": "Stocks"
+    },
+    "learnDropdown": {
+      "beginners": "Beginner Traders",
+      "advanced": "Advanced Traders"
+    },
+    "aboutDropdown": {
+      "aboutUs": "About Us",
+      "getHelp": "Get Help"
+    },
+    "qrModal": {
+      "title": "Scan to Login on Mobile",
+      "subtitle": "Global Popular Assets Trading Platform"
+    },
+    "search": "Search"
+  },
+  "languageSwitcher": {
+    "title": "Select Language",
+    "en": "English",
+    "zh-Hans": "简体中文",
+    "zh-Hant": "繁體中文",
+    "vi": "Tiếng Việt",
+    "th": "ไทย",
+    "id": "Bahasa Indonesia",
+    "ms": "Bahasa Melayu",
+    "fil": "Filipino",
+    "ko": "한국어",
+    "es": "Español",
+    "ar": "العربية",
+    "pt": "Português",
+    "tr": "Türkçe",
+    "ru": "Русский",
+    "hi": "हिन्दी",
+    "ja": "日本語",
+    "bn": "বাংলা",
+    "ur": "اردو"
+  },
+  "home": {
+    "hero": {
+      "title": "Trade Instantly, Seize Global Market Opportunities",
+      "subtitle": "Experience the simplicity of binary options trading with competitive returns and a user-friendly platform",
+      "cta": "Sign Up",
+      "demoCta": "Try Demo Trading",
+      "fallingTitle": "Global Assets at Your Fingertips",
+      "fallingSubtitle": "30+ top-tier assets, all on one screen"
+    },
+    "whyChooseUs": {
+      "title": "Why Choose JPM Trading?",
+      "features": [
+        {
+          "title": "Industry-Highest Payout +92%",
+          "desc": "Up to 92% payout ratio, industry-leading level, maximizing the value of every trade"
+        },
+        {
+          "title": "Low Barrier to Entry",
+          "desc": "Start from just $1, begin your profit journey with zero pressure"
+        },
+        {
+          "title": "Flexible Trading Times",
+          "desc": "Expiry times as short as 30 seconds, flexible selection within 5 minutes, capturing ever-changing market moves"
+        },
+        {
+          "title": "Intuitive Trading Platform",
+          "desc": "Minimalist operation, one-click trading, beginners can start immediately"
+        },
+        {
+          "title": "Zero Trading Fees",
+          "desc": "Regardless of instrument or frequency, always 0 commission, all profits belong to you"
+        },
+        {
+          "title": "Fund Security, Global Compliance",
+          "desc": "Segregated fund custody, strict adherence to international multi-regulation, building bank-grade security"
+        },
+        {
+          "title": "24/7 Professional Support",
+          "desc": "Professional team online around the clock, always responsive, worry-free trading"
+        },
+        {
+          "title": "Global Hot Assets, One Screen",
+          "desc": "Gold, Bitcoin, Nasdaq and more top global assets at a glance, opportunities on one screen"
+        },
+        {
+          "title": "Zero-Latency Orders, Capture Every Second",
+          "desc": "Millisecond matching engine, zero-latency order execution, precisely locking in instant market moves"
+        }
+      ]
+    },
+    "reviews": {
+      "title": "User Reviews & Ratings",
+      "verified": "Verified",
+      "items": [
+        {
+          "date": "2025-06-15",
+          "rating": 5,
+          "country": "China",
+          "flag": "🇨🇳",
+          "text": "Used for three months. Fastest order execution and flexible expiry times I've seen. 30s to 5min all work great for quick trades during breaks. Withdrawals arrive quickly too.",
+          "author": "T*********"
+        },
+        {
+          "date": "2025-06-02",
+          "rating": 5,
+          "country": "Singapore",
+          "flag": "🇸🇬",
+          "text": "Tried several platforms and JPM's payout is genuinely high — 92% is real. Clean interface with no cluttered ads. Smooth operation, beginner-friendly too.",
+          "author": "L******"
+        },
+        {
+          "date": "2025-05-21",
+          "rating": 5,
+          "country": "Japan",
+          "flag": "🇯🇵",
+          "text": "Execution speed is fast, charts are clear. Been trading gold and BTC here for 3 months, no withdrawal issues. Support responds within minutes.",
+          "author": "Y****"
+        },
+        {
+          "date": "2025-05-08",
+          "rating": 4,
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "text": "Started with $1, no pressure. Made a small profit in three weeks. Only wish there were more exotic currency pairs, but overall quite satisfied. Great for practice.",
+          "author": "M******"
+        },
+        {
+          "date": "2025-04-27",
+          "rating": 5,
+          "country": "Russia",
+          "flag": "🇷🇺",
+          "text": "Platform runs stable even during high volatility. Love that there are zero fees — what you earn is what you keep. Withdrawal hit my card in 2 hours. Very reassuring.",
+          "author": "A*****"
+        },
+        {
+          "date": "2025-04-15",
+          "rating": 5,
+          "country": "USA",
+          "flag": "🇺🇸",
+          "text": "Two years trading options. JPM's interface is one of the cleanest I've used. Zero-latency orders with no slippage. Demo account helped me test strategies before going live.",
+          "author": "J****"
+        },
+        {
+          "date": "2025-04-03",
+          "rating": 5,
+          "country": "UAE",
+          "flag": "🇦🇪",
+          "text": "Started with a demo for a week, then switched to real. Profits arrive fast, support is available around the clock. Really friendly for newcomers getting started.",
+          "author": "K***"
+        },
+        {
+          "date": "2025-03-22",
+          "rating": 5,
+          "country": "Vietnam",
+          "flag": "🇻🇳",
+          "text": "Clean trading interface, clear order flow. Love the no-fees aspect — all profits stay mine. First withdrawal arrived in 3 days. Reliable platform.",
+          "author": "N******"
+        },
+        {
+          "date": "2025-03-10",
+          "rating": 5,
+          "country": "South Korea",
+          "flag": "🇰🇷",
+          "text": "Zero fees is amazing. Started from $1 and slowly built up to a few hundred. Has a mobile app too, so I can trade during my commute. Recommended it to friends.",
+          "author": "P***"
+        },
+        {
+          "date": "2025-02-26",
+          "rating": 4,
+          "country": "Indonesia",
+          "flag": "🇮🇩",
+          "text": "Can start trading with just $5. When you get the direction right, payouts really are 90%+. Fairly satisfied, though loading is occasionally slow on weak signal. Hope it improves.",
+          "author": "S******"
+        },
+        {
+          "date": "2025-02-14",
+          "rating": 5,
+          "country": "Philippines",
+          "flag": "🇵🇭",
+          "text": "User-friendly for both beginners and pros. Charts are easy to read, order execution is fast. Compared to other platforms I've tried, the payout rate is clearly higher.",
+          "author": "R****"
+        },
+        {
+          "date": "2025-02-01",
+          "rating": 5,
+          "country": "Thailand",
+          "flag": "🇹🇭",
+          "text": "Clean platform with no distracting ads. Actually profitable, withdrawals arrive within hours. Covers many asset types — gold, bitcoin, forex all available.",
+          "author": "C***"
+        },
+        {
+          "date": "2025-01-20",
+          "rating": 5,
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "text": "Searched a long time for a reliable binary options platform. JPM delivers: fast execution, transparent, good support. 92% payout is top-tier in the industry.",
+          "author": "D******"
+        },
+        {
+          "date": "2025-01-08",
+          "rating": 5,
+          "country": "Malaysia",
+          "flag": "🇲🇾",
+          "text": "Tried many platforms, this one is the most solid. Zero commission, high returns, minimal deposit/withdrawal fees. Great for beginners wanting to learn. Demo is excellent.",
+          "author": "G***"
+        },
+        {
+          "date": "2024-12-25",
+          "rating": 4,
+          "country": "UK",
+          "flag": "🇬🇧",
+          "text": "Solid platform overall. Fast execution, decent asset coverage. Would love to see more indices added in future. Withdrawal processed within 24h, no issues so far.",
+          "author": "E****"
+        },
+        {
+          "date": "2024-12-11",
+          "rating": 5,
+          "country": "India",
+          "flag": "🇮🇳",
+          "text": "Started with $1, now trading $500 per position. The learning center is genuinely helpful for beginners. First withdrawal arrived in 3 hours. Service is on point.",
+          "author": "H***"
+        }
+      ]
+    },
+    "forPros": {
+      "title": "For Professional Traders",
+      "subtitle": "A high-performance trading experience built for advanced investors",
+      "features": [
+        {
+          "title": "High Payout Ratios",
+          "desc": "Up to 90%+ returns on successful trades",
+          "detail": "Industry-leading payouts with auto-settlement at expiry and real-time crediting, so every precise call is richly rewarded."
+        },
+        {
+          "title": "Flexible Expiry Times",
+          "desc": "Customize your trading cycles",
+          "detail": "Multiple expiry frames from 30 seconds to several hours, adapting to scalping, swing, and longer-term strategies with ease."
+        },
+        {
+          "title": "24/7 Support",
+          "desc": "Dedicated account managers",
+          "detail": "Senior account managers on 1-on-1 service with fast VIP-channel response, offering tailored strategy advice and market insights."
+        },
+        {
+          "title": "Free Demo Trading",
+          "desc": "Get $50,000 in demo funds",
+          "detail": "Start with $50,000 in free demo funds — practice the full trading flow and refine strategies risk-free before going live"
+        }
+      ]
+    },
+    "ourMarkets": {
+      "title": "Our Markets",
+      "browseAll": "Browse All Markets",
+      "categories": {
+        "all": "All",
+        "forex": "Forex",
+        "indices": "Indices",
+        "commodities": "Commodities",
+        "crypto": "Cryptocurrencies",
+        "stocks": "Stocks"
+      },
+      "sort": {
+        "mostTraded": "Most Traded",
+        "topGainers": "Top Gainers",
+        "topLosers": "Top Losers",
+        "mostVolatile": "Most Volatile"
+      },
+      "viewMore": "View all instruments"
+    },
+    "forBeginners": {
+      "title": "For Beginner Traders",
+      "subtitle": "A tailored onboarding experience designed for first-time investors",
+      "features": [
+        {
+          "title": "Intuitive Demo Account",
+          "desc": "Practice with zero risk",
+          "detail": "Real-time market data and virtual funds in a fully simulated environment for stress-free strategy practice."
+        },
+        {
+          "title": "Comprehensive Education",
+          "desc": "From beginner to expert",
+          "detail": "Video courses, illustrated tutorials, and market analysis that guide you step by step to master binary options."
+        },
+        {
+          "title": "24/7 Dedicated Support",
+          "desc": "Answers whenever you need them",
+          "detail": "Multilingual support team online around the clock with 1-on-1 expert guidance, so no question goes unanswered."
+        },
+        {
+          "title": "Flexible Investment Amounts",
+          "desc": "Start from just $1",
+          "detail": "Low barrier to enter global markets with multiple tiers, so every investor finds a comfortable pace."
+        }
+      ],
+      "cta": "Sign Up",
+      "ctaTitle": "Ready to start your trading journey?",
+      "ctaSubtitle": "Sign up free — $50,000 in demo funds and real trading from just $1, anytime, anywhere",
+      "ctaNote": "Free demo funds on sign-up, no credit card required"
+    },
+    "globalTraders": {
+      "badge": "Global Trader Community · Live Online",
+      "title": "Invest Globally with 3,000,000 Traders Worldwide",
+      "subtitle": "Spanning 180+ countries and regions, sharing market insights, trading strategies, and profitable moments. Every trader is your companion on the investment journey.",
+      "cta": "Join Now",
+      "stats": [
+        {
+          "value": "3M+",
+          "label": "Active Traders"
+        },
+        {
+          "value": "180+",
+          "label": "Countries"
+        },
+        {
+          "value": "$50B+",
+          "label": "Total Volume"
+        }
+      ],
+      "traders": [
+        {
+          "name": "Alex Chen",
+          "country": "Singapore",
+          "flag": "🇸🇬",
+          "pnl": "+92%"
+        },
+        {
+          "name": "Maria Silva",
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "pnl": "+87%"
+        },
+        {
+          "name": "Yuki Tanaka",
+          "country": "Japan",
+          "flag": "🇯🇵",
+          "pnl": "+91%"
+        },
+        {
+          "name": "Mohammed Ali",
+          "country": "UAE",
+          "flag": "🇦🇪",
+          "pnl": "+85%"
+        },
+        {
+          "name": "Olga Petrov",
+          "country": "Russia",
+          "flag": "🇷🇺",
+          "pnl": "+89%"
+        },
+        {
+          "name": "Sarah Johnson",
+          "country": "USA",
+          "flag": "🇺🇸",
+          "pnl": "+90%"
+        }
+      ]
+    },
+    "threeSteps": {
+      "title": "Start Trading in 3 Steps",
+      "subtitle": "Fast account setup — start your first trade in 30 seconds",
+      "steps": [
+        {
+          "title": "Register Account",
+          "subtitle": "30-second registration",
+          "desc": "Fill in your info, verify your email to activate your account — fully online with zero waiting."
+        },
+        {
+          "title": "Deposit",
+          "subtitle": "Start from just $1",
+          "desc": "Supports bank cards, e-wallets, crypto and more. Zero fees with instant crediting."
+        },
+        {
+          "title": "Start Trading",
+          "subtitle": "300+ popular global assets to choose from",
+          "desc": "Pick your asset and direction, place an order with one click. Auto-settles at expiry with real-time payout."
+        }
+      ]
+    }
+  },
+  "trading": {
+    "hero": {
+      "title": "Trade Binary Options on Hundreds of Markets Through Our Award-Winning Platform",
+      "cta": "Create Account",
+      "demoCta": "Try Demo Account"
+    },
+    "whyTrade": {
+      "title": "Why Trade Binary Options with JPM Trading?",
+      "subtitle": "Six core advantages that safeguard every trade you make",
+      "features": [
+        {
+          "title": "Simple & Transparent",
+          "desc": "Just predict up or down",
+          "detail": "No complex indicators — one click for call or put, with clear P&L visibility that brings trading back to its essence."
+        },
+        {
+          "title": "Easy-to-Use Platform",
+          "desc": "One-click trading",
+          "detail": "Intuitive interface and smooth UX, beginner-friendly with full features and no download required — ready to use instantly."
+        },
+        {
+          "title": "Professional Support",
+          "desc": "24/7 expert assistance",
+          "detail": "Senior analyst team online around the clock, responding to market analysis and strategy queries, accompanying you every step."
+        },
+        {
+          "title": "Fast Deposits & Withdrawals",
+          "desc": "Multiple payment methods",
+          "detail": "Bank cards, e-wallets, crypto and more — zero fees with instant crediting, so your funds are always flexible."
+        },
+        {
+          "title": "Fast Execution",
+          "desc": "Millisecond trade execution",
+          "detail": "Industry-leading order speed with real-time price sync, no slippage or latency — every decision lands precisely."
+        },
+        {
+          "title": "Billions in Volume",
+          "desc": "Over billions traded by clients",
+          "detail": "Trusted by millions of traders worldwide, with deep liquidity ensuring stable order fills — scale that proves strength."
+        }
+      ]
+    },
+    "platforms": {
+      "title": "Trade Across Platforms, Your Way",
+      "web": {
+        "title": "Web Platform",
+        "desc": "Trade directly in your browser, no download needed",
+        "link": "Learn More",
+        "comingSoon": "Coming Soon"
+      },
+      "mobile": {
+        "title": "Mobile App",
+        "desc": "Trade anytime, anywhere",
+        "link": "Learn More"
+      }
+    },
+    "benefits": {
+      "title": "Benefits of Opening a JPMTrading Account",
+      "subtitle": "Everything the JPMTrading app delivers — demo funds, top payouts, campaigns and more, safeguarding your trading",
+      "features": [
+        {
+          "title": "Free Demo Trading",
+          "desc": "Get $50,000 in free demo funds — explore the platform and test strategies with zero risk"
+        },
+        {
+          "title": "Up to 92% Payout",
+          "desc": "Industry-leading payout rates — a correct call delivers substantial returns"
+        },
+        {
+          "title": "Campaigns & Companion Tasks",
+          "desc": "Five campaigns from beginner to advanced plus weekly board prizes, rewards all the way"
+        },
+        {
+          "title": "Fast Withdrawals",
+          "desc": "Multiple payment methods, as fast as 2 hours, zero withdrawal fees"
+        },
+        {
+          "title": "24/7 Customer Service",
+          "desc": "Professional team online around the clock, support in 11 languages"
+        },
+        {
+          "title": "Market Insights & Analysis",
+          "desc": "Real-time quotes, professional charting and in-depth reports for smarter decisions"
+        }
+      ],
+      "stats": [
+        {
+          "value": "92%",
+          "label": "Top Payout"
+        },
+        {
+          "value": "$50,000",
+          "label": "Free Demo Funds"
+        },
+        {
+          "value": "2h",
+          "label": "Fastest Withdrawal"
+        },
+        {
+          "value": "11+",
+          "label": "Languages"
+        }
+      ]
+    },
+    "readMore": {
+      "title": "Read More Before Trading",
+      "items": [
+        {
+          "title": "Beginner's Guide to Binary Options",
+          "desc": "Understand the basic concepts, mechanics and trading process of binary options",
+          "articleId": "basics-1",
+          "category": "basics",
+          "link": "Read Guide"
+        },
+        {
+          "title": "Call or Put: How to Choose Direction",
+          "desc": "Master the core methods for judging market direction",
+          "articleId": "basics-2",
+          "category": "basics",
+          "link": "Read Guide"
+        },
+        {
+          "title": "5 Common Binary Options Trading Strategies",
+          "desc": "From trend-following to reversal strategies, find the method that suits you",
+          "articleId": "strategies-1",
+          "category": "strategies",
+          "link": "Read Guide"
+        }
+      ]
+    },
+    "demo": {
+      "badge": "Free Demo Account",
+      "title": "Get $50,000 in Free Demo Funds",
+      "subtitle": "Every new account comes with $50,000 in virtual funds on the house — practice on live market data with zero risk, then step into the real market when you are ready.",
+      "features": [
+        {
+          "title": "Zero-cost start",
+          "desc": "No deposit required — $50,000 in virtual funds is credited the moment you register."
+        },
+        {
+          "title": "Real-time market data",
+          "desc": "Demo quotes are fully in sync with the real market, so every practice session feels like live trading."
+        },
+        {
+          "title": "Risk-free trial and error",
+          "desc": "Refine your strategies over and over without losing a cent, and find the pace that suits you."
+        },
+        {
+          "title": "One-tap switch to a live account",
+          "desc": "Bring your proven strategy straight into a real account whenever you are ready — a seamless transition."
+        }
+      ],
+      "balanceLabel": "Demo Funds",
+      "pnlLabel": "This Week's P/L",
+      "cta": "Claim Your Demo Funds"
+    },
+    "realAccount": {
+      "title": "Real Accounts Come with Real Rewards",
+      "subtitle": "Live account holders can join a full lineup of exclusive campaigns and companion quests — earn rewards while you trade.",
+      "items": [
+        {
+          "title": "Welcome Deposit Offers",
+          "desc": "Exclusive first-deposit bonuses with multiple payment channels, zero fees and instant credit."
+        },
+        {
+          "title": "Beginner Companion Quests",
+          "desc": "Guided missions from your first deposit to your first trade and beyond — unlock rewards step by step."
+        },
+        {
+          "title": "Weekly Leaderboard Challenge",
+          "desc": "Climb the weekly trading board to win cash prizes and compete with traders worldwide."
+        },
+        {
+          "title": "Dedicated Companion Support",
+          "desc": "24/7 support and a team of analysts by your side, with market insights and strategy tips on demand."
+        }
+      ],
+      "cta": "Create a Live Account"
+    }
+  },
+  "markets": {
+    "hero": {
+      "title": "Access Hundreds of Global Markets",
+      "cta": "Create Account",
+      "demoCta": "Try Demo Account"
+    },
+    "categories": {
+      "title": "Binary Options Markets",
+      "items": [
+        {
+          "title": "Forex",
+          "desc": "Trade major currency pairs",
+          "link": "View Forex"
+        },
+        {
+          "title": "Indices",
+          "desc": "Global stock indices",
+          "link": "View Indices"
+        },
+        {
+          "title": "Commodities",
+          "desc": "Gold, oil, and more",
+          "link": "View Commodities"
+        },
+        {
+          "title": "Stocks",
+          "desc": "Popular individual stocks",
+          "link": "View Stocks"
+        },
+        {
+          "title": "Cryptocurrencies",
+          "desc": "BTC, ETH, and more",
+          "link": "View Crypto"
+        },
+        {
+          "title": "Bonds & Rates",
+          "desc": "Fixed income markets",
+          "link": "View Bonds"
+        }
+      ]
+    },
+    "category": {
+      "forex": {
+        "title": "Forex Trading",
+        "subtitle": "Trade major global currency pairs with tight spreads, deep liquidity, 24/5 access",
+        "count": "30 currency pairs"
+      },
+      "indices": {
+        "title": "Indices Trading",
+        "subtitle": "Cover the world's major stock indices — broad macro trends in one basket",
+        "count": "30 indices"
+      },
+      "commodities": {
+        "title": "Commodities Trading",
+        "subtitle": "Gold, oil, natural gas and other hard assets — a hedge against inflation",
+        "count": "30 instruments"
+      },
+      "crypto": {
+        "title": "Crypto Trading",
+        "subtitle": "BTC, ETH and other major digital assets — 24/7 global trading",
+        "count": "30 coins"
+      },
+      "stocks": {
+        "title": "Stock Trading",
+        "subtitle": "US tech giants and global blue chips — capture corporate growth dividends",
+        "count": "30 stocks"
+      },
+      "stats": {
+        "instruments": "Instruments",
+        "change24h": "24h Change",
+        "tradeNow": "Trade Now"
+      }
+    },
+    "allMarkets": {
+      "title": "All Markets",
+      "search": "Search markets...",
+      "sell": "Sell",
+      "buy": "Buy",
+      "change": "Change"
+    },
+    "explore": {
+      "title": "Explore Binary Options Trading",
+      "items": [
+        {
+          "title": "What are Binary Options?",
+          "link": "Learn Trading Basics"
+        },
+        {
+          "title": "Which Markets Can You Trade?",
+          "link": "Learn More About Each Market"
+        }
+      ]
+    },
+    "leaderboard": {
+      "preview": {
+        "title": "Weekly Trading Leaderboard",
+        "participants": "Participants",
+        "viewAll": "View Full Leaderboard"
+      },
+      "page": {
+        "title": "Weekly Trading Leaderboard",
+        "subtitle": "A weekly arena of real global trading — show your skill, win cash rewards and earn your own hall of fame.",
+        "cta": "Create Account",
+        "demoCta": "Try Demo Account",
+        "prize": "Cash Prize Pool",
+        "participants": "Participants",
+        "weekRange": "Period"
+      },
+      "tabs": {
+        "winRate": "Win Rate",
+        "profit": "Profit",
+        "amount": "Volume"
+      },
+      "table": {
+        "user": "User",
+        "trades": "Trades",
+        "winRate": "Win Rate",
+        "profit": "Profit",
+        "amount": "Volume"
+      },
+      "empty": "No leaderboard data yet",
+      "deposit": {
+        "title": "Deposit Highlights",
+        "subtitle": "Live updates from real users",
+        "deposited": "deposited",
+        "unlocked": "reward unlocked"
+      },
+      "disclaimer": {
+        "title": "Disclaimer & Compliance",
+        "data": "Data notice: All trading data on this leaderboard is based on platform system records and only reflects user trading activity and periodic results. It does not constitute any investment advice or income guarantee.",
+        "antiCheat": "Anti-cheating: The platform strictly prohibits any form of trade manipulation, including high-frequency trades with minimal positions, multi-account internal hedging, arbitrage with bonus funds, and automated scripts/EAs. Violators may be disqualified, denied rewards, and have accounts frozen with historical gains clawed back.",
+        "interpretation": "The platform reserves the final right to interpret leaderboard rules and reward distribution in case of force majeure or system anomalies."
+      },
+      "heroTag": "Global Real-Trading Arena · Every Week",
+      "glory": {
+        "title": "Why take the weekly stage",
+        "subtitle": "Every trade is more than profit or loss — it is your stage to show the world what you have got",
+        "items": [
+          {
+            "title": "Compete globally",
+            "desc": "Trade alongside real traders from around the world and put your strategy to the true global-market test"
+          },
+          {
+            "title": "Your hall of fame",
+            "desc": "Make the board and get featured across the platform as a star trader in the spotlight"
+          },
+          {
+            "title": "Weekly cash rewards",
+            "desc": "The board resets every week with a $3,000 cash pool — skill and profit both pay off"
+          },
+          {
+            "title": "Proof of progress",
+            "desc": "Win rate, profit and volume are tracked weekly, so every step of growth leaves a mark"
+          }
+        ]
+      },
+      "steps": {
+        "title": "Three steps to the board",
+        "subtitle": "Every week is a fresh start — anyone can top the charts",
+        "items": [
+          {
+            "title": "Create a real account",
+            "desc": "Register and deposit to claim your spot on this week’s board"
+          },
+          {
+            "title": "Trade and shine",
+            "desc": "Execute your strategy in real markets — win rate, profit and volume are all recorded"
+          },
+          {
+            "title": "Climb and get rewarded",
+            "desc": "The weekly board is announced — top traders share the cash pool and the spotlight"
+          }
+        ]
+      },
+      "finalCta": {
+        "title": "This week's board awaits",
+        "subtitle": "Why not let the next name traders remember be yours?",
+        "button": "Register & Compete"
+      }
+    },
+    "instrument": {
+      "chart": {
+        "title": "Price Chart",
+        "ranges": {
+          "week": "1W",
+          "month": "1M",
+          "quarter": "3M",
+          "year": "1Y"
+        },
+        "periodChange": "range change",
+        "loading": "Loading…"
+      },
+      "stats": {
+        "high": "24h High",
+        "low": "24h Low",
+        "open": "Open",
+        "volume": "Volume"
+      },
+      "overview": {
+        "title": "Instrument Overview"
+      },
+      "faq": {
+        "title": "FAQ"
+      },
+      "company": {
+        "title": "Company Information",
+        "name": "Company Name",
+        "ceo": "CEO",
+        "isin": "ISIN Code",
+        "market": "Market",
+        "country": "Country",
+        "listingDate": "Listing Date",
+        "issuePrice": "IPO Price",
+        "foundedYear": "Founded",
+        "fiscalYearEnd": "Fiscal Year End",
+        "employees": "Employees",
+        "website": "Website"
+      },
+      "tradingHours": {
+        "title": "Trading Hours",
+        "note": "Trading hours are subject to the platform's holiday schedule.",
+        "allDay": "24h",
+        "closedAllDay": "Closed all day",
+        "nextDay": "next day"
+      },
+      "cta": {
+        "trade": "Start Trading",
+        "demo": "Try Demo Account",
+        "note": "Create an account to trade this instrument"
+      },
+      "ctaSection": {
+        "title": "Ready to Trade?",
+        "desc": "Trade this instrument anytime with real-time quotes on JPM Trading."
+      },
+      "notFound": {
+        "title": "Instrument Not Found",
+        "desc": "This instrument may have been removed or is not currently available.",
+        "back": "Back to Markets"
+      },
+      "meta": {
+        "title": "Instrument Details"
+      },
+      "coin": {
+        "title": "Coin Information",
+        "marketCapRank": "Market Cap Rank",
+        "marketCap": "Market Cap",
+        "fullyDiluted": "Fully Diluted Market Cap",
+        "circulating": "Circulating Supply",
+        "maxSupply": "Max Supply",
+        "totalSupply": "Total Supply",
+        "issueDate": "Launch Date",
+        "ath": "All-Time High",
+        "atl": "All-Time Low"
+      }
+    }
+  },
+  "learn": {
+    "title": "Trading Education Center",
+    "metaDescription": "JPM Trading learning hub: binary options basics, trading strategies, risk management and market analysis articles to sharpen your trading skills systematically.",
+    "backToList": "Back to Articles",
+    "search": "Search learning articles...",
+    "categories": {
+      "all": "📚 All",
+      "basics": "📊 Binary Options Basics",
+      "strategies": "📈 Trading Strategies",
+      "risk": "🛡️ Risk Management",
+      "technical": "📉 Technical Analysis",
+      "fundamental": "📰 Fundamental Analysis",
+      "psychology": "🧠 Trading Psychology",
+      "platform": "💻 Platform Guide",
+      "legal": "⚖️ Legal & Regulation",
+      "payments": "💰 Deposit & Withdrawal"
+    },
+    "articles": [
+      {
+        "id": "basics-1",
+        "category": "basics",
+        "title": "Binary Options Beginner's Guide",
+        "desc": "Learn the basic concepts, mechanics, and trading process of binary options",
+        "content": "Binary options trading offers a straightforward way to participate in financial markets with predetermined risk and reward. Unlike traditional trading, you don't need to own the underlying asset – instead, you simply predict whether the price will rise or fall within a specified time frame. This makes binary options accessible to traders who want defined risk exposure without the complexities of margin accounts or leverage.\n\nThe basic mechanics involve selecting an asset, choosing an expiry time, and deciding whether the price will go up (Call) or down (Put). If your prediction is correct at expiration, you receive a fixed payout typically ranging from 70% to 92% of your investment. If incorrect, you lose the amount you staked. This win-or-lose nature means risk management is essential from the very beginning of your trading journey.\n\nTo get started, you'll need to choose a regulated broker, complete account registration, and familiarize yourself with the trading platform. Most platforms offer demo accounts where you can practice with virtual funds before risking real money. Start with small investments and focus on learning market patterns and price behavior before scaling up your trading activity.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "basics-2",
+        "category": "basics",
+        "title": "Call vs Put: How to Choose Your Direction",
+        "desc": "Master the core methods of determining market direction",
+        "content": "Choosing between Call and Put options is the fundamental decision every binary options trader must make. A Call option wins when the price ends above the strike level at expiration, while a Put option wins when the price falls below it. Understanding how to analyze market direction is what separates profitable traders from those who struggle.\n\nTechnical analysis provides several tools for determining direction. Trend lines help identify the overall direction of the market, while support and resistance levels indicate where prices might bounce or break. Candlestick patterns like doji, hammer, and engulfing candles signal potential reversals or continuations. Combining multiple indicators increases your confidence in the direction you choose.\n\nFundamental factors also play a crucial role. Economic news releases, central bank announcements, and geopolitical events can cause sudden market movements. Before entering a trade, check the economic calendar and understand the potential impact of upcoming events. The key is to develop a consistent method for analyzing direction and stick to it, rather than making emotional decisions based on short-term price fluctuations.",
+        "readTime": "6 min"
+      },
+      {
+        "id": "strategies-1",
+        "category": "strategies",
+        "title": "5 Common Binary Options Trading Strategies",
+        "desc": "From trend following to reversal strategies, find the method that suits you",
+        "content": "Successful binary options trading relies on having a clear strategy. The Trend Following strategy is one of the most popular approaches, where traders identify and follow the prevailing market direction. When an asset consistently makes higher highs and higher lows, traders look for Call opportunities. The opposite applies for Put trades during downtrends. This strategy works best during strong, sustained market movements.\n\nThe Reversal strategy involves identifying points where the market is likely to change direction. Traders look for overbought or oversold conditions using indicators like RSI or Stochastic. When these indicators reach extreme levels, a reversal becomes more probable. Support and resistance levels also provide high-probability reversal points where price historically tends to bounce.\n\nThe News Trading strategy capitalizes on market volatility around economic announcements. Traders take positions just before major news releases, anticipating the directional move that typically follows. The Range strategy works best in sideways markets where prices bounce between established support and resistance levels. Finally, the Scalping strategy involves making multiple quick trades throughout the day, capturing small price movements with short expiry times. Each strategy has its own risk profile and requires practice to master.",
+        "readTime": "7 min"
+      },
+      {
+        "id": "strategies-2",
+        "category": "strategies",
+        "title": "How to Create a Trading Plan",
+        "desc": "A complete guide to systematically developing trading strategies",
+        "content": "A trading plan is your roadmap to consistent profitability. It documents your goals, risk tolerance, trading hours, and the strategies you'll employ. Without a written plan, traders tend to make impulsive decisions based on emotions rather than analysis. Your plan should specify which assets you'll trade, when you'll trade them, and how much you'll risk per transaction.\n\nStart by defining your financial goals realistically. Are you looking to generate supplemental income or build long-term wealth? What's your monthly profit target, and what's your maximum acceptable drawdown? These parameters shape every other decision in your plan. Risk management rules should specify maximum risk per trade (typically 1-5% of your account) and daily loss limits.\n\nYour plan must include clear entry and exit criteria. Specify which indicators or price patterns trigger a trade, and define the conditions that close it. Include rules for when NOT to trade – such as during low liquidity periods or when economic news is pending. Review and update your plan regularly as you gain experience and as market conditions evolve.",
+        "readTime": "6 min"
+      },
+      {
+        "id": "risk-1",
+        "category": "risk",
+        "title": "Money Management: Protect Your Trading Capital",
+        "desc": "Learn the core principles of position sizing and capital allocation",
+        "content": "Money management is the foundation of sustainable trading. Without proper capital protection, even the best strategy will eventually fail due to inevitable losing streaks. The primary rule is never to risk more than you can afford to lose. This means your trading capital should be money set aside specifically for trading, not funds needed for daily living expenses or emergency reserves.\n\nPosition sizing determines how much to risk on each individual trade. Professional traders typically risk between 1% and 5% of their account on any single position. This ensures that even a series of losses won't deplete your account significantly. For example, risking 2% per trade means you would need to lose 50 consecutive trades to cut your account in half – an unlikely scenario with a sound strategy.\n\nCapital allocation involves spreading your trading capital across different assets or strategies to reduce overall risk exposure. Avoid concentrating all your funds in a single asset or trade type. Diversification helps smooth out your equity curve and reduces the psychological pressure of individual trades. Additionally, maintain a reserve fund within your account that you never trade – this provides psychological stability during drawdown periods.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "risk-2",
+        "category": "risk",
+        "title": "How to Set Stop Loss and Take Profit",
+        "desc": "Effectively manage risk and reward for each trade",
+        "content": "While binary options don't use traditional stop loss orders since your risk is limited to your stake, implementing mental or platform-based stop losses is crucial for disciplined trading. A stop loss is a predetermined price level where you accept that your trade thesis was wrong and close the position. This prevents the common mistake of holding losing positions hoping for a reversal.\n\nTake profit levels should be set based on realistic market expectations rather than wishful thinking. Analyze recent price swings and identify logical target zones where the price is likely to encounter resistance or support. Setting targets that are too aggressive often leads to frustration when prices reverse just before hitting your goal. Consider the asset's typical volatility and choose expiry times that align with your profit targets.\n\nThe risk-reward ratio guides these decisions. Even in binary options where payouts are fixed, you should aim for strategies where your success rate and payout percentage combine to produce positive expectancy. Calculate the minimum accuracy rate needed to break even (for 80% payout, you need approximately 56% accuracy). Then develop strategies that exceed this threshold consistently.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "technical-1",
+        "category": "technical",
+        "title": "Candlestick Chart Basics: Reading Market Signals",
+        "desc": "Master the most commonly used chart analysis tool",
+        "content": "Candlestick charts display price action in a visual format that reveals market sentiment and potential reversals. Each candlestick shows four key price points: the opening price, closing price, highest price, and lowest price during the time period. The body of the candle is filled or hollow, indicating whether the price rose or fell during that interval.\n\nSingle candle patterns provide quick signals about potential price movement. A Doji forms when opening and closing prices are nearly equal, indicating market indecision. A Hammer has a small body with a long lower wick, suggesting buyers pushed prices back up after initial selling pressure. An Engulfing pattern occurs when a candle's body completely covers the previous candle's body, signaling a potential trend reversal.\n\nMultiple candle patterns offer stronger signals. Three consecutive white soldiers (three rising green candles) indicate strong buying pressure and potential continuation. Conversely, three black crows (three falling red candles) suggest selling dominance. Morning star and evening star patterns consisting of three candles often signal major reversals at the bottom and top of trends respectively.",
+        "readTime": "6 min"
+      },
+      {
+        "id": "technical-2",
+        "category": "technical",
+        "title": "Common Technical Indicators Explained",
+        "desc": "Practical application of RSI, MACD, Bollinger Bands and more",
+        "content": "Technical indicators transform raw price data into actionable signals. The Relative Strength Index (RSI) measures momentum on a scale of 0 to 100. Readings above 70 suggest an asset is overbought and may reverse lower, while readings below 30 indicate oversold conditions ripe for a bounce. Divergences between RSI and price often signal impending reversals.\n\nMACD (Moving Average Convergence Divergence) consists of the MACD line, signal line, and histogram. When the MACD line crosses above the signal line, it generates a bullish signal; crossing below produces a bearish signal. The histogram shows the difference between the two lines, growing larger during strong trends and smaller when momentum weakens.\n\nBollinger Bands consist of a middle band (typically 20-period moving average) with upper and lower bands representing standard deviations of price. When price touches the upper band, the asset may be overbought; touching the lower band suggests oversold conditions. The width of the bands indicates market volatility – narrowing bands (squeeze) often precede significant price movements.",
+        "readTime": "7 min"
+      },
+      {
+        "id": "fundamental-1",
+        "category": "fundamental",
+        "title": "How Economic Data Affects Markets",
+        "desc": "Impact of key data like NFP, CPI on trading",
+        "content": "Economic indicators report the health of economies and significantly impact currency and commodity prices. Non-Farm Payrolls (NFP) data, released monthly, shows employment changes in the United States. Strong NFP figures typically boost the US dollar as they suggest economic growth and potentially higher interest rates. Weak data has the opposite effect, often causing traders to sell dollars.\n\nInflation data, particularly the Consumer Price Index (CPI) and Producer Price Index (PPI), directly influences central bank policy decisions. High inflation may trigger rate hikes to cool the economy, while low inflation might lead to rate cuts. Interest rate differentials between countries drive currency flows and affect binary options on currency pairs.\n\nOther critical indicators include GDP growth rates, manufacturing indices, consumer confidence surveys, and housing data. Each creates different market reactions. Major central bank decisions on interest rates and quantitative easing programs often cause significant volatility. Trading the news requires quick decision-making and carries higher risk, so many traders prefer to wait for initial market reactions before entering positions.",
+        "readTime": "6 min"
+      },
+      {
+        "id": "fundamental-2",
+        "category": "fundamental",
+        "title": "Central Bank Policy and Market Trends",
+        "desc": "How interest rate decisions and monetary policy affect various assets",
+        "content": "Central banks control monetary policy to maintain economic stability, and their decisions move markets globally. The Federal Reserve (US), European Central Bank (ECB), Bank of England (BOE), and Bank of Japan (BOJ) are among the most influential. Their statements, meeting minutes, and interest rate decisions can cause rapid, significant price movements.\n\nInterest rate changes affect currency values directly. Higher rates attract foreign investment seeking better returns, strengthening the domestic currency. Lower rates can weaken currencies as investors seek higher returns elsewhere. Binary options traders on currency pairs must closely monitor central bank communications for hints about future policy direction.\n\nQuantitative easing (QE) programs involve central banks purchasing securities to inject liquidity into the economy. This typically weakens the currency while potentially boosting stock indices and commodities. Conversely, quantitative tightening (QT) removes liquidity and tends to strengthen currencies. Understanding these policy tools helps traders anticipate market movements and position appropriately before major announcements.",
+        "readTime": "6 min"
+      },
+      {
+        "id": "psychology-1",
+        "category": "psychology",
+        "title": "Overcoming Emotional Traps in Trading",
+        "desc": "How greed and fear affect your trading decisions",
+        "content": "Emotions are the enemy of systematic trading. Fear of missing out (FOMO) causes traders to chase prices after a move has already occurred, buying at highs and selling at lows. Greed pushes traders to over-leverage their positions or skip risk management rules in pursuit of larger profits. Both emotions lead to poor decision-making and account depletion.\n\nThe revenge trading cycle is particularly destructive. After a loss, traders feel compelled to immediately recover their money by taking larger or more aggressive positions. This rarely ends well, as emotional state clouds judgment precisely when clear thinking is most needed. Creating and following a trading plan is the best defense against revenge trading.\n\nBuilding emotional discipline requires awareness and practice. Keep a trading journal to identify emotional patterns that lead to poor decisions. After losses, take a break before analyzing what went wrong. Celebrate good trades without becoming overconfident. Mental preparation techniques like visualization and setting daily intention can help you enter trading sessions in the right frame of mind.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "psychology-2",
+        "category": "psychology",
+        "title": "Methods to Maintain Trading Discipline",
+        "desc": "Building stable trading habits and mindset",
+        "content": "Trading discipline separates consistently profitable traders from those who struggle. It involves following your trading plan without exception, even when emotions suggest otherwise. The foundation of discipline is having a well-designed plan that you've thoroughly tested and trust. Random or impulsive trading is the opposite of discipline and typically leads to losses.\n\nEstablishing routines creates structure that supports disciplined trading. Set specific trading hours and stick to them. Pre-market analysis should happen before you see prices, so you're not influenced by current market action. Define in advance which setups you'll take and which you'll skip. This reduces the cognitive load during trading hours and minimizes impulsive decisions.\n\nAccountability mechanisms strengthen discipline. Some traders share their trading journal with mentors or peers. Others use software to track their metrics and alert them when they're deviating from their plan. Regular review of your trading statistics helps identify when discipline is slipping. Remember that discipline is a skill that improves with practice – the more you follow your rules, the more automatic disciplined behavior becomes.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "platform-1",
+        "category": "platform",
+        "title": "How to Register and Verify Your Account",
+        "desc": "Step-by-step account opening process",
+        "content": "Account registration typically takes just a few minutes. You'll need to provide basic personal information including your full name, email address, phone number, and country of residence. Choose a strong password combining letters, numbers, and special characters. Most platforms send a verification email immediately after registration – click the link to activate your account.\n\nIdentity verification (KYC – Know Your Customer) is required by financial regulations. You'll need to upload a government-issued ID such as a passport or driver's license. A proof of address document like a utility bill or bank statement from the past three months may also be required. These documents confirm your identity and help prevent fraud.\n\nThe verification process typically takes 24-48 hours, though some platforms offer instant verification. Once approved, you can fund your account and begin trading. Keep your login credentials secure and enable two-factor authentication if the platform offers it. Regularly update your password and never share your account access with others.",
+        "readTime": "4 min"
+      },
+      {
+        "id": "platform-2",
+        "category": "platform",
+        "title": "Trading Platform Features Guide",
+        "desc": "Comprehensive overview of every feature on the trading interface",
+        "content": "The trading interface typically displays an asset chart with various timeframe options ranging from 1 minute to 1 month. Charts can often be customized with different visual styles including candlestick, line, and bar charts. Most platforms offer technical indicator overlays that you can apply directly to the chart to aid analysis.\n\nThe trade ticket is where you execute positions. It shows the current price, payout percentage, and allows you to select trade size. You can typically set multiple expiry times ranging from 30 seconds to several hours. Some platforms offer early closure features allowing you to exit positions before expiration, though this usually results in a reduced payout.\n\nAccount management features include deposit and withdrawal functions, transaction history, and performance statistics. Many platforms provide educational resources, market analysis, and economic calendars. Demo accounts let you practice with virtual funds. Mobile apps allow trading from anywhere. Take time to explore all features in demo mode before trading live.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "legal-1",
+        "category": "legal",
+        "title": "Legal Status of Binary Options",
+        "desc": "Current regulatory landscape for binary options trading across countries",
+        "content": "Binary options regulation varies significantly by jurisdiction. In the European Economic Area, binary options are regulated under the Markets in Financial Instruments Directive (MiFID). The European Securities and Markets Authority (ESMA) has imposed restrictions on binary options marketing and sales to retail clients due to high loss rates among traders.\n\nIn the United States, binary options are legal and regulated by the Commodity Futures Trading Commission (CFTC). Only regulated exchanges like Nadex are permitted to offer binary options to US residents. Many offshore brokers illegally targeting US traders have faced legal action, so traders should verify their broker's regulatory status.\n\nOther regions have varying approaches. Australia regulates binary options through ASIC with licensing requirements for brokers. The UK has its own regulatory framework through the FCA. Many countries have banned binary options entirely or severely restricted retail access. Always verify that your chosen broker is properly licensed for your country of residence before opening an account.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "legal-2",
+        "category": "legal",
+        "title": "How to Identify a Compliant Trading Platform",
+        "desc": "Key standards for determining platform safety",
+        "content": "Regulatory compliance is the primary indicator of a trustworthy broker. Reputable regulators include the Cyprus Securities and Exchange Commission (CySEC), Financial Conduct Authority (FCA) in the UK, Australian Securities and Investments Commission (ASIC), and the Commodity Futures Trading Commission (CFTC) in the US. Check the broker's website for license numbers and verify these directly on the regulator's website.\n\nSegregated accounts ensure client funds are kept separate from company operating funds. This protects your money if the broker faces financial difficulties. Negative balance protection prevents you from losing more than your initial deposit – a crucial safety feature.\n\nLook for brokers offering transparent pricing with no hidden fees. Reliable platforms provide educational resources, responsive customer support, and fair trading conditions. Avoid brokers making unrealistic profit promises or pressuring you to deposit quickly. Reading independent reviews and checking online forums can reveal red flags that regulated brokers would never exhibit.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "payments-1",
+        "category": "payments",
+        "title": "Deposit Methods and Process",
+        "desc": "Supported payment methods and deposit steps",
+        "content": "Most binary options brokers offer multiple deposit methods to accommodate traders worldwide. Credit and debit cards (Visa, MasterCard, Maestro) provide instant funding and are widely accepted. Bank wire transfers are reliable but slower, typically taking 3-5 business days. E-wallets like Skrill, Neteller, and WebMoney offer quick transactions with additional privacy.\n\nTo make a deposit, log into your trading account and navigate to the cashier or deposit section. Select your preferred payment method and enter the amount. Some methods require additional verification or may have minimum deposit requirements. Be aware of any deposit fees charged by the broker or payment processor.\n\nCryptocurrency deposits have become increasingly popular, offering fast transactions with lower fees. Bitcoin, Ethereum, and other cryptocurrencies may be accepted depending on the broker. Some platforms only support specific cryptocurrencies. Always check processing times and any associated fees before funding your account.",
+        "readTime": "4 min"
+      },
+      {
+        "id": "payments-2",
+        "category": "payments",
+        "title": "Withdrawal Process and Processing Time",
+        "desc": "How to withdraw your funds quickly and securely",
+        "content": "Withdrawal processes vary by broker but typically follow similar patterns. Submit a withdrawal request through the cashier section of your trading platform. Most brokers require withdrawals to go to the same payment method used for deposits – this is a standard anti-money laundering practice. The minimum withdrawal amount is usually around $10-50.\n\nProcessing times depend on the broker and payment method. E-wallets typically process withdrawals within 24-48 hours once approved. Bank cards and wire transfers may take 3-7 business days. Some brokers offer instant withdrawals for premium account holders. Verify any withdrawal fees before requesting – reputable brokers usually don't charge withdrawal fees.\n\nComplete your account verification before requesting your first withdrawal to avoid delays. Brokers may request additional documentation for large withdrawals. Keep records of all transactions for your personal accounting. Start with smaller withdrawals to ensure the process works smoothly before requesting larger amounts.",
+        "readTime": "4 min"
+      }
+    ],
+    "readMore": "Read More",
+    "relatedTitle": "Related Articles",
+    "relatedArticleSubtitle": "Continue exploring in this category"
+  },
+  "about": {
+    "hero": {
+      "title": "About JPM Trading",
+      "subtitle": "JPM Trading is a financial technology company authorized and regulated by authoritative bodies, focused on providing investors with a simple and convenient trading experience. An innovative and diversified trading platform, repeatedly honored with awards such as Best Mobile Trading Platform and Most Innovative Broker.",
+      "description": "Through the JPM Trading platform, you can invest in and trade a broader range of international financial markets, covering hundreds of popular instruments including stocks, indices, commodities, and forex. We focus on delivering ultra-fast execution speeds and reliable performance, complemented by round-the-clock customer service support, helping you seize investment and trading opportunities in a timely manner."
+    },
+    "overview": {
+      "title": "Company Overview",
+      "description": "JPM Trading is a globally leading online financial trading service provider, headquartered in London, with offices in financial centers such as Singapore, Dubai, and Cyprus. The company holds financial services licenses in multiple jurisdictions. Client funds are independently held in segregated accounts at top-tier financial institutions such as Barclays and HSBC. With over 10 years of industry experience, our services cover 180+ countries and regions, serving more than 3,000,000 active traders, with monthly trading volume exceeding billions of US dollars.",
+      "stats": [
+        {
+          "title": "10+ Years",
+          "desc": "Deep experience in financial services"
+        },
+        {
+          "title": "3,000,000+",
+          "desc": "Active traders worldwide"
+        },
+        {
+          "title": "180+",
+          "desc": "Countries and regions covered"
+        },
+        {
+          "title": "$50B+",
+          "desc": "Cumulative trading volume"
+        },
+        {
+          "title": "5+",
+          "desc": "Authoritative regulatory licenses"
+        },
+        {
+          "title": "24/7",
+          "desc": "Round-the-clock customer support"
+        }
+      ]
+    },
+    "advantages": {
+      "title": "Advantages You Enjoy",
+      "features": [
+        {
+          "title": "Fast Withdrawals",
+          "desc": "Quick access to your funds, multiple payment methods available"
+        },
+        {
+          "title": "Flexible Trading Options",
+          "desc": "Customize your trading experience, from 30 seconds to several hours"
+        },
+        {
+          "title": "A Platform You Can Trust",
+          "desc": "Reliable and stable performance, millisecond-level execution speed"
+        },
+        {
+          "title": "World-Class Customer Experience",
+          "desc": "Support that exceeds expectations, professional team online around the clock"
+        }
+      ]
+    },
+    "awards": {
+      "title": "Industry Recognition",
+      "subtitle": "Repeatedly honored with industry awards, recognized by authoritative global institutions",
+      "items": [
+        {
+          "title": "Best Trading Platform 2024",
+          "organization": "Global Finance Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Most Innovative Broker",
+          "organization": "Forex Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Best Mobile Trading Platform",
+          "organization": "Trading Tech Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Excellence in Education Award",
+          "organization": "Finance Education Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Best Customer Service",
+          "organization": "Client Choice Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Top Binary Options Platform",
+          "organization": "Digital Trading Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Safest Broker",
+          "organization": "International Finance Magazine",
+          "year": "2023"
+        },
+        {
+          "title": "FinTech Breakthrough Award of the Year",
+          "organization": "FinTech Breakthrough Awards",
+          "year": "2023"
+        }
+      ]
+    },
+    "products": {
+      "title": "Our Products & Services",
+      "items": [
+        {
+          "title": "Binary Options Trading",
+          "desc": "Covering hundreds of popular global instruments including forex, indices, commodities, cryptocurrencies, and stocks, with up to 92% payout, 30-second fast expiry, and one-click easy trading",
+          "link": "Start Trading"
+        },
+        {
+          "title": "Trading Platform",
+          "desc": "Millisecond-level execution speed, seamless cross-web and mobile experience, professional charting tools and real-time quotes, for an ultimate trading experience",
+          "link": "View Our Platform"
+        },
+        {
+          "title": "Education",
+          "desc": "From beginner basics to advanced strategies, a systematic learning center, video tutorials, and market analysis to help you continuously improve your trading skills",
+          "link": "Learn Trading"
+        }
+      ]
+    },
+    "philosophy": {
+      "title": "Our Philosophy",
+      "subtitle": "Built on responsibility, inclusivity, transparency, and innovation, creating a trading ecosystem you can trust",
+      "items": [
+        {
+          "title": "Responsibility",
+          "desc": "Trading involves significant risk, and we take this very seriously. JPM Trading operates through authoritatively regulated entities across multiple jurisdictions, maintaining the highest standards of safety, stability, and operational integrity."
+        },
+        {
+          "title": "Inclusivity",
+          "desc": "Prioritizing ease of use and inclusivity to meet diverse user needs. Whether you are honing your trading skills or executing more complex strategies, we provide the tools and support you need to achieve your trading goals."
+        },
+        {
+          "title": "Transparency",
+          "desc": "Adhering to strict regulation to ensure a fair and transparent trading environment. We provide comprehensive information on products, pricing, execution data, and market conditions, with all fees clearly listed upfront so you can make informed decisions."
+        },
+        {
+          "title": "Innovation",
+          "desc": "Continuously improving execution speed, strengthening data analytics capabilities, and building a smarter trading platform. We are committed to leading the financial technology industry while providing traders with the competitive edge they need."
+        }
+      ]
+    },
+    "offices": {
+      "title": "Global Offices",
+      "subtitle": "Covering major financial centers worldwide, providing localized service for you",
+      "link": "Offices on Four Continents",
+      "items": [
+        {
+          "city": "London",
+          "country": "United Kingdom",
+          "address": "1 Canada Square, Canary Wharf, London E14 5AB",
+          "image": "/images/offices/london.jpg"
+        },
+        {
+          "city": "Singapore",
+          "country": "Singapore",
+          "address": "8 Marina Boulevard, Marina Bay Financial Centre, Singapore 018981",
+          "image": "/images/offices/singapore.jpg"
+        },
+        {
+          "city": "Dubai",
+          "country": "United Arab Emirates",
+          "address": "Gate Village 4, DIFC, Dubai, UAE",
+          "image": "/images/offices/dubai.jpg"
+        },
+        {
+          "city": "Limassol",
+          "country": "Cyprus",
+          "address": "289, 28 Oktovriou, Limassol 3035, Cyprus",
+          "image": "/images/offices/cyprus.jpg"
+        }
+      ]
+    }
+  },
+  "activity": {
+    "hero": {
+      "tag": "Multiple campaigns live now",
+      "title": "More Campaigns, Bigger Rewards",
+      "subtitle": "From your first trade to pro level, there's always a campaign for you — join in and make every trade count.",
+      "cta": "Join a Campaign"
+    },
+    "activities": {
+      "title": "Explore Our Campaigns",
+      "subtitle": "Five signature campaigns covering your whole trading journey — each with its own rewards.",
+      "rewardLabel": "Rewards",
+      "howLabel": "How to join: ",
+      "items": [
+        {
+          "tag": "Newcomer Exclusive",
+          "title": "Beginner Launch Plan",
+          "desc": "A guided growth program built for new traders — from your first deposit to your first trade, we've got you covered.",
+          "reward": "Multi-tier newcomer rewards + exclusive starter pack",
+          "how": "Register and enroll in the campaign center in one tap."
+        },
+        {
+          "tag": "Invite & Earn",
+          "title": "Invite Friends Rewards",
+          "desc": "Share your personal invite link — when friends register and trade, you both earn.",
+          "reward": "Uncapped referral rewards",
+          "how": "Generate your invite link in the app and share it with friends."
+        },
+        {
+          "tag": "Trading Perk",
+          "title": "Trading Rebate Rewards",
+          "desc": "Every trade you make earns a rebate — the more you trade, the more you get back.",
+          "reward": "Ongoing rebate income",
+          "how": "Trade with a live account and rebates accrue automatically."
+        },
+        {
+          "tag": "Monthly Challenge",
+          "title": "Monthly Trading Check-in",
+          "desc": "Keep a monthly trading streak and build the habit — consistency itself is rewarded.",
+          "reward": "Streak check-in rewards",
+          "how": "Enroll this month in the app and complete your trading check-ins."
+        },
+        {
+          "tag": "Level Up",
+          "title": "Trading Advancement Challenge",
+          "desc": "A skill-based challenge for advancing traders — prove your edge and win bigger.",
+          "reward": "Tiered challenge prizes",
+          "how": "Automatically enrolled once you reach the qualifying bar."
+        }
+      ]
+    },
+    "more": {
+      "title": "More Campaigns Coming",
+      "desc": "New campaigns and surprises keep landing — stay tuned."
+    },
+    "benefits": {
+      "title": "Turn Trading Time into Growth and Earnings",
+      "subtitle": "Combine campaigns with your daily trading — every session becomes more valuable.",
+      "items": [
+        {
+          "title": "Earn rewards while you trade",
+          "desc": "Rebates and check-in rewards accrue alongside your normal trading — extra income on top of your profits."
+        },
+        {
+          "title": "Rewards lower your costs",
+          "desc": "Newcomer packs and rebates go straight back into trading, reducing the cost of trial and error."
+        },
+        {
+          "title": "Habits drive progress",
+          "desc": "Check-ins and advancement challenges help you build a steady rhythm and level up your skills."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Join in Three Steps",
+      "subtitle": "No complicated rules — pick a campaign and start now.",
+      "items": [
+        {
+          "title": "Open the Campaign Center",
+          "desc": "Find all live campaigns in one place in the app."
+        },
+        {
+          "title": "Enroll with one tap",
+          "desc": "Choose the campaign that suits you and enroll instantly."
+        },
+        {
+          "title": "Trade and claim rewards",
+          "desc": "Complete the goals and rewards arrive automatically."
+        }
+      ],
+      "cta": "Start Now"
+    },
+    "note": "Campaign details are subject to the campaign pages in the app.",
+    "growth": {
+      "tag": "A stage for beginners and pros alike",
+      "title": "From first steps to mastery, with company all the way",
+      "subtitle": "Whether you are just stepping into trading or a seasoned trader seeking a breakthrough, there is a growth path built for you",
+      "beginner": {
+        "badge": "For Beginners",
+        "title": "Beginner Launch Plan",
+        "desc": "Designed for those just starting out — step-by-step missions help you take your first trading steps with confidence",
+        "points": [
+          {
+            "title": "Low barrier, easy start",
+            "desc": "Begin with simple tasks like registering and placing your first trade, each step with clear guidance"
+          },
+          {
+            "title": "Learn and earn as you go",
+            "desc": "Earn rewards while completing tasks, building real experience instead of blind trial and error"
+          },
+          {
+            "title": "Build the right habits",
+            "desc": "Progressive task design helps you establish a steady trading rhythm from day one"
+          }
+        ]
+      },
+      "advanced": {
+        "badge": "For Pros",
+        "title": "Trading Advancement Challenge",
+        "desc": "Built for experienced traders — ambitious goals that unlock your full potential",
+        "points": [
+          {
+            "title": "Higher goals, bigger rewards",
+            "desc": "Advanced challenges across trading frequency, profit and more — the stronger you are, the greater the payoff"
+          },
+          {
+            "title": "Break through your plateau",
+            "desc": "Staged goals keep you sharp, letting you refine strategies and surpass yourself through the challenge"
+          },
+          {
+            "title": "Proof of skill and honor",
+            "desc": "Completing the challenge brings more than rewards — it brings the achievement and halo that belong to top traders"
+          }
+        ]
+      }
+    }
+  },
+  "footer": {
+    "trading": {
+      "title": "Trading",
+      "links": {
+        "binaryOptions": "Binary Options Trading",
+        "platform": "Trading Platform",
+        "webPlatform": "Web Platform",
+        "mobileApp": "Mobile App",
+        "demoTrading": "Demo Trading",
+        "fraudPrevention": "Fraud Prevention",
+        "withdrawalGuide": "Withdrawal Guide"
+      }
+    },
+    "markets": {
+      "title": "Markets",
+      "links": {
+        "forex": "Forex",
+        "indices": "Indices",
+        "commodities": "Commodities",
+        "crypto": "Cryptocurrencies",
+        "stocks": "Stocks",
+        "marketAnalysis": "Market Analysis",
+        "allMarkets": "All Markets"
+      }
+    },
+    "learn": {
+      "title": "Learn",
+      "links": {
+        "basics": "Trading Basics",
+        "riskManagement": "Risk Management",
+        "strategies": "Trading Strategies",
+        "technicalAnalysis": "Technical Analysis",
+        "psychology": "Trading Psychology",
+        "glossary": "Financial Glossary",
+        "demoTrading": "Demo Trading"
+      }
+    },
+    "aboutUs": {
+      "title": "About Us",
+      "links": {
+        "leadership": "Leadership Team",
+        "whyUs": "Why Choose Us",
+        "security": "How We Ensure Security",
+        "history": "Our History",
+        "offices": "Our Offices",
+        "contact": "Contact Us",
+        "help": "Help"
+      }
+    },
+    "bottom": {
+      "riskWarning": "Binary options trading involves significant risk and may not be suitable for all investors. You may lose all your invested capital.",
+      "terms": "Terms & Policies",
+      "privacy": "Privacy Policy",
+      "amlKyc": "Anti-Money Laundering (AML) and Customer Identity Verification (KYC) Policy",
+      "cookies": "Cookie Settings",
+      "contact": "Contact Us",
+      "email": "support@jpmtrading.com",
+      "restrictedRegionsLabel": "Restricted Regions: ",
+      "restrictedRegions": "JPMTrading does not provide services to residents of certain jurisdictions, such as Afghanistan, Albania, the United States, the Bahamas, Barbados, Belarus, Belgium, Botswana, Burkina Faso, Burundi, Cambodia, Canada, China, Cyprus, North Korea, the Democratic Republic of the Congo, the Republic of the Congo, Ghana, Gibraltar, Iceland, Iraq, Jamaica, Jordan, Mali, Mongolia, Morocco, Mozambique, Myanmar, Nicaragua, Pakistan, Panama, Senegal, Sudan, Syria, Tanzania, Trinidad and Tobago, Uganda, Ukraine, Venezuela, Yemen, Zimbabwe, Russia, Kosovo, South Sudan, Western Sahara, and Greece."
+    }
+  },
+  "common": {
+    "signUp": "Sign Up",
+    "createAccount": "Create Account",
+    "learnMore": "Learn More",
+    "viewMore": "View More",
+    "readMore": "Read More",
+    "startTrading": "Start Trading",
+    "tryDemo": "Try Demo Trading",
+    "sell": "Sell",
+    "buy": "Buy",
+    "change": "Change",
+    "previous": "Previous",
+    "next": "Next",
+    "search": "Search",
+    "home": "Home"
+  },
+  "search": {
+    "placeholder": "Search by symbol or name, e.g. XAUUSD, Gold",
+    "clear": "Clear",
+    "history": "Recent searches",
+    "hotTitle": "Hot Trades",
+    "noResults": "No results found. Try another keyword.",
+    "noQuotes": "Loading quotes, please wait"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "The page you are looking for may have been moved or removed.",
+    "back": "Back to Home"
+  },
+  "cookie": {
+    "notice": "We use cookies to improve your browsing experience and analyze site traffic. Essential cookies are required for the site to function. You can manage your preferences at any time.",
+    "privacyLink": "Learn more in our Privacy Policy",
+    "acceptAll": "Accept all",
+    "rejectAll": "Essential only",
+    "openSettings": "Cookie settings",
+    "modalTitle": "Cookie settings",
+    "save": "Save preferences",
+    "necessary": "Essential cookies",
+    "necessaryDesc": "Required for core site functions such as language selection, security and session management. Always active.",
+    "analytics": "Analytics cookies",
+    "analyticsDesc": "Help us understand how visitors use the site so we can measure and improve its performance.",
+    "marketing": "Marketing cookies",
+    "marketingDesc": "Used to show you relevant offers and measure the effectiveness of campaigns."
+  }
+}

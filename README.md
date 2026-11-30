@@ -145,6 +145,8 @@ REDIS_PORT=6379
 
 ## Docker 一键部署
 
+带官网的生产环境请使用 [生产部署指南](deploy/README.md)。以下为本地和开发环境的基础 Compose 用法。
+
 项目适合拆成 6 个容器：
 
 - `mysql`: MySQL 8 数据库

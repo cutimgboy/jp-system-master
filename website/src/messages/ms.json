@@ -1,0 +1,1420 @@
+{
+  "nav": {
+    "home": "Utama",
+    "trading": "Dagangan",
+    "markets": "Pasaran",
+    "leaderboard": "Kedudukan",
+    "learn": "Belajar",
+    "aboutUs": "Tentang Kami",
+    "activity": "Promosi",
+    "login": "Log Masuk",
+    "demoTrading": "Dagangan Demo",
+    "openPlatform": "Buka Platform",
+    "tradingDropdown": {
+      "binaryOptions": "Dagangan Opsi Binari",
+      "platform": "Platform Dagangan",
+      "tools": "Alat Dagangan"
+    },
+    "marketsDropdown": {
+      "forex": "Forex",
+      "indices": "Indeks",
+      "commodities": "Komoditi",
+      "crypto": "Mata Wang Kripto",
+      "stocks": "Saham"
+    },
+    "learnDropdown": {
+      "beginners": "Peniaga Pemula",
+      "advanced": "Peniaga Mahir"
+    },
+    "aboutDropdown": {
+      "aboutUs": "Tentang Kami",
+      "getHelp": "Dapatkan Bantuan"
+    },
+    "qrModal": {
+      "title": "Imbas untuk Log Masuk di Telefon",
+      "subtitle": "Platform Pelaburan Aset Popular Global"
+    },
+    "search": "Cari"
+  },
+  "languageSwitcher": {
+    "title": "Pilih Bahasa",
+    "en": "English",
+    "zh-Hans": "简体中文",
+    "zh-Hant": "繁體中文",
+    "vi": "Tiếng Việt",
+    "th": "ไทย",
+    "id": "Bahasa Indonesia",
+    "ms": "Bahasa Melayu",
+    "fil": "Filipino",
+    "ko": "한국어",
+    "es": "Español",
+    "ar": "العربية",
+    "pt": "Português",
+    "tr": "Türkçe",
+    "ru": "Русский",
+    "hi": "हिन्दी",
+    "ja": "日本語",
+    "bn": "বাংলা",
+    "ur": "اردو"
+  },
+  "home": {
+    "hero": {
+      "title": "Dagangan Segera, Rebut Peluang Pasaran Global",
+      "subtitle": "Alami kemudahan dagangan opsi binari dengan pulangan yang kompetitif dan platform yang mesra pengguna",
+      "cta": "Daftar",
+      "demoCta": "Cuba Dagangan Demo",
+      "fallingTitle": "Aset Global di Hujung Jari Anda",
+      "fallingSubtitle": "30+ aset kelas atas, dalam satu skrin"
+    },
+    "whyChooseUs": {
+      "title": "Mengapa Memilih JPM Trading?",
+      "features": [
+        {
+          "title": "Kadar Bayaran Tertinggi +92%",
+          "desc": "Kadar bayaran sehingga 92%, tahap terkemuka industri, memaksimumkan nilai setiap dagangan"
+        },
+        {
+          "title": "Halangan Kemasukan Rendah",
+          "desc": "Mulakan dari hanya $1, mula perjalanan keuntungan tanpa tekanan"
+        },
+        {
+          "title": "Masa Dagangan Fleksibel",
+          "desc": "Masa tamat serendah 30 saat, pilihan fleksibel dalam 5 minit, menangkap pergerakan pasaran yang berubah-ubah"
+        },
+        {
+          "title": "Platform Dagangan Intuitif",
+          "desc": "Pengendalian minimal, dagangan satu klik, pemula boleh mula serta-merta"
+        },
+        {
+          "title": "0 Yuran Dagangan",
+          "desc": "Tidak kira instrumen atau kekerapan, sentiasa 0 komisen, semua keuntungan milik anda"
+        },
+        {
+          "title": "Keselamatan Dana, Pematuhan Global",
+          "desc": "Penjagaan dana berasingan, pematuhan ketat peraturan antarabangsa, membina keselamatan peringkat bank"
+        },
+        {
+          "title": "Sokongan Profesional 24/7",
+          "desc": "Pasukan profesional dalam talian sepanjang masa, sentiasa responsif, dagangan tanpa bimbang"
+        },
+        {
+          "title": "Aset Panas Global, Satu Skrin",
+          "desc": "Emas, Bitcoin, Nasdaq dan lebih banyak aset terkemuka dunia dalam satu pandangan, peluang satu skrin"
+        },
+        {
+          "title": "Pesanan Tanpa Lengah, Tangkap Setiap Saat",
+          "desc": "Enjin pemadanan milisaat, pelaksanaan pesanan tanpa lengah, mengunci pergerakan pasaran dengan tepat"
+        }
+      ]
+    },
+    "reviews": {
+      "title": "Ulasan & Penilaian Pengguna",
+      "verified": "Disahkan",
+      "items": [
+        {
+          "date": "2025-06-15",
+          "rating": 5,
+          "country": "China",
+          "flag": "🇨🇳",
+          "text": "Gunakan tiga bulan, pelaksanaan pesanan pantas, masa luput fleksibel. 30 saat hingga 5 minit boleh dipilih, sesuai untuk trade waktu lapang. Pengeluaran juga cepat.",
+          "author": "T*********"
+        },
+        {
+          "date": "2025-06-02",
+          "rating": 5,
+          "country": "Singapura",
+          "flag": "🇸🇬",
+          "text": "Cuba beberapa platform, payout JPM memang tinggi, 92% itu betul. Antara muka bersih tanpa iklan, operasi lancar, mesra pemula.",
+          "author": "L******"
+        },
+        {
+          "date": "2025-05-21",
+          "rating": 5,
+          "country": "Jepun",
+          "flag": "🇯🇵",
+          "text": "Kelajuan pelaksanaan cepat, graf jelas. Trade emas dan BTC tiga bulan, pengeluaran tiada masalah. Support respon dalam beberapa minit.",
+          "author": "Y****"
+        },
+        {
+          "date": "2025-05-08",
+          "rating": 4,
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "text": "Mula dari $1, tanpa tekanan. Tiga minggu sudah keuntungan kecil. Hanya harap lebih banyak pasangan mata wang, tapi secara keseluruhan berpuas hati.",
+          "author": "M******"
+        },
+        {
+          "date": "2025-04-27",
+          "rating": 5,
+          "country": "Rusia",
+          "flag": "🇷🇺",
+          "text": "Platform stabil walaupun volatilitas tinggi. Paling suka tanpa fi, untung berapa dapat berapa. Pengeluaran 2 jam sampai.",
+          "author": "A*****"
+        },
+        {
+          "date": "2025-04-15",
+          "rating": 5,
+          "country": "AS",
+          "flag": "🇺🇸",
+          "text": "Dua tahun trade opsyen, antara muka JPM paling bersih. Pesanan zero-latency tanpa slippage, akaun demo bantu test strategi sebelum live.",
+          "author": "J****"
+        },
+        {
+          "date": "2025-04-03",
+          "rating": 5,
+          "country": "UAE",
+          "flag": "🇦🇪",
+          "text": "Mula dengan demo seminggu, kemudian akaun sebenar. Untung masuk cepat, support online 24/7. Mesra untuk pemula.",
+          "author": "K***"
+        },
+        {
+          "date": "2025-03-22",
+          "rating": 5,
+          "country": "Vietnam",
+          "flag": "🇻🇳",
+          "text": "Antara muka bersih, aliran pesanan jelas. Suka tanpa fi, untung semua milik saya. Pengeluaran pertama tiga hari sampai, boleh dipercayai.",
+          "author": "N******"
+        },
+        {
+          "date": "2025-03-10",
+          "rating": 5,
+          "country": "Korea",
+          "flag": "🇰🇷",
+          "text": "Tanpa fi memang bagus. Dari $1 perlahan naik ke ratusan. Ada app mobile, boleh trade semasa commute. Dah recommend ke rakan.",
+          "author": "P***"
+        },
+        {
+          "date": "2025-02-26",
+          "rating": 4,
+          "country": "Indonesia",
+          "flag": "🇮🇩",
+          "text": "Modal $5 boleh mula trading, arah betul payout 90%+. Cukup puas, tapi kadang-kadang loading perlahan di isyarat lemah. Harap diperbaiki.",
+          "author": "S******"
+        },
+        {
+          "date": "2025-02-14",
+          "rating": 5,
+          "country": "Filipina",
+          "flag": "🇵🇭",
+          "text": "Mesra pemula dan pro. Graf mudah dibaca, pelaksanaan cepat. Berbanding platform lain, payout jelas lebih tinggi.",
+          "author": "R****"
+        },
+        {
+          "date": "2025-02-01",
+          "rating": 5,
+          "country": "Thailand",
+          "flag": "🇹🇭",
+          "text": "Platform bersih, tiada iklan ganggu. Benar-benar profitable, pengeluaran dalam beberapa jam. Pelbagai aset — emas, bitcoin, forex.",
+          "author": "C***"
+        },
+        {
+          "date": "2025-01-20",
+          "rating": 5,
+          "country": "Sepanyol",
+          "flag": "🇪🇸",
+          "text": "Lama cari platform opsyen binari boleh dipercayai. JPM memenuhi: pelaksanaan cepat, telus, support baik. 92% top industri.",
+          "author": "D******"
+        },
+        {
+          "date": "2025-01-08",
+          "rating": 5,
+          "country": "Malaysia",
+          "flag": "🇲🇾",
+          "text": "Cuba banyak platform, ini paling solid. Tanpa komisen, payout tinggi, fi minimum. Sesuai untuk pemula, demo sangat baik.",
+          "author": "G***"
+        },
+        {
+          "date": "2024-12-25",
+          "rating": 4,
+          "country": "UK",
+          "flag": "🇬🇧",
+          "text": "Platform solid. Pelaksanaan cepat, liputan aset mencukupi. Harap tambah lebih banyak indeks. Pengeluaran diproses 24 jam, tiada masalah.",
+          "author": "E****"
+        },
+        {
+          "date": "2024-12-11",
+          "rating": 5,
+          "country": "India",
+          "flag": "🇮🇳",
+          "text": "Mula dari $1, sekarang $500 setiap kedudukan. Pusat pembelajaran membantu pemula. Pengeluaran pertama 3 jam sampai, perkhidmatan baik.",
+          "author": "H***"
+        }
+      ]
+    },
+    "forPros": {
+      "title": "Untuk Peniaga Profesional",
+      "subtitle": "Pengalaman dagangan berprestasi tinggi untuk pelabur lanjutan",
+      "features": [
+        {
+          "title": "Nisbah Pembayaran Tinggi",
+          "desc": "Hingga 90%+ pulangan daripada dagangan berjaya",
+          "detail": "Payout terdepan dalam industri, penyelesaian auto pada tamat tempoh, kredit masa nyata, setiap ramalan tepat dihargai dengan mewah."
+        },
+        {
+          "title": "Masa Tamat Tempoh Fleksibel",
+          "desc": "Sesuaikan kitaran dagangan anda",
+          "detail": "Pelbagai jangka masa dari 30 saat hingga beberapa jam, sesuai untuk strategi scalping, swing, jangka sederhana dan panjang dengan fleksibel."
+        },
+        {
+          "title": "Sokongan 24/7",
+          "desc": "Pengurus akaun khusus",
+          "detail": "Pengurus akaun kanan berkhidmat 1-1, saluran VIP respons pantas, menawarkan nasihat strategi peribadi dan pandangan pasaran."
+        },
+        {
+          "title": "Dagangan demo percuma",
+          "desc": "Terima dana demo $50,000",
+          "detail": "Terima terus dana demo $50,000 selepas mendaftar, pelajari aliran dagangan lengkap dan uji strategi tanpa risiko sebelum akaun sebenar"
+        }
+      ]
+    },
+    "ourMarkets": {
+      "title": "Pasaran Kami",
+      "browseAll": "Layari Semua Pasaran",
+      "categories": {
+        "all": "Semua",
+        "forex": "Forex",
+        "indices": "Indeks",
+        "commodities": "Komoditi",
+        "crypto": "Mata Wang Kripto",
+        "stocks": "Saham"
+      },
+      "sort": {
+        "mostTraded": "Paling Banyak Didagangkan",
+        "topGainers": "Naik Terbanyak",
+        "topLosers": "Turun Terbanyak",
+        "mostVolatile": "Paling Tidak Stabil"
+      },
+      "viewMore": "Lihat semua instrumen"
+    },
+    "forBeginners": {
+      "title": "Untuk Peniaga Pemula",
+      "subtitle": "Pengalaman permulaan direka khas untuk pelabur kali pertama",
+      "features": [
+        {
+          "title": "Akaun Demo Intuitif",
+          "desc": "Berlatih tanpa risiko",
+          "detail": "Data pasaran masa nyata dan dana maya dalam persekitaran simulasi penuh untuk latihan strategi tanpa bimbang."
+        },
+        {
+          "title": "Pendidikan Komprehensif",
+          "desc": "Dari pemula hingga pakar",
+          "detail": "Kursus video, tutorial ilustrasi, dan analisis pasaran yang membimbing anda langkah demi langkah menguasai opsyen binari."
+        },
+        {
+          "title": "Sokongan Khusus 24/7",
+          "desc": "Jawapan bila-bila masa anda perlukan",
+          "detail": "Pasukan sokongan pelbagai bahasa online 24 jam dengan bimbingan pakar 1-1, tiada soalan tanpa jawapan."
+        },
+        {
+          "title": "Jumlah Pelaburan Fleksibel",
+          "desc": "Mula dari hanya $1",
+          "detail": "Halangan rendah untuk masuk pasaran global dengan pelbagai paras, supaya setiap pelabur menemui ritma yang selesa."
+        }
+      ],
+      "cta": "Daftar",
+      "ctaTitle": "Sedia untuk memulakan perjalanan perdagangan anda?",
+      "ctaSubtitle": "Daftar percuma — dana demo $50,000 dan perdagangan sebenar bermula dari $1, bila-bila masa",
+      "ctaNote": "Dapatkan dana demo percuma apabila mendaftar, tanpa kad kredit"
+    },
+    "globalTraders": {
+      "badge": "Komuniti Pedagang Global · Dalam Talian",
+      "title": "Pelaburan Global Bersama 3,000,000 Pedagang",
+      "subtitle": "Merangkumi 180+ negara dan wilayah, berkongsi pandangan pasaran, strategi perdagangan dan momen keuntungan. Setiap pedagang adalah rakan perjalanan pelaburan anda.",
+      "cta": "Sertai Sekarang",
+      "stats": [
+        {
+          "value": "3M+",
+          "label": "Pedagang Aktif"
+        },
+        {
+          "value": "180+",
+          "label": "Negara"
+        },
+        {
+          "value": "$50B+",
+          "label": "Jumlah Volume"
+        }
+      ],
+      "traders": [
+        {
+          "name": "Alex Chen",
+          "country": "Singapura",
+          "flag": "🇸🇬",
+          "pnl": "+92%"
+        },
+        {
+          "name": "Maria Silva",
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "pnl": "+87%"
+        },
+        {
+          "name": "Yuki Tanaka",
+          "country": "Jepun",
+          "flag": "🇯🇵",
+          "pnl": "+91%"
+        },
+        {
+          "name": "Mohammed Ali",
+          "country": "UAE",
+          "flag": "🇦🇪",
+          "pnl": "+85%"
+        },
+        {
+          "name": "Olga Petrov",
+          "country": "Rusia",
+          "flag": "🇷🇺",
+          "pnl": "+89%"
+        },
+        {
+          "name": "Sarah Johnson",
+          "country": "AS",
+          "flag": "🇺🇸",
+          "pnl": "+90%"
+        }
+      ]
+    },
+    "threeSteps": {
+      "title": "Tiga Langkah Mula Trading",
+      "subtitle": "Pembukaan akaun pantas, mula trade pertama dalam 30 saat",
+      "steps": [
+        {
+          "title": "Daftar Akaun",
+          "subtitle": "Daftar 30 saat",
+          "desc": "Isi maklumat, sahkan email untuk pengaktifan. Sepenuhnya online tanpa menunggu."
+        },
+        {
+          "title": "Deposit",
+          "subtitle": "Mula dari $1",
+          "desc": "Sokong kad bank, e-wallet, crypto. Tanpa fi, serta-merta."
+        },
+        {
+          "title": "Mula Trading",
+          "subtitle": "300+ aset global popular",
+          "desc": "Pilih aset dan arah, pesanan satu klik. Penyelesaian auto, pembayaran real-time."
+        }
+      ]
+    }
+  },
+  "trading": {
+    "hero": {
+      "title": "Dagang Opsi Binari di Ratusan Pasaran Melalui Platform Pemenang Anugerah Kami",
+      "cta": "Buka Akaun",
+      "demoCta": "Cuba Akaun Demo"
+    },
+    "whyTrade": {
+      "title": "Mengapa Dagang Opsi Binari dengan JPM Trading?",
+      "subtitle": "Enam kelebihan teras yang menjaga setiap dagangan anda",
+      "features": [
+        {
+          "title": "Ringkas & Telus",
+          "desc": "Hanya ramal naik atau turun",
+          "detail": "Tanpa penunjuk rumit — satu klik untuk call/put, P&L jelas, mengembalikan dagangan ke esensinya yang ringkas."
+        },
+        {
+          "title": "Platform Mudah Digunakan",
+          "desc": "Dagangan satu klik",
+          "detail": "Antara muka intuitif dan lancar, mesra pemula, penuh ciri tanpa muat turun — terus guna."
+        },
+        {
+          "title": "Sokongan Profesional",
+          "desc": "Bantuan pakar 24/7",
+          "detail": "Pasukan penganalisis kanan online 24/7, menjawab analisis pasaran dan strategi, menemani setiap langkah."
+        },
+        {
+          "title": "Deposit & Pengeluaran Pantas",
+          "desc": "Pelbagai kaedah pembayaran",
+          "detail": "Kad bank, e-wallet, crypto dan lain-lain — tanpa fi, serta-merta, dana sentiasa fleksibel."
+        },
+        {
+          "title": "Pelaksanaan Pantas",
+          "desc": "Pelaksanaan dagangan dalam milisaat",
+          "detail": "Kelajuan order terdepan industri, harga segerak masa nyata, tanpa slippage — setiap keputusan tepat sasaran."
+        },
+        {
+          "title": "Isipadu Berbilion",
+          "desc": "Klien telah berdagang lebih berbilion",
+          "detail": "Dipercayai berjuta peniaga global, kecairan dalam memastikan padanan order stabil — skala membuktikan kekuatan."
+        }
+      ]
+    },
+    "platforms": {
+      "title": "Dagangan Merentas Platform, Mengikut Cara Anda",
+      "web": {
+        "title": "Platform Web",
+        "desc": "Dagang terus dalam pelayar, tiada muat turun diperlukan",
+        "link": "Ketahui Lebih Lanjut",
+        "comingSoon": "Akan Datang, Nantikan"
+      },
+      "mobile": {
+        "title": "Aplikasi Mudah Alih",
+        "desc": "Dagang bila-bila masa, di mana sahaja",
+        "link": "Ketahui Lebih Lanjut"
+      }
+    },
+    "benefits": {
+      "title": "Faedah Membuka Akaun JPMTrading",
+      "subtitle": "Semua kebolehan aplikasi: dana demo, pulangan tinggi, kempen pendamping dan pengeluaran kilat, melindungi dagangan anda",
+      "features": [
+        {
+          "title": "Dagangan demo percuma",
+          "desc": "Terima dana demo percuma $50,000, kenali platform dan uji strategi tanpa risiko"
+        },
+        {
+          "title": "Kadar bayaran sehingga 92%",
+          "desc": "Kadar bayaran terkemuka industri, ramalan tepat memberi pulangan besar"
+        },
+        {
+          "title": "Kempen & tugasan pendamping",
+          "desc": "Lima kempen dari pemula hingga mahir plus hadiah papan mingguan, ganjaran berterusan"
+        },
+        {
+          "title": "Pengeluaran pantas",
+          "desc": "Pelbagai kaedah pembayaran, terpantas 2 jam, tanpa caj pengeluaran"
+        },
+        {
+          "title": "Perkhidmatan pelanggan 24/7",
+          "desc": "Pasukan profesional dalam talian sepanjang masa, sokongan 11 bahasa"
+        },
+        {
+          "title": "Wawasan & analisis pasaran",
+          "desc": "Sebut harga sebenar, alat carta profesional dan laporan mendalam untuk keputusan lebih bijak"
+        }
+      ],
+      "stats": [
+        {
+          "value": "92%",
+          "label": "Kadar bayaran tertinggi"
+        },
+        {
+          "value": "$50,000",
+          "label": "Dana demo percuma"
+        },
+        {
+          "value": "2h",
+          "label": "Pengeluaran terpantas"
+        },
+        {
+          "value": "11+",
+          "label": "Pelbagai bahasa"
+        }
+      ]
+    },
+    "readMore": {
+      "title": "Baca Lebih Lanjut Sebelum Dagangan",
+      "items": [
+        {
+          "title": "Panduan Pemula Opsi Binari",
+          "desc": "Fahami konsep asas, mekanisme operasi dan proses dagangan opsi binari",
+          "articleId": "basics-1",
+          "category": "basics",
+          "link": "Baca Panduan"
+        },
+        {
+          "title": "Naik atau Turun: Cara Memilih Arah",
+          "desc": "Kuasai kaedah teras untuk menilai arah pasaran",
+          "articleId": "basics-2",
+          "category": "basics",
+          "link": "Baca Panduan"
+        },
+        {
+          "title": "5 Strategi Dagangan Opsi Binari Biasa",
+          "desc": "Daripada strategi mengikut trend sehingga strategi pembalikan, cari kaedah yang sesuai untuk anda",
+          "articleId": "strategies-1",
+          "category": "strategies",
+          "link": "Baca Panduan"
+        }
+      ]
+    },
+    "demo": {
+      "badge": "Akaun Demo Percuma",
+      "title": "Terima $50,000 Dana Demo Percuma",
+      "subtitle": "Daftar dan terus terima $50,000 dana maya, berlatih tanpa risiko dengan harga pasaran sebenar, kemudian masuk ke pasaran sebenar dengan yakin.",
+      "features": [
+        {
+          "title": "Mula tanpa kos",
+          "desc": "Tiada deposit diperlukan — $50,000 dana maya diberikan serta-merta selepas pendaftaran."
+        },
+        {
+          "title": "Segerak harga sebenar",
+          "desc": "Akaun demo sepenuhnya segerak dengan harga pasaran sebenar, setiap latihan seperti perdagangan sebenar."
+        },
+        {
+          "title": "Kesilapan tanpa risiko",
+          "desc": "Kerugian tidak terasa, strategi boleh diasah berulang kali untuk menemui rentak dagangan yang paling sesuai."
+        },
+        {
+          "title": "Tukar ke akaun sebenar sekali ketik",
+          "desc": "Apabila strategi sudah mantap, bawa terus ke akaun sebenar — peralihan lancar dari demo ke langsung."
+        }
+      ],
+      "balanceLabel": "Dana Demo",
+      "pnlLabel": "Untung/Rugi Minggu Ini",
+      "cta": "Terima Dana Demo Percuma"
+    },
+    "realAccount": {
+      "title": "Akaun Sebenar, Lebih Banyak Kejutan",
+      "subtitle": "Pengguna akaun sebenar boleh menyertai pelbagai kempen eksklusif dan misi pendampingan, dapat ganjaran sambil berdagang.",
+      "items": [
+        {
+          "title": "Promo deposit pengguna baru",
+          "desc": "Deposit pertama menikmati bonus eksklusif, pelbagai saluran pembayaran, tanpa yuran dan masuk serta-merta."
+        },
+        {
+          "title": "Misi pendampingan bakal pedagang",
+          "desc": "Dari deposit pertama hingga dagangan pertama, misi berpandu dibuka tahap demi tahap, ganjaran diperoleh langkah demi langkah."
+        },
+        {
+          "title": "Cabaran papan kedudukan mingguan",
+          "desc": "Mendaki papan kedudukan dagangan mingguan untuk memenangi hadiah tunai, bersaing dengan pedagang seluruh dunia."
+        },
+        {
+          "title": "Perkhidmatan pendampingan khusus",
+          "desc": "Sokongan 24/7 dan pasukan penganalisis menemani sepanjang perjalanan, ulasan pasaran dan cadangan strategi sentiasa dalam talian."
+        }
+      ],
+      "cta": "Buka Akaun Sebenar"
+    }
+  },
+  "markets": {
+    "hero": {
+      "title": "Akses Ratusan Pasaran Global",
+      "cta": "Buka Akaun",
+      "demoCta": "Cuba Akaun Demo"
+    },
+    "categories": {
+      "title": "Pasaran Opsi Binari",
+      "items": [
+        {
+          "title": "Forex",
+          "desc": "Dagang pasangan mata wang utama",
+          "link": "Lihat Forex"
+        },
+        {
+          "title": "Indeks",
+          "desc": "Indeks saham global",
+          "link": "Lihat Indeks"
+        },
+        {
+          "title": "Komoditi",
+          "desc": "Emas, minyak, dan banyak lagi",
+          "link": "Lihat Komoditi"
+        },
+        {
+          "title": "Saham",
+          "desc": "Saham individu popular",
+          "link": "Lihat Saham"
+        },
+        {
+          "title": "Mata Wang Kripto",
+          "desc": "BTC, ETH, dan banyak lagi",
+          "link": "Lihat Kripto"
+        },
+        {
+          "title": "Bon & Kadar",
+          "desc": "Pasaran pendapatan tetap",
+          "link": "Lihat Bon"
+        }
+      ]
+    },
+    "category": {
+      "forex": {
+        "title": "Trading Forex",
+        "subtitle": "Tukar pasangan mata wang utama global, spread rendah, kecairan dalam, 24/5",
+        "count": "30 pasangan mata wang"
+      },
+      "indices": {
+        "title": "Trading Indeks",
+        "subtitle": "Indeks saham utama dunia — trend makro dalam satu bakul",
+        "count": "30 indeks"
+      },
+      "commodities": {
+        "title": "Trading Komoditi",
+        "subtitle": "Emas, minyak, gas asli — aset nyata lindung nilai inflasi",
+        "count": "30 instrumen"
+      },
+      "crypto": {
+        "title": "Trading Kripto",
+        "subtitle": "BTC, ETH dan aset digital utama — trading 24/7 global",
+        "count": "30 koin"
+      },
+      "stocks": {
+        "title": "Trading Saham",
+        "subtitle": "Saham teknologi AS dan blue chip global — dividen pertumbuhan",
+        "count": "30 saham"
+      },
+      "stats": {
+        "instruments": "Instrumen",
+        "change24h": "Perubahan 24j",
+        "tradeNow": "Trade Sekarang"
+      }
+    },
+    "allMarkets": {
+      "title": "Semua Pasaran",
+      "search": "Cari pasaran...",
+      "sell": "Jual",
+      "buy": "Beli",
+      "change": "Perubahan"
+    },
+    "explore": {
+      "title": "Terokai Dagangan Opsi Binari",
+      "items": [
+        {
+          "title": "Apakah Opsi Binari?",
+          "link": "Belajar Asas Dagangan"
+        },
+        {
+          "title": "Pasaran Apa yang Boleh Anda Dagangkan?",
+          "link": "Ketahui Lebih Lanjut Tentang Setiap Pasaran"
+        }
+      ]
+    },
+    "leaderboard": {
+      "preview": {
+        "title": "Kedudukan Transaksi Mingguan",
+        "participants": "Peserta",
+        "viewAll": "Lihat Kedudukan Penuh"
+      },
+      "page": {
+        "title": "Kedudukan Transaksi Mingguan",
+        "subtitle": "Arena dagangan sebenar global setiap minggu: buktikan kebolehan anda, raih ganjaran tunai dan kemewahan yang menjadi hak anda.",
+        "cta": "Cipta Akaun",
+        "demoCta": "Cuba Akaun Demo",
+        "prize": "Hadiah Tunai",
+        "participants": "Peserta",
+        "weekRange": "Tempoh"
+      },
+      "tabs": {
+        "winRate": "Kadar Menang",
+        "profit": "Keuntungan",
+        "amount": "Jumlah"
+      },
+      "table": {
+        "user": "Pengguna",
+        "trades": "Urus niaga",
+        "winRate": "Kadar Menang",
+        "profit": "Keuntungan",
+        "amount": "Jumlah"
+      },
+      "empty": "Tiada data kedudukan lagi",
+      "deposit": {
+        "title": "Sorotan Deposit",
+        "subtitle": "Kemas kini langsung daripada pengguna sebenar",
+        "deposited": "telah deposit",
+        "unlocked": "ganjaran dibuka"
+      },
+      "disclaimer": {
+        "title": "Penafian & Pematuhan",
+        "data": "Notis data: Semua data transaksi dalam kedudukan ini berdasarkan rekod sistem platform, hanya memaparkan aktiviti dan hasil berkala pengguna, bukan nasihat pelaburan atau jaminan pendapatan.",
+        "antiCheat": "Anti-penipuan: Platform melarang keras sebarang manipulasi urus niaga, termasuk urus niaga frekuensi tinggi kedudukan minimum, lindung nilai dalaman berbilang akaun, arbitraj dana bonus dan skrip/EA automatik. Pelanggar boleh disingkirkan, ganjaran ditolak, akaun dibekukan dan keuntungan ditarik balik.",
+        "interpretation": "Hak tafsiran akhir: Sekiranya force majeure atau anomali sistem, platform berhak menafsirkan peraturan dan pengagihan ganjaran secara muktamad."
+      },
+      "heroTag": "Arena Dagangan Sebenar Global · Setiap Minggu",
+      "glory": {
+        "title": "Mengapa perlu tampil di papan kedudukan setiap minggu",
+        "subtitle": "Setiap dagangan bukan sekadar untung atau rugi, ia adalah pentas untuk menunjukkan kebolehan dagangan anda ke peringkat global",
+        "items": [
+          {
+            "title": "Bersaing di peringkat global",
+            "desc": "Berdagang bersama peniaga sebenar dari seluruh dunia dan uji strategi anda dalam pasaran global"
+          },
+          {
+            "title": "Kemewahan eksklusif",
+            "desc": "Masuk papan kedudukan untuk mendapat pendedahan seluruh platform dan menjadi peniaga bintang yang menjadi tumpuan"
+          },
+          {
+            "title": "Ganjaran tunai mingguan",
+            "desc": "Papan kedudukan dikemas kini setiap minggu dengan kolam hadiah $3,000, kebolehan dan keuntungan boleh dijadikan wang sebenar"
+          },
+          {
+            "title": "Bukti kemajuan",
+            "desc": "Kadar menang, keuntungan dan volum direkodkan setiap minggu, setiap kemajuan anda boleh dikesan"
+          }
+        ]
+      },
+      "steps": {
+        "title": "Tiga langkah ke papan kedudukan",
+        "subtitle": "Setiap minggu ialah permulaan baharu, semua orang berpeluang memuncak",
+        "items": [
+          {
+            "title": "Cipta akaun sebenar",
+            "desc": "Daftar dan deposit untuk mendapatkan kelayakan menyertai papan minggu ini"
+          },
+          {
+            "title": "Tunjukkan kebolehan",
+            "desc": "Laksanakan strategi anda dalam pasaran sebenar, kadar menang, keuntungan dan volum semuanya direkodkan"
+          },
+          {
+            "title": "Naik papan, raih ganjaran",
+            "desc": "Papan kedudukan diumumkan setiap minggu, pemenang berkongsi kolam tunai dan mendapat pendedahan seluruh platform"
+          }
+        ]
+      },
+      "finalCta": {
+        "title": "Papan minggu ini menanti anda",
+        "subtitle": "Mengapa nama seterusnya yang dikenali peniaga global bukan nama anda?",
+        "button": "Daftar Sekarang"
+      }
+    },
+    "instrument": {
+      "chart": {
+        "title": "Carta Harga",
+        "ranges": {
+          "week": "1Mg",
+          "month": "1Bln",
+          "quarter": "3Bln",
+          "year": "1Thn"
+        },
+        "periodChange": "perubahan julat",
+        "loading": "Memuatkan…"
+      },
+      "stats": {
+        "high": "Tinggi 24j",
+        "low": "Rendah 24j",
+        "open": "Pembukaan",
+        "volume": "Jumlah"
+      },
+      "overview": {
+        "title": "Ringkasan Instrumen"
+      },
+      "faq": {
+        "title": "Soalan Lazim"
+      },
+      "company": {
+        "title": "Maklumat Syarikat",
+        "name": "Nama Syarikat",
+        "ceo": "CEO",
+        "isin": "Kod ISIN",
+        "market": "Pasar",
+        "country": "Negara",
+        "listingDate": "Tarikh Senarai",
+        "issuePrice": "Harga IPO",
+        "foundedYear": "Tahun Ditubuhkan",
+        "fiscalYearEnd": "Tamat Tahun Kewangan",
+        "employees": "Bilangan Pekerja",
+        "website": "Laman Web"
+      },
+      "tradingHours": {
+        "title": "Waktu Dagangan",
+        "note": "Waktu dagangan tertakluk kepada jadual cuti platform.",
+        "allDay": "sepanjang hari",
+        "closedAllDay": "Tutup sepanjang hari",
+        "nextDay": "hari berikutnya"
+      },
+      "cta": {
+        "trade": "Mula Dagang",
+        "demo": "Cuba Akaun Demo",
+        "note": "Cipta akaun untuk dagang instrumen ini"
+      },
+      "ctaSection": {
+        "title": "Sedia untuk Dagang?",
+        "desc": "Dagang instrumen ini bila-bila masa dengan sebut harga masa nyata di JPM Trading."
+      },
+      "notFound": {
+        "title": "Instrumen Tidak Ditemui",
+        "desc": "Instrumen ini mungkin telah ditarik balik atau belum dibuka.",
+        "back": "Kembali ke Pasar"
+      },
+      "meta": {
+        "title": "Butiran Instrumen"
+      },
+      "coin": {
+        "title": "Maklumat Syiling",
+        "marketCapRank": "Kedudukan Kapitalisasi",
+        "marketCap": "Kapitalisasi Pasar",
+        "fullyDiluted": "Kapitalisasi Dicairkan Penuh",
+        "circulating": "Bekalan Beredar",
+        "maxSupply": "Bekalan Maksimum",
+        "totalSupply": "Jumlah Bekalan",
+        "issueDate": "Tarikh Pelancaran",
+        "ath": "Tertinggi Sepanjang Masa",
+        "atl": "Terendah Sepanjang Masa"
+      }
+    }
+  },
+  "learn": {
+    "title": "Pusat Pendidikan Dagaan",
+    "metaDescription": "Pusat pendidikan dagangan JPM Trading: artikel asas pilihan binari, strategi dagangan dan pengurusan risiko untuk meningkatkan kemahiran dagangan anda secara sistematik.",
+    "backToList": "Kembali ke Artikel",
+    "search": "Cari artikel pembelajaran...",
+    "categories": {
+      "all": "📚 Semua",
+      "basics": "📊 Asas Opsi Binari",
+      "strategies": "📈 Strategi Dagangan",
+      "risk": "🛡️ Pengurusan Risiko",
+      "technical": "📉 Analisis Teknikal",
+      "fundamental": "📰 Analisis Fundamental",
+      "psychology": "🧠 Psikologi Dagangan",
+      "platform": "💻 Panduan Platform",
+      "legal": "⚖️ Undang-undang & Peraturan",
+      "payments": "💰 Deposit & Pengeluaran"
+    },
+    "articles": [
+      {
+        "id": "basics-1",
+        "category": "basics",
+        "title": "Panduan Pemula Opsi Binari",
+        "desc": "Pelajari konsep asas, mekanisme, dan proses dagangan opsi binari",
+        "content": "Dagaan opsi binari menawarkan cara langsung untuk menyertai pasaran kewangan dengan risiko dan ganjaran yang telah ditentukan. Bezanya dengan dagangan tradisional, anda tidak perlu memiliki aset asas – anda hanya perlu meramalkan sama ada harga akan naik atau turun dalam jangka masa tertentu. Ini menjadikan opsi binari mudah diakses oleh pedagang yang ingin mempunyai pendedahan risiko yang jelas tanpa kerumitan akaun margin atau leverage.\n\nMekanisme asasnya melibatkan pemilihan aset, pemilihan masa tamat, dan keputusan sama ada harga akan naik (Call) atau turun (Put). Jika ramalan anda tepat apabila tamat, anda menerima pembayaran tetap yang biasanya antara 70% hingga 92% daripada pelaburan anda. Jika salah, anda kehilangan jumlah yang anda pertaruhkan. Sifat menang-atau-kalah ini bermakna pengurusan risiko adalah penting dari awal perjalanan dagangan anda.\n\nUntuk bermula, anda perlu memilih broker yang dikawal selia, lengkapkan pendaftaran akaun, dan terbiasa dengan platform dagangan. Kebanyakan platform menawarkan akaun demo di mana anda boleh berlatih dengan dana maya sebelum mempertaruhkan wang sebenar. Bermula dengan pelaburan kecil dan fokus kepada pembelajaran corak pasaran dan tingkah laku harga sebelum memperluaskan aktiviti dagangan anda.",
+        "readTime": "5 minit"
+      },
+      {
+        "id": "basics-2",
+        "category": "basics",
+        "title": "Call vs Put: Cara Memilih Arah Anda",
+        "desc": "Kuasai kaedah teras untuk menentukan arah pasaran",
+        "content": "Memilih antara opsyen Call dan Put adalah keputusan asas yang setiap pedagang opsi binari perlu buat. Opsyen Call menang apabila harga berakhir di atas tahap strike apabila tamat, sementara opsyen Put menang apabila harga jatuh di bawahnya. Memahami cara menganalisis arah pasaran adalah perkara yang membezakan pedagang yang menguntungkan daripada mereka yang bergelut.\n\nAnalisis teknikal menyediakan beberapa alat untuk menentukan arah. Garis arah aliran membantu mengenal pasti arah keseluruhan pasaran, sementara tahap sokongan dan rintangan menunjukkan di mana harga mungkin memantul atau menembusi. Corak candlestick seperti doji, hammer, dan engulfing menandakan kemungkinan pembalikan atau continuation. Menggabungkan beberapa indikator meningkatkan keyakinan anda terhadap arah yang anda pilih.\n\nFaktor asas juga memainkan peranan penting. Pengumuman berita ekonomi, pengumuman bank pusat, dan peristiwa geopolitik boleh menyebabkan pergerakan pasaran yang tiba-tiba. Sebelum memasuki dagangan, semak kalendar ekonomi dan fahami kesan berpotensi acara yang akan datang. Kuncinya adalah membangunkan kaedah yang konsisten untuk menganalisis arah dan berpegang teguh padanya, bukan membuat keputusan emosi berdasarkan turun naik harga jangka pendek.",
+        "readTime": "6 minit"
+      },
+      {
+        "id": "strategies-1",
+        "category": "strategies",
+        "title": "5 Strategi Dagaan Opsi Binari Biasa",
+        "desc": "Dari mengikut tren hingga strategi pembalikan, cari kaedah yang sesuai untuk anda",
+        "content": "Dagaan opsi binari yang berjaya bergantung pada mempunyai strategi yang jelas. Strategi mengikut arah aliran adalah salah satu pendekatan paling popular, di mana pedagang mengenal pasti dan mengikut arah pasaran semasa. Apabila aset sentiasa menjadikan high highs dan higher lows, pedagang mencari peluang Call. Perkara sebaliknya digunakan untuk dagangan Put semasa downtrend. Strategi ini berfungsi terbaik semasa pergerakan pasaran yang kuat dan berterusan.\n\nStrategi pembalikan melibatkan pengenalpastian mata di mana pasaran berkemungkinan besar akan berubah arah. Pedagang mencari keadaan overbought atau oversold menggunakan indikator seperti RSI atau Stochastic. Apabila indikator ini mencapai tahap ekstrem, pembalikan lebih berkemungkinan. Tahap sokongan dan rintangan juga memberikan mata pembalikan kebarangkalian tinggi di mana harga secara sejarah cenderung untuk memantul.\n\nStrategi dagangan berita memanfaatkan turun naik pasaran di sekeliling pengumuman ekonomi. Pedagang mengambil posisi sejurus sebelum 发布 berita utama, mengantisipasi pergerakan terarah yang biasanya mengikuti. Strategi range berfungsi terbaik dalam pasaran sideways di mana harga memantul antara sokongan dan rintangan yang ditetapkan. Akhir sekali, strategi scalping melibatkan pembuatan beberapa dagangan cepat sepanjang hari, menangkap pergerakan harga kecil dengan masa tamat yang singkat. Setiap strategi mempunyai profil risiko tersendiri dan memerlukan latihan untuk dikuasai.",
+        "readTime": "7 minit"
+      },
+      {
+        "id": "strategies-2",
+        "category": "strategies",
+        "title": "Cara Membuat Pelan Dagaan",
+        "desc": "Panduan lengkap untuk membangunkan strategi dagangan secara sistematik",
+        "content": "Pelan dagangan adalah pelan laluan anda untuk profitabiliti yang konsisten. Ia mendokumenkan matlamat anda, toleransi risiko, masa dagangan, dan strategi yang akan anda gunakan. Tanpa pelan bertulis, pedagang cenderung membuat keputusan impulsif berdasarkan emosi berbanding analisis. Pelan anda harus menyatakan dengan jelas aset yang akan anda dagangkan, bila anda akan berdagang, dan berapa banyak yang akan anda risiko per urus niaga.\n\nMulakan dengan menentukan matlamat kewangan anda dengan realistik. Adakah anda ingin menjana pendapatan tambahan atau membina kekayaan jangka panjang? Apakah matlamat keuntungan bulanan anda, dan apakah drawdown maksimum yang boleh anda terima? Parameter-parameter ini membentuk setiap keputusan lain dalam pelan anda. Aturan pengurusan risiko harus menyatakan risiko maksimum per dagangan (biasanya 1-5% daripada akaun) dan had kerugian harian.\n\nPelan anda harus merangkumi kriteria masuk dan keluar yang jelas. Nyatakan indikator atau corak harga yang mencetuskan dagangan, dan takrifkan syarat untuk menutupnya. Sertakan aturan untuk bila TIDAK berdagang – seperti semasa tempoh kecairan rendah atau apabila terdapat berita ekonomi yang akan datang. Kaji dan kemas kini pelan anda secara kerap apabila anda获得 pengalaman dan keadaan pasaran berubah.",
+        "readTime": "6 minit"
+      },
+      {
+        "id": "risk-1",
+        "category": "risk",
+        "title": "Pengurusan Wang: Lindungi Modal Dagaan Anda",
+        "desc": "Pelajari prinsip teras saiz kedudukan dan peruntukan modal",
+        "content": "Pengurusan wang adalah asas dagangan yang mampan. Tanpa perlindungan modal yang betul, walaupun strategi terbaik akhirnya akan gagal disebabkan oleh rentetan kerugian yang tidak dapat dielakkan. Peraturan utamanya adalah tidak pernah berisiko lebih daripada yang anda mampu untuk kehilangan. Ini bermakna modal dagangan anda haruslah wang yang diketepikan khusus untuk dagangan, bukan dana yang diperlukan untuk perbelanjaan harian atau simpanan kecemasan.\n\nSaiz kedudukan menentukan berapa banyak yang akan anda risiko pada setiap dagangan individu. Pedagang profesional biasanya berisiko antara 1% dan 5% daripada akaun mereka pada mana-mana posisi. Ini memastikan walaupun rentetan kerugian tidak akan menguras akaun anda dengan ketara. Contohnya, berisiko 2% per dagangan bermakna anda perlu kerugian 50 dagangan berturut-turut untuk memotong akaun anda separuh – senario yang tidak mungkin dengan strategi yang sound.\n\nPeruntukan modal melibatkan penyebaran modal dagangan anda merentasi aset atau strategi yang berbeza untuk mengurangkan pendedahan risiko keseluruhan. Elakkan memusatkan semua dana anda dalam satu aset atau jenis dagangan tunggal. Diversifikasi membantu melicinkan lengkung ekuiti anda dan mengurangkan tekanan psikologi dagangan individu. Selain itu, kekalkan dana simpanan dalam akaun anda yang anda tidak pernah berdagang – ini memberikan kestabilan psikologi semasa tempoh drawdown.",
+        "readTime": "5 minit"
+      },
+      {
+        "id": "risk-2",
+        "category": "risk",
+        "title": "Cara Menetapkan Stop Loss dan Take Profit",
+        "desc": "Urus risiko dan ganjaran dengan berkesan untuk setiap dagangan",
+        "content": "Walaupun opsi binari tidak menggunakan perintah stop loss tradisional kerana risiko anda terhad kepada pertaruhan anda, melaksanakan stop loss mental atau berbasis platform adalah penting untuk dagangan yang berdisiplin. Stop loss adalah tahap harga yang ditentukan terlebih dahulu di mana anda menerima bahawa tesis dagangan anda salah dan menutup posisi. Ini menghalang kesilapan biasa iaitu memegang posisi yang merugikan dengan harapan pembalikan.\n\nTahap take profit harus ditetapkan berdasarkan jangkaan pasaran yang realistik berbanding jangkaan yang tidak realistik. Analisis ayunan harga baru-baru ini dan kenal pasti zon sasaran yang munasabah di mana harga mungkin bertemu rintangan atau sokongan. Menetapkan sasaran yang terlalu agresif sering membawa kepada kekecewaan apabila harga berbalik tepat sebelum mencapai sasaran anda. Pertimbangkan turun naik biasa aset dan pilih masa tamat yang sejajar dengan sasaran keuntungan anda.\n\nNisbah risiko-imbalan membimbing keputusan ini. Malah dalam opsi binari dengan pembayaran tetap, anda harus mensasarkan strategi di mana kadar kejayaan dan peratusan pembayaran anda digabungkan untuk menghasilkan jangkaan positif. Kirakan kadar tepat minimum yang diperlukan untuk impas (untuk pembayaran 80%, anda memerlukan tepat sekitar 56%). Kemudian bangunkan strategi yang secara konsisten melepasi ambang ini.",
+        "readTime": "5 minit"
+      },
+      {
+        "id": "technical-1",
+        "category": "technical",
+        "title": "Asas Carta Lilin: Membaca Isyarat Pasaran",
+        "desc": "Kuasai alat analisis carta yang paling biasa digunakan",
+        "content": "Carta lilin memaparkan tindakan harga dalam format visual yang mendedahkan sentimen pasaran dan kemungkinan pembalikan. Setiap lilin menunjukkan empat mata harga utama: harga pembukaan, harga penutupan, harga tertinggi, dan harga terendah dalam tempoh masa tersebut. Badan lilin diisi atau berongga, menunjukkan sama ada harga naik atau turun dalam selang masa tersebut.\n\nCorak lilin tunggal memberikan isyarat cepat tentang kemungkinan pergerakan harga. Doji terbentuk apabila harga pembukaan dan penutupan hampir sama, menunjukkan ketidakpastian pasaran. Hammer mempunyai badan kecil dengan lower wick panjang, mencadangkan pembeli menolak harga kembali selepas tekanan jual awal. Corak engulfing berlaku apabila badan lilin sepenuhnya menutupi badan lilin sebelumnya, menandakan kemungkinan pembalikan arah aliran.\n\nCorak lilin berbilang memberikan isyarat yang lebih kuat. Tiga tentera putih berturut-turut (tiga lilin hijau naik) menunjukkan tekanan beli yang kuat dan kemungkinan continuation. Sebaliknya, tiga gagak hitam (tiga lilin merah turun) menunjukkan penguasaan penjual. Corak morning star dan evening star yang terdiri daripada tiga lilin sering menandakan pembalikan utama di bahagian bawah dan atas arah aliran masing-masing.",
+        "readTime": "6 minit"
+      },
+      {
+        "id": "technical-2",
+        "category": "technical",
+        "title": "Penjelasan Penunjuk Teknikal Biasa",
+        "desc": "Aplikasi praktikal RSI, MACD, Bollinger Bands dan banyak lagi",
+        "content": "Penunjuk teknikal adalah formula matematik yang digunakan untuk menganalisis data harga dan mengenal pasti peluang dagangan. RSI (Relative Strength Index) mengukur magnitud keuntungan dan kerugian terbaru untuk menentukan sama ada aset terlebih beli atau terlebih jual. Nilai RSI di atas 70 menunjukkan terlebih beli dan kemungkinan pembalikan penurunan, manakala nilai di bawah 30 menunjukkan terlebih jual dan kemungkinan pembalikan kenaikan.\n\nMACD (Moving Average Convergence Divergence) menggunakan dua purata bergerak untuk mengenal pasti perubahan dalam kekuatan, arah, dan momentumtrend. Apabila garis MACD melintasi garis isyarat dari bawah, ia menjana isyarat beli; apabila ia melintasi dari atas, ia menjana isyarat jual. Histogram MACD menunjukkan perbezaan antara garis MACD dan garis isyarat, memberikan isyarat awal tentang perubahan momentum.\n\nBollinger Bands terdiri daripada jalur tengah (purata bergerak 20 hari) dan dua jalur luar yang mewakili sisihan piawai harga. Apabila jalur menguncup, ia menunjukkan ketenangan pasaran dan peningkatan kemungkinan pemilahan volatility yang akan datang. Apabila harga menembus jalur luar, ia sering bertindak sebagai isyarat untuk pembalikan有可能. Gabungan beberapa penunjuk memberikan pengesahan yang lebih kuat berbanding penggunaan penunjuk tunggal.",
+        "readTime": "7 minit"
+      },
+      {
+        "id": "fundamental-1",
+        "category": "fundamental",
+        "title": "Bagaimana Data Ekonomi Mempengaruhi Pasaran",
+        "desc": "Kesan data utama seperti NFP, CPI terhadap dagangan",
+        "content": "Data ekonomi membentuk asas analisis fundamental dan mempengaruhi pergerakan harga secara langsung. NFP (Non-Farm Payrolls) mengukur bilangan pekerjaan baharu yang dicipta di luar sektor pertanian Amerika Syarikat. Ia dikeluarkan setiap bulan dan menyebabkan volatility tinggi dalam pasaran forex dan indeks. Angka yang lebih baik daripada jangkaan menunjukkan ekonomi yang kukuh, biasanya membawa kepada pengukuhan USD dan penurunan harga bon.\n\nCPI (Consumer Price Index) mengukur perubahan dalam harga barangan dan perkhidmatan dari perspektif pengguna. Ia adalah indikator utama inflasi dan mempengaruhi keputusan dasar bank pusat. CPI yang lebih tinggi daripada jangkaan mungkin menunjukkan risiko inflasi, mendorong bank pusat untuk mempertimbangkan kenaikan kadar faedah – yang biasanya menyokong mata wang domestic. Pedagang opsi binari harus tahu masa pengeluaran data ini dan pertimbangan risiko yang berkaitan.\n\nData lain yang berpengaruh termasuk GDP, jualan runcit, indeks keyakinan pengguna, dan data pembuatan. Kalendar ekonomi membantu pedagang menjejaki masa pengeluaran data penting ini. Walau bagaimanapun, reaksi pasaran terhadap data tidak dijamin – pasaran sudah boleh harga masuk berdasarkan jangkaan. Kadang-kadang pelancong berita (data baik tetapi tidak sebanyak yang dijangka) menyebabkan reaksi negatif. Sentiasa pertimbangkan konteks dan jangkaan pasaran apabila berdagang semasa新闻.\n\n.",
+        "readTime": "6 minit"
+      },
+      {
+        "id": "fundamental-2",
+        "category": "fundamental",
+        "title": "Dasar Bank Pusat dan Tren Pasaran",
+        "desc": "Bagaimana keputusan kadar faedah dan dasar monetari mempengaruhi pelbagai aset",
+        "content": "Bank pusat memainkan peranan penting dalam menentukan nilai mata wang dan keadaan ekonomi keseluruhan. Keputusan mengenai kadar faedah mempunyai kesan langsung ke atas pelaburan dan keputusan perbelanjaan. Apabila bank pusat menaikkan kadar faedah, ia menjadikan pengambilan kredit lebih mahal dan menyimpan lebih menarik – biasanya menyokong mata wang domestic. Sebaliknya, kadar yang lebih rendah menggalakkan borrowing dan perbelanjaan, sering melemahkan mata wang.\n\nDasar monetari longgar (quantitative easing, kadar faedah rendah) cenderung melemahkan mata wang kerana wang abundante mengurangkan nilai relatif. Walau bagaimanapun, ini juga boleh meningkatkan inflationary dan mendorong Commodity价格上涨. Pedagang harus mengikuti kenyataan bank pusat dengan teliti untuk isyarat tentang kemungkinan perubahan dasar.\n\nKonsep_trend pasaran merujuk kepada pergerakan harga jangka panjang dalam satu arah. Trend naik dicirikan oleh paras tertinggi dan paras terendah yang lebih tinggi secara konsisten. Trend menurun mempunyai paras tertinggi dan paras terendah yang lebih rendah. Mengenal pasti trend semasa dan potensi perubahan adalah penting untuk menyesuaikan strategi dagangan. Walau bagaimanapun, trend tidak kekal selama-lamanya – pembalikan boleh berlaku secara tiba-tiba berdasarkan berita atau perubahan sentimen.\n\nHubungan antara aset seperti USD dan Emas (biasanya berbanding negativo), atau USD dan minyak (biasanya positif), memberikan maklumat tambahan untuk pedagang. Memahami bagaimana perubahan dalam satu aset mungkin mempengaruhi yang lain membantu membuat ramalan yang lebih tepat.",
+        "readTime": "6 minit"
+      },
+      {
+        "id": "psychology-1",
+        "category": "psychology",
+        "title": "Mengatasi Perangkap Emosi dalam Dagaan",
+        "desc": "Bagaimana tamak dan ketakutan mempengaruhi keputusan dagangan anda",
+        "content": "Emosi adalah musuh utama pedagang dan menyebabkan kebanyakan kesilapan perdagangan. Tamak mendorong pedagang untuk memegang posisi terlalu lama apabila ia profitable, dengan harapan可以获得 lebih banyak keuntungan. Ini sering mengakibatkan Profitable变成Loss apabila harga berbalik. Ketakutan pula menyebabkan pedagang menutup posisi terlalu awal atau terlepas peluang kerana mereka terlalu bimbang tentang kerugian.\n\nFOMO (Fear of Missing Out) adalah emosi yang meltikan pedagang untuk masuk perdagangan terlalu lewat, selepas pergerakan utama sudah berlaku. Mereka melihat harga naik dan berasa perlu mengejar tanpa alasan teknikal yang sah. Ini membawa kepada membeli pada puncak dan menjual pada dasar – bertentangan dengan strategi yang sound. Elakkan membuat keputusan perdagangan berdasarkan emosi daripada analisis.\n\nKeperluan untuk \"balikwitz\" (revenge trading) adalah perangkap biasa selepas kerugian. Apabila pedagang kerugian, mereka sering merasa FRUSTrasi dan ingin semula是正差池dengan membuat perdagangan terburu-buru. Ini biasanya berakhir dengan kerugian yang lebih besar. Selepas kerugian, ambil langkah mundur,新鲜的头脑清醒, dan baru继续.\n\nUntuk mengatasi emosi, bina perdagangan dan遵守 sistem dengan ketat. Rencana perdagangan yang jelas dengan masuk, keluar, dan 标准化管理 risiko mengurangkan keputusan berdasarkan emosi. Perdagangan kertas (paper trading) untuk berlatih sebelum menggunakan wang nyata juga membantu mengawal emosi apabila berdagang dengan modal sebenar.",
+        "readTime": "6 minit"
+      },
+      {
+        "id": "psychology-2",
+        "category": "psychology",
+        "title": "Kaedah Mengekalkan Disiplin Dagaan",
+        "desc": "Membina tabiat dan minda dagangan yang stabil",
+        "content": "Disiplin dalam dagangan bermakna执行 pelan perdagangan anda secara konsisten tanpa membiarkan emosi mempengaruhi keputusan. Ia memerlukan komitmen untuk mengikuti sistem perdagangan anda walaupun apabila keputusan bertentangan dengan perasaan semasa anda. Pedagang yang berjaya memahami bahawa ia adalah Maraton, bukan Sprint – consisten adalah lebih penting daripada spectacular.\n\nUntuk membina disiplin, tetapkan peraturan perdagangan yang jelas dan tuliskan dalam satu dokumen. Sebagai contoh, \"Saya hanya akan mengambil 3 perdagangan sehari\" atau \"Saya akan berhenti berdagang selepas 2 kerugian berturut-turut.\" Peraturan ini harus berdasarkan kepada pengurusan risiko dan bukannya sasaran keuntungan. Dengan cara ini, anda meletakkan statistical edge di pihak anda.\n\nJournal perdagangan adalah alat penting untuk membangunkan disiplin. Rekod setiap perdagangan anda termasuk mengapa anda entered, apa yang berlaku, dan bagaimana anda perasaan. Analisis journal secara mingguan untuk mengenal pasti corak dalam keputusan anda. Adakah anda cenderung untuk mengambil perdagangan tertentu semasa anda sedang kesal? Adakah anda terlepas perdagangan yang memenuhi kriteria anda kerana takut? Jawapan kepada soalan ini membantu anda memperbaiki.\n\nKonsistensi juga memerlukan pengurusan tenaga. Berdagang semasa letih atau tertekan menyebabkan kesilapan. Tetapkan jadual perdagangan tetap dan出国休息 yang secukupnya. Jangan berdagang semasa anda sakit atau mempunyai masalah peribadi yang mengganggu fokus. Kekalkan keseimbangan antara perdagangan dan kehidupan untuk memastikan anda sentiasa dalam keadaan mental yang sesuai untuk membuat keputusan perdagangan yang baik.",
+        "readTime": "5 minit"
+      },
+      {
+        "id": "platform-1",
+        "category": "platform",
+        "title": "Cara Mendaftar dan Mengesahkan Akaun Anda",
+        "desc": "Proses pembukaan akaun langkah demi langkah",
+        "content": "Membuka akaun JPM Trading adalah straightforward dan boleh diselesaikan dalam beberapa minit. Pergi ke halaman pendaftaran dan isi borang dengan maklumat asas anda: nama, alamat emel, dan nombor telefon. Anda akan创建一个 kata laluan yang kukuh untuk melindungi akaun anda. Pastikan kata laluan anda mengandungi gabungan huruf besar, huruf kecil, nombor, dan aksara khas.\n\nSelepas menghantar borang pendaftaran, anda akan menerima emel pengesahan. Klik pada povezava dalam emel untuk mengaktifkan akaun anda. Ini adalah langkah keselamatan standard untuk memastikan bahawa emel yang diberikan adalah sah. Jika anda tidak menerima emel dalam beberapa minit, semak folder spam atau folder promosi.\n\nProses pengesahan (KYC - Know Your Customer) diperlukan untuk mematuhi peraturan antarabangsa dan melindungi akaun anda. Anda perlu memuat naik salinan pengenalan diri (pasport, lesen memandu, atau kad pengenalan nationale) dan bukti alamat (bil utiliti atau penyata bank dari 3 bulan terakhir). Proses ini biasanya mengambil masa 1-2 hari perniagaan.\n\nSebaik sahaja akaun anda disahkan, anda boleh membuat deposit pertama dan mula berdagang. JPM Trading menyokong pelbagai kaedah pembayaran termasuk kad kredit/debit, transfer bank, dan e-wallet. Untuk keselamatan tambahan, kami mengesyorkan supaya anda mendayakan pengesahan dua faktor (2FA) pada akaun anda sebaik sahaja ia dicipta.",
+        "readTime": "4 minit"
+      },
+      {
+        "id": "platform-2",
+        "category": "platform",
+        "title": "Panduan Ciri Platform Dagaan",
+        "desc": "Gambaran menyeluruh setiap ciri pada antara muka dagangan",
+        "content": "Platform JPM Trading direka untuk mesra pengguna dengan semua ciri yang diperlukan untuk perdagangan yang berjaya. Paparan carta utama提供 pelbagai jenis carta termasuk garis, lilin, dan бар. Anda boleh menyesuaikan tempoh masa dari 30 saat hingga 1 bulan untuk analisis yang berbeda. Penunjuk teknikal boleh ditambah dengan beberapa klik untuk meningkatkan analisis anda.\n\nCiri dagangan satu klik membolehkan anda执行 perdagangan dengan cepat tanpa menavigasi ke halaman baru. Ini adalah penting dalam pasaran yang cepat berubah di mana kelajuan execution boleh memberi impak kepada keputusan perdagangan. Anda boleh menetapkan jumlah pelaburan default dan masa tamat untuk melancarkan perdagangan dengan cepat.\n\nSenarai pantauan (watchlist) membolehkan anda menjejaki aset yang anda minati. Anda boleh menambah sebarang aset ke senarai pantauan dan mengaksesnya dengan cepat dari menu samping. Ciri ini menjimatkan masa kerana anda tidak perlu mencari aset yang sama setiap kali anda berdagang.\n\nSeksyen portfolio menunjukkan semua perdagangan terbuka dan sejarah perdagangan anda. Anda boleh menapis berdasarkan tarikh, aset, atau status perdagangan. Ringkasan prestasi menyediakan statistik perdagangan anda termasuk kadar kemenangan, keuntungan purata, dan kerugian purata. Alat analisis ini membantu anda mengenal pasti kekuatan dan kelemahan dalam strategi perdagangan anda. Tetapan akaun membolehkan anda menyesuaikan pengalaman perdagangan, mengubah kata laluan, dan mengawal parameter risiko.",
+        "readTime": "5 minit"
+      },
+      {
+        "id": "legal-1",
+        "category": "legal",
+        "title": "Status Undang-undang Opsi Binari",
+        "desc": "Landskap peraturan semasa untuk dagangan opsi binari di pelbagai negara",
+        "content": "Status undang-undang opsi binari berbeza-beza mengikut bidang kuasa, dan pedagang harus memahami undang-undang tempatan sebelum berdagang. Di Kesatuan European, ops binari telah dilarang oleh European Securities and Markets Authority (ESMA) untuk pedagang runcit sejak 2018. Larangan ini adalah sementara tetapi telah diperluaskan secara berulang kali disebabkan oleh kebimbangan tentang risiko yang tinggi.\n\nDi Amerika Syarikat, ops binari adalah legal tetapi dikawal selia dengan ketat. Options binari didagangkan di bursa yang diluluskan, dan pedagang harus menggunakan platform yang berlesen. Commodity Futures Trading Commission (CFTC) mengawal selia perdagangan ini dan terdapat banyak syarikat yang tidak berlesen yang cuba menarik pedagang – pedagang harus berhati-hati.\n\nDi Asia, undang-undang lebih pelbagai. Beberapa negara seperti Jepun dan Malaysia mempunyai larangan tegas, manakala negara lain seperti Hong Kong dan Singapore mengawal selia perdagangan di bawah undang-undang sekuriti sedia ada. Di Australia, ops binari adalah legal dan dikawal selia oleh ASIC (Australian Securities and Investments Commission).\n\nSebelum anda mula berdagang, adalah kritikal untuk mengesahkan status undang-undang di negara anda dan menggunakan hanya platform yang diluluskan oleh pihak berkuasa yang berkaitan. Negara yang melarang perdagangan mungkin menganggapnya sebagai pelanggaran undang-undang jenayah. Sentiasa lakukan kajian sendiri tentang keperluan undang-undang tempatan anda.",
+        "readTime": "5 minit"
+      },
+      {
+        "id": "legal-2",
+        "category": "legal",
+        "title": "Cara Mengenal Pasti Platform Dagaan yang Patuh",
+        "desc": "Standard utama untuk menentukan keselamatan platform",
+        "content": "Mengenal pasti platform dagangan yang patuh adalah langkah критически untuk melindungi pelaburan anda. Platform yang reputable biasanya memiliki lesen dari pihak berkuasa kewangan yang diiktiraf. Cari maklumat tentang pengawalseliaan di bahagian bawah halaman web atau dalam seksyen \"Tentang Kami\". Lesen dari CySEC (Cyprus), FCA (UK), atau ASIC (Australia) adalah beberapa penanda regulator yang dihormati.\n\nKetelusan adalah satu lagi indikator penting platform yang boleh dipercayai. Platform harus menyediakan maklumat yang jelas tentang syarikat di belakang ia, termasuk alamat berdaftar dan maklumat hubungan. Ia harus mempunyai syarat dan syarat yang jelas mengenai deposit, pengeluaran, dan perdagangan. Ab отсутствия maklumat ini adalah tanda amaran.\n\nPihat kepada pelanggan yang responsif adalah tanda platform yang profesional. Platform yang baik menyediakan sokongan pelanggan melalui pelbagai saluran seperti sembang langsung, emel, dan telefon. Uji masa respons sebelum anda membuat deposit. Juga semak sama ada platform mempunyai sejarah operasi yang baik dan adakah ia mempunyai reputasi yang positif dalam komuniti pedagang.\n\nplatform yang patuh juga akan mempunyai langkah keselamatan yang ketat seperti penyulitan SSL, pengesahan dua faktor, dan pengasingan dana pelanggan. Ia tidak akan menjanjikan pulangan yang terjamin atau menggunakan taktik penjualan yang agresif. Jika sesuatu kelihatan terlalu baik untuk menjadi kenyataan, ia mungkin benar. Sentiasa lakukan kajian yang sewajarnya sebelum mempercayai mana-mana platform dengan dana anda.",
+        "readTime": "5 minit"
+      },
+      {
+        "id": "payments-1",
+        "category": "payments",
+        "title": "Kaedah dan Proses Deposit",
+        "desc": "Kaedah pembayaran yang disokong dan langkah deposit",
+        "content": "JPM Trading menyokong pelbagai kaedah deposit untuk kemudahan pedagang antarabangsa. Kad kredit dan debit adalah kaedah paling popular dengan pemprosesan segera. Kami menerima Visa, Mastercard, dan Maestro. Deposit kad biasanya出现在 dalam akaun anda secara serta-merta, membolehkan anda mula berdagang dengan segera. Walau bagaimanapun, sesetengah bank mungkin memblokir transaksi ke platform dagangan – dalam kes ini, hubungi bank anda.\n\nTransfer bank adalah pilihan untuk deposit yang lebih besar. Masa pemprosesan biasanya 2-5 hari perniagaan bergantung pada bank. JPM Trading menyokong transfer dalam USD, EUR, dan mata wang utama yang lain. Untuk transfer antarabangsa, yuran bank mungkin dikenakan oleh bank perantara. E-wallet seperti Skrill, Neteller, dan WebMoney menawarkan alternatif yang mudah dengan pemprosesan segera.\n\nUntuk membuat deposit, log masuk ke akaun JPM Trading anda dan navigasi ke seksyen deposit. Pilih kaedah pembayaran yang disukai dan masukkan jumlah yang anda ingin deposit. Anda akan diarahkan ke halaman pembayaran yang selamat untuk melengkapkan transaksi. JPM Trading tidak mengenakan sebarang yuran untuk deposit, tetapi sila periksa dengan pembekal pembayaran anda untuk sebarang caj yang berkaitan.\n\nHad deposit minimum adalah $10 atau kesetaraan dalam mata wang lain. Untuk had maksimum, ia berbeza-beza berdasarkan kaedah pembayaran dan tahap akaun anda. Akaun yang disahkan dengan pengesahan penuh mempunyai had yang lebih tinggi. Sentiasa pastikan akaun anda disahkan sepenuhnya untuk had tertinggi.",
+        "readTime": "4 minit"
+      },
+      {
+        "id": "payments-2",
+        "category": "payments",
+        "title": "Proses Pengeluaran dan Masa Pemprosesan",
+        "desc": "Cara mengeluarkan dana anda dengan cepat dan selamat",
+        "content": "Pengeluaran dana dari JPM Trading adalah mudah dan selamat. Untuk memulakan pengeluaran, log masuk ke akaun anda dan navigasi ke seksyen carteira (dompet) atau pengeluaran. Pilih kaedah pengeluaran yang anda ingin gunakan – ia biasanya harus sama dengan kaedah deposit anda untuk tujuan keselamatan. Masukkan jumlah yang anda ingin keluarkan dan sahkan permintaan tersebut.\n\nMasa pemprosesan berbeza-beza berdasarkan kaedah pembayaran. E-wallet biasanya diproses dalam 24 jam bekerja, menjadikannya pilihan terpantas untuk pengeluaran. Kad kredit dan debit memerlukan 3-5 hari perniagaan untuk dana muncul dalam akaun anda. Transfer bank adalah yang paling lambat, biasanya mengambil 5-7 hari perniagaan bergantung pada bank dan negara.\n\nJPM Trading memproses permintaan pengeluaran周一 hingga周五. Sebarang permintaan yang dibuat pada hujung minggu atau cuti umum akan diproses pada hari perniagaan seterusnya. Untuk keselamatan akaun anda, tous withdrawals可能要 menjalani pengesahan keselamatan. Ini adalah prosedur standard dan membantu melindungi dana anda daripada akses yang tidak dibenarkan.\n\n注意到 bahawa JPM Trading tidak mengenakan yuran pengeluaran, tetapi банки atau e-wallet mungkin mengenakan yuran transactions mereka sendiri. Had pengeluaran minimum adalah $10, dan anda harus mempunyai baki yang mencukupi dalam akaun untuk melengkapkan pengeluaran. Selepas pengeluaran diluluskan, dana akan didebit dari akaun JPM Trading anda dan diproses melalui kaedah pembayaran yang dipilih.",
+        "readTime": "4 minit"
+      }
+    ],
+    "readMore": "Baca Lebih Lanjut",
+    "relatedTitle": "Artikel Berkaitan",
+    "relatedArticleSubtitle": "Teruskan meneroka kandungan pembelajaran dalam kategori ini"
+  },
+  "about": {
+    "hero": {
+      "title": "Tentang JPM Trading",
+      "subtitle": "JPM Trading ialah syarikat teknologi kewangan yang diberi kuasa dan dikawal selia oleh pihak berwajib, berfokus memberikan pelabur pengalaman dagangan yang mudah dan selesa. Platform dagangan yang pelbagai dan inovatif, berulang kali menerima anugerah seperti Platform Dagangan Mudah Alihat Terbaik dan Broker Paling Inovatif.",
+      "description": "Melalui platform JPM Trading, anda boleh melabur dan berdagang dalam pasaran kewangan antarabangsa yang lebih luas, merangkumi ratusan instrumen popular termasuk saham, indeks, komoditi, dan forex. Kami berfokus memberikan kelajuan pelaksanaan super pantas dan prestasi yang boleh dipercayai, disokong oleh perkhidmatan pelanggan sepanjang masa, membantu anda merebut peluang pelaburan dan dagangan secara tepat pada masanya."
+    },
+    "overview": {
+      "title": "Gambaran Keseluruhan Syarikat",
+      "description": "JPM Trading ialah penyedia perkhidmatan dagangan kewangan dalam talian terkemuka di dunia, beribu pejabat di London, dengan pejabat di pusat kewangan seperti Singapura, Dubai, dan Cyprus. Syarikat memegang lesen perkhidmatan kewangan dalam pelbagai bidang kuasa. Dana pelanggan disimpan secara berasingan di institusi kewangan bertaraf dunia seperti Barclays dan HSBC. Dengan pengalaman industri lebih dari 10 tahun, perkhidmatan kami merangkumi 180+ negara dan wilayah, berkhidmat kepada lebih daripada 3,000,000 peniaga aktif, dengan jumlah dagangan bulanan melebihi berbilion dolar AS.",
+      "stats": [
+        {
+          "title": "10+ Tahun",
+          "desc": "Pengalaman mendalam dalam industri perkhidmatan kewangan"
+        },
+        {
+          "title": "3,000,000+",
+          "desc": "Peniaga aktif di seluruh dunia"
+        },
+        {
+          "title": "180+",
+          "desc": "Negara dan wilayah yang diliputi"
+        },
+        {
+          "title": "$50B+",
+          "desc": "Jumlah dagangan kumulatif"
+        },
+        {
+          "title": "5+",
+          "desc": "Lesen kawal selia berwajib"
+        },
+        {
+          "title": "24/7",
+          "desc": "Sokongan pelanggan sepanjang masa"
+        }
+      ]
+    },
+    "advantages": {
+      "title": "Kelebihan Yang Anda Nikmati",
+      "features": [
+        {
+          "title": "Pengeluaran Pantas",
+          "desc": "Akses pantas ke dana anda, pelbagai kaedah pembayaran tersedia"
+        },
+        {
+          "title": "Pilihan Dagangan Fleksibel",
+          "desc": "Sesuaikan pengalaman dagangan anda, dari 30 saat hingga beberapa jam"
+        },
+        {
+          "title": "Platform Yang Boleh Dipercayai",
+          "desc": "Prestasi yang boleh dipercayai dan stabil, kelajuan pelaksanaan peringkat milisaat"
+        },
+        {
+          "title": "Pengalaman Pelanggan Kelas Dunia",
+          "desc": "Sokongan yang melebihi jangkaan, pasukan profesional dalam talian sepanjang masa"
+        }
+      ]
+    },
+    "awards": {
+      "title": "Pengiktirafan Industri",
+      "subtitle": "Berulang kali menerima anugerah industri, diiktiraf oleh pihak berwajib global",
+      "items": [
+        {
+          "title": "Platform Dagangan Terbaik 2024",
+          "organization": "Global Finance Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Broker Paling Inovatif",
+          "organization": "Forex Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Platform Dagangan Mudah Alihat Terbaik",
+          "organization": "Trading Tech Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Anugerah Kecemerlangan Pendidikan",
+          "organization": "Finance Education Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Perkhidmatan Pelanggan Terbaik",
+          "organization": "Client Choice Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Platform Pilihan Binari Teratas",
+          "organization": "Digital Trading Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Broker Paling Selamat",
+          "organization": "International Finance Magazine",
+          "year": "2023"
+        },
+        {
+          "title": "Anugerah Terobosan FinTech Tahun Ini",
+          "organization": "FinTech Breakthrough Awards",
+          "year": "2023"
+        }
+      ]
+    },
+    "products": {
+      "title": "Produk & Perkhidmatan Kami",
+      "items": [
+        {
+          "title": "Dagangan Opsi Binari",
+          "desc": "Merangkumi ratusan instrumen global popular termasuk forex, indeks, komoditi, mata wang kripto, dan saham, kadar bayaran sehingga 92%, luput pantas 30 saat, pesanan sekali klik yang mudah dan selesa",
+          "link": "Mula Dagangan"
+        },
+        {
+          "title": "Platform Dagangan",
+          "desc": "Kelajuan pelaksanaan peringkat milisaat, pengalaman yang lancar antara web dan mudah alih, alat carta profesional dan harga masa nyata, menghasilkan pengalaman dagangan yang cemerlang",
+          "link": "Lihat Platform Kami"
+        },
+        {
+          "title": "Pendidikan",
+          "desc": "Dari asas untuk pemula hingga strategi lanjutan, pusat pembelajaran sistematik, tutorial video, dan analisis pasaran, membantu anda terus meningkatkan kemahiran dagangan",
+          "link": "Belajar Dagangan"
+        }
+      ]
+    },
+    "philosophy": {
+      "title": "Falsafah Kami",
+      "subtitle": "Bertunjangkan tanggungjawab, keterangkuman, ketelusan, dan inovasi, membina ekosistem dagangan yang boleh anda percayai",
+      "items": [
+        {
+          "title": "Tanggungjawab",
+          "desc": "Dagangan melibatkan risiko yang ketara dan kami mengambil hal ini sangat serius. JPM Trading beroperasi melalui entiti yang dikawal selia oleh pihak berwajib dalam pelbagai bidang kuasa, mengekalkan standard tertinggi dalam keselamatan, kestabilan, dan integriti operasi."
+        },
+        {
+          "title": "Keterangkuman",
+          "desc": "Mengutamakan kemudahan penggunaan dan keterangkuman untuk memenuhi keperluan pengguna yang pelbagai. Sama ada anda sedang menajarkan kemahiran dagangan atau melaksanakan strategi yang lebih kompleks, kami menyediakan alat dan sokongan yang diperlukan untuk membantu anda mencapai matlamat dagangan."
+        },
+        {
+          "title": "Ketelusan",
+          "desc": "Mematuhi peraturan yang ketat untuk memastikan persekitaran dagangan yang adil dan telus. Menyediakan maklumat menyeluruh tentang produk, harga, data pelaksanaan, dan keadaan pasaran, dengan semua yuran dinyatakan dengan jelas di hadapan supaya anda boleh membuat keputusan yang termaklum."
+        },
+        {
+          "title": "Inovasi",
+          "desc": "Terus meningkatkan kelajuan pelaksanaan, mengukuhkan keupayaan analisis data, dan membina platform dagangan yang lebih pintar. Kami komited untuk memimpin perkembangan industri teknologi kewangan, sambil memberikan peniaga kelebihan daya saing yang diperlukan."
+        }
+      ]
+    },
+    "offices": {
+      "title": "Pejabat Global",
+      "subtitle": "Merangkumi pusat kewangan utama di seluruh dunia, memberikan perkhidmatan tempatan untuk anda",
+      "link": "Pejabat Di Empat Benua",
+      "items": [
+        {
+          "city": "London",
+          "country": "United Kingdom",
+          "address": "1 Canada Square, Canary Wharf, London E14 5AB",
+          "image": "/images/offices/london.jpg"
+        },
+        {
+          "city": "Singapura",
+          "country": "Singapura",
+          "address": "8 Marina Boulevard, Marina Bay Financial Centre, Singapore 018981",
+          "image": "/images/offices/singapore.jpg"
+        },
+        {
+          "city": "Dubai",
+          "country": "Emiriah Arab Bersatu",
+          "address": "Gate Village 4, DIFC, Dubai, UAE",
+          "image": "/images/offices/dubai.jpg"
+        },
+        {
+          "city": "Limassol",
+          "country": "Cyprus",
+          "address": "289, 28 Oktovriou, Limassol 3035, Cyprus",
+          "image": "/images/offices/cyprus.jpg"
+        }
+      ]
+    }
+  },
+  "activity": {
+    "hero": {
+      "tag": "Pelbagai kempen sedang berjalan",
+      "title": "Kempen Pelbagai, Ganjaran Lebih",
+      "subtitle": "Dari pemula hingga mahir, sentiasa ada kempen yang sesuai untuk anda — sertai agar setiap dagangan lebih bernilai.",
+      "cta": "Sertai Kempen"
+    },
+    "activities": {
+      "title": "Lima Kempen Utama",
+      "subtitle": "Merangkumi setiap peringkat perjalanan dagangan, pelbagai gaya dan ganjaran.",
+      "rewardLabel": "Kemuncak Ganjaran",
+      "howLabel": "Cara sertai: ",
+      "items": [
+        {
+          "tag": "Eksklusif pengguna baharu",
+          "title": "Rancangan Pelancaran Pemula",
+          "desc": "Program pembimbing menyeluruh untuk pemula, dari deposit pertama hingga dagangan pertama.",
+          "reward": "Pelbagai ganjaran pengguna baharu + Pakej permulaan eksklusif",
+          "how": "Daftar dan sertai satu ketik di Pusat Kempen dalam aplikasi."
+        },
+        {
+          "tag": "Jemput dapat ganjaran",
+          "title": "Ganjaran Jemput Rakan",
+          "desc": "Kongsi pautan jemputan peribadi — apabila rakan mendaftar dan berdagang, kedua-dua pihak mendapat ganjaran.",
+          "reward": "Ganjaran jemputan tanpa had",
+          "how": "Jana pautan jemputan dalam aplikasi dan kongsi kepada rakan."
+        },
+        {
+          "tag": "Balasan dagangan",
+          "title": "Ganjaran Rebate Dagangan",
+          "desc": "Setiap dagangan mendapat rebate — makin banyak dagangan, makin banyak balasan.",
+          "reward": "Pendapatan rebate yang terus menokok",
+          "how": "Berdagang dengan akaun sebenar, rebate terkumpul automatik."
+        },
+        {
+          "tag": "Cabaran bulanan",
+          "title": "Cabaran Daftar Masuk Dagangan Bulanan",
+          "desc": "Rutin daftar masuk dagangan setiap bulan, bentuk rentak dagangan — ketekalan sendiri berbaloi.",
+          "reward": "Ganjaran daftar masuk bertingkat",
+          "how": "Sertai dalam aplikasi bulan ini dan lengkapkan daftar masuk dagangan."
+        },
+        {
+          "tag": "Laluan lanjutan",
+          "title": "Cabaran Peningkatan Dagangan",
+          "desc": "Cabaran berasaskan kemahiran untuk pedagang lanjutan, buktikan kebolehan dan menangi lebih besar.",
+          "reward": "Hadiah utama bertingkat",
+          "how": "Kelayakan diberikan automatik selepas mencapai paras kempen."
+        }
+      ]
+    },
+    "more": {
+      "title": "Lebih banyak kempen menyusul",
+      "desc": "Gaya baharu dan kejutan tanpa henti, nantikan."
+    },
+    "benefits": {
+      "title": "Jadikan Masa Dagangan Masa untuk Berkembang dan Meraih Pendapatan",
+      "subtitle": "Gabungkan kempen dengan dagangan harian — setiap sesi jadi lebih bernilai.",
+      "items": [
+        {
+          "title": "Dapat ganjaran sambil berdagang",
+          "desc": "Rebate dan ganjaran daftar masuk diperoleh sambil berdagang biasa — pendapatan tambahan di luar keuntungan."
+        },
+        {
+          "title": "Guna ganjaran untuk kurangkan kos",
+          "desc": "Pakej pemula dan rebate boleh terus digunakan untuk dagangan, mengurangkan kos percubaan."
+        },
+        {
+          "title": "Kebiasaan membawa kemajuan",
+          "desc": "Daftar masuk dan cabaran membantu membina rentak dagangan yang stabil serta menaikkan tahap kemahiran."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Sertai dalam Tiga Langkah",
+      "subtitle": "Tiada peraturan rumit, pilih kempen dan mulakan sekarang.",
+      "items": [
+        {
+          "title": "Buka Pusat Kempen",
+          "desc": "Lihat semua kempen yang sedang berjalan dalam aplikasi."
+        },
+        {
+          "title": "Sertai satu ketik",
+          "desc": "Pilih kempen yang sesuai dan sertai serta-merta."
+        },
+        {
+          "title": "Dagang dan terima ganjaran",
+          "desc": "Capai sasaran kempen, ganjaran dihantar automatik."
+        }
+      ],
+      "cta": "Sertai Sekarang"
+    },
+    "note": "Perincian setiap kempen adalah tertakluk kepada halaman kempen dalam aplikasi.",
+    "growth": {
+      "tag": "Pentas khusus untuk pemula dan mahir",
+      "title": "Dari langkah pertama hingga mahir, sentiasa ada pendamping",
+      "subtitle": "Sama ada anda baharu menceburi dunia dagangan atau peniaga berpengalaman yang mencari kejayaan baharu, terdapat laluan pembangunan khas untuk anda",
+      "beginner": {
+        "badge": "Untuk Pemula",
+        "title": "Rancangan Pelancaran Pemula",
+        "desc": "Direka khas untuk yang baru bermula, tugasan berperingkat membantu anda melangkah dengan mantap pada peringkat awal",
+        "points": [
+          {
+            "title": "Mudah dimulakan",
+            "desc": "Mulakan dengan tugasan kecil seperti pendaftaran dan dagangan pertama, setiap langkah mempunyai panduan jelas"
+          },
+          {
+            "title": "Belajar sambil meraih",
+            "desc": "Selesaikan tugasan untuk ganjaran, kumpulkan pengalaman sebenar tanpa mencuba secara membabi buta"
+          },
+          {
+            "title": "Bina tabiat yang betul",
+            "desc": "Reka bentuk tugasan dari asas ke lanjutan membantu anda membina rentak dagangan yang stabil dari awal"
+          }
+        ]
+      },
+      "advanced": {
+        "badge": "Untuk Mahir",
+        "title": "Cabaran Peningkatan Dagangan",
+        "desc": "Dibina untuk peniaga berpengalaman, sasaran yang lebih mencabar bagi membangkitkan keseluruhan kebolehan anda",
+        "points": [
+          {
+            "title": "Sasaran lebih tinggi, ganjaran lebih besar",
+            "desc": "Cabaran lanjutan dari frekuensi dagangan hingga keuntungan — semakin mahir semakin besar balasannya"
+          },
+          {
+            "title": "Tembus had, terus maju",
+            "desc": "Sasaran berperingkat mengekalkan prestasi anda, menajamkan strategi dan mengatasi diri sendiri"
+          },
+          {
+            "title": "Pengiktirafan kemewahan dan kebolehan",
+            "desc": "Menyiapkan cabaran bukan sekadar ganjaran, tetapi pencapaian dan kemewahan milik pakar"
+          }
+        ]
+      }
+    }
+  },
+  "footer": {
+    "trading": {
+      "title": "Dagangan",
+      "links": {
+        "binaryOptions": "Dagangan Opsi Binari",
+        "platform": "Platform Dagangan",
+        "webPlatform": "Platform Web",
+        "mobileApp": "Aplikasi Mudah Alih",
+        "demoTrading": "Dagangan Demo",
+        "fraudPrevention": "Pencegahan Penipuan",
+        "withdrawalGuide": "Panduan Pengeluaran"
+      }
+    },
+    "markets": {
+      "title": "Pasaran",
+      "links": {
+        "forex": "Forex",
+        "indices": "Indeks",
+        "commodities": "Komoditi",
+        "crypto": "Mata Wang Kripto",
+        "stocks": "Saham",
+        "marketAnalysis": "Analisis Pasaran",
+        "allMarkets": "Semua Pasaran"
+      }
+    },
+    "learn": {
+      "title": "Belajar",
+      "links": {
+        "basics": "Asas Dagangan",
+        "riskManagement": "Pengurusan Risiko",
+        "strategies": "Strategi Dagangan",
+        "technicalAnalysis": "Analisis Teknikal",
+        "psychology": "Psikologi Dagangan",
+        "glossary": "Glosari Kewangan",
+        "demoTrading": "Dagangan Demo"
+      }
+    },
+    "aboutUs": {
+      "title": "Tentang Kami",
+      "links": {
+        "leadership": "Kepimpinan",
+        "whyUs": "Mengapa Memilih Kami",
+        "security": "Bagaimana Kami Memastikan Keselamatan",
+        "history": "Sejarah Kami",
+        "offices": "Pejabat Kami",
+        "contact": "Hubungi Kami",
+        "help": "Bantuan"
+      }
+    },
+    "bottom": {
+      "riskWarning": "Dagangan opsi binari melibatkan risiko yang ketara dan mungkin tidak sesuai untuk semua pelabur. Anda mungkin kehilangan seluruh modal yang dilaburkan.",
+      "terms": "Terma & Dasar",
+      "privacy": "Dasar Privasi",
+      "amlKyc": "Dasar Pengalihan Wang Haram (AML) dan Pengesahan Identiti Pelanggan (KYC)",
+      "cookies": "Tetapan Cookie",
+      "contact": "Hubungi Kami",
+      "email": "support@jpmtrading.com",
+      "restrictedRegionsLabel": "Wilayah Terhad: ",
+      "restrictedRegions": "JPMTrading tidak menyediakan perkhidmatan kepada penduduk bidang kuasa tertentu, seperti Afghanistan, Albania, Amerika Syarikat, Bahamas, Barbados, Belarus, Belgium, Botswana, Burkina Faso, Burundi, Kemboja, Kanada, China, Cyprus, Korea Utara, Republik Demokratik Kongo, Republik Kongo, Ghana, Gibraltar, Iceland, Iraq, Jamaica, Jordan, Mali, Mongolia, Maghribi, Mozambique, Myanmar, Nicaragua, Pakistan, Panama, Senegal, Sudan, Syria, Tanzania, Trinidad dan Tobago, Uganda, Ukraine, Venezuela, Yaman, Zimbabwe, Russia, Kosovo, Sudan Selatan, Sahara Barat, dan Greece."
+    }
+  },
+  "common": {
+    "signUp": "Daftar",
+    "createAccount": "Buka Akaun",
+    "learnMore": "Ketahui Lebih Lanjut",
+    "viewMore": "Lihat Lebih Lanjut",
+    "readMore": "Baca Lebih Lanjut",
+    "startTrading": "Mula Dagangan",
+    "tryDemo": "Cuba Dagangan Demo",
+    "sell": "Jual",
+    "buy": "Beli",
+    "change": "Perubahan",
+    "previous": "Sebelumnya",
+    "next": "Seterusnya",
+    "search": "Cari",
+    "home": "Utama"
+  },
+  "search": {
+    "placeholder": "Cari mengikut kod atau nama, cth. XAUUSD, Emas",
+    "clear": "Kosongkan",
+    "history": "Sejarah carian",
+    "hotTitle": "Senarai Dagangan Popular",
+    "noResults": "Tiada hasil ditemui. Cuba kata kunci lain.",
+    "noQuotes": "Memuatkan sebut harga, sila tunggu"
+  },
+  "notFound": {
+    "title": "Halaman Tidak Ditemui",
+    "description": "Halaman yang anda cari mungkin telah dipindahkan atau dipadamkan.",
+    "back": "Kembali ke Laman Utama"
+  },
+  "cookie": {
+    "notice": "Kami menggunakan kuki untuk menambah baik pengalaman melayar dan menganalisis trafik tapak. Kuki penting diperlukan untuk tapak berfungsi; anda boleh mengurus pilihan pada bila-bila masa.",
+    "privacyLink": "Ketahui lebih lanjut dalam Dasar Privasi",
+    "acceptAll": "Terima semua",
+    "rejectAll": "Penting sahaja",
+    "openSettings": "Tetapan Kuki",
+    "modalTitle": "Tetapan Kuki",
+    "save": "Simpan pilihan",
+    "necessary": "Kuki penting",
+    "necessaryDesc": "Diperlukan untuk fungsi utama seperti pemilihan bahasa, keselamatan dan sesi. Sentiasa aktif.",
+    "analytics": "Kuki analitik",
+    "analyticsDesc": "Membantu kami memahami cara pelawat menggunakan tapak untuk penambahbaikan berterusan.",
+    "marketing": "Kuki pemasaran",
+    "marketingDesc": "Digunakan untuk menawar promosi berkaitan dan mengukur keberkesanan kempen."
+  }
+}

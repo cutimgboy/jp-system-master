@@ -1,0 +1,1420 @@
+{
+  "nav": {
+    "home": "Trang chủ",
+    "trading": "Giao dịch",
+    "markets": "Thị trường",
+    "leaderboard": "Bảng xếp hạng",
+    "learn": "Học tập",
+    "aboutUs": "Về chúng tôi",
+    "activity": "Khuyến mãi",
+    "login": "Đăng nhập",
+    "demoTrading": "Giao dịch thử",
+    "openPlatform": "Mở nền tảng",
+    "tradingDropdown": {
+      "binaryOptions": "Giao dịch tùy chọn nhị phân",
+      "platform": "Nền tảng giao dịch",
+      "tools": "Công cụ giao dịch"
+    },
+    "marketsDropdown": {
+      "forex": "Forex",
+      "indices": "Chỉ số",
+      "commodities": "Hàng hóa",
+      "crypto": "Tiền điện tử",
+      "stocks": "Cổ phiếu"
+    },
+    "learnDropdown": {
+      "beginners": "Người mới bắt đầu",
+      "advanced": "Nhà giao dịch nâng cao"
+    },
+    "aboutDropdown": {
+      "aboutUs": "Về chúng tôi",
+      "getHelp": "Nhận trợ giúp"
+    },
+    "qrModal": {
+      "title": "Đăng nhập bằng mã QR trên điện thoại",
+      "subtitle": "Nền tảng đầu tư tài sản phổ biến toàn cầu"
+    },
+    "search": "Tìm kiếm"
+  },
+  "languageSwitcher": {
+    "title": "Chọn ngôn ngữ",
+    "en": "English",
+    "zh-Hans": "简体中文",
+    "zh-Hant": "繁體中文",
+    "vi": "Tiếng Việt",
+    "th": "ไทย",
+    "id": "Bahasa Indonesia",
+    "ms": "Bahasa Melayu",
+    "fil": "Filipino",
+    "ko": "한국어",
+    "es": "Español",
+    "ar": "العربية",
+    "pt": "Português",
+    "tr": "Türkçe",
+    "ru": "Русский",
+    "hi": "हिन्दी",
+    "ja": "日本語",
+    "bn": "বাংলা",
+    "ur": "اردو"
+  },
+  "home": {
+    "hero": {
+      "title": "Giao dịch ngay lập tức, nắm bắt cơ hội thị trường toàn cầu",
+      "subtitle": "Trải nghiệm sự đơn giản của giao dịch tùy chọn nhị phân với lợi nhuận cạnh tranh và nền tảng thân thiện",
+      "cta": "Đăng ký",
+      "demoCta": "Thử giao dịch thử",
+      "fallingTitle": "Tài sản toàn cầu trong tầm tay",
+      "fallingSubtitle": "Hơn 30 tài sản hàng đầu, trên một màn hình"
+    },
+    "whyChooseUs": {
+      "title": "Tại sao chọn JPM Trading?",
+      "features": [
+        {
+          "title": "Tỷ lệ trả thưởng cao nhất +92%",
+          "desc": "Tỷ lệ trả thưởng lên đến 92%, mức dẫn đầu ngành, tối đa hóa giá trị mỗi lệnh"
+        },
+        {
+          "title": "Rào cản gia nhập thấp",
+          "desc": "Chỉ từ 1 USD, bắt đầu hành trình kiếm lợi nhuận không áp lực"
+        },
+        {
+          "title": "Thời gian giao dịch linh hoạt",
+          "desc": "Thời gian đáo hạn ngắn nhất 30 giây, linh hoạt chọn trong 5 phút, nắm bắt biến động thị trường"
+        },
+        {
+          "title": "Nền tảng giao dịch trực quan",
+          "desc": "Thao tác tối giản, giao dịch một cú nhấp, người mới cũng có thể bắt đầu ngay"
+        },
+        {
+          "title": "0 phí giao dịch",
+          "desc": "Bất kể sản phẩm hay tần suất, luôn 0 phí hoa hồng, toàn bộ lợi nhuận thuộc về bạn"
+        },
+        {
+          "title": "An toàn vốn, tuân thủ toàn cầu",
+          "desc": "Quỹ được giữ riêng, tuân thủ nghiêm ngặt quy định quốc tế, xây dựng an toàn cấp ngân hàng"
+        },
+        {
+          "title": "Hỗ trợ chuyên nghiệp 24/7",
+          "desc": "Đội ngũ chuyên nghiệp trực tuyến cả ngày, phản hồi mọi lúc, giao dịch không lo"
+        },
+        {
+          "title": "Tài sản nóng toàn cầu, một màn hình",
+          "desc": "Vàng, Bitcoin, Nasdaq và nhiều tài sản hàng đầu thế giới trong tầm mắt, cơ hội trên một màn hình"
+        },
+        {
+          "title": "Đặt lệnh không độ trễ, nắm bắt từng giây",
+          "desc": "Động cơ khớp lệnh mili-giây, thực hiện lệnh không độ trễ, khóa chính xác biến động tức thời"
+        }
+      ]
+    },
+    "reviews": {
+      "title": "Đánh giá & Xếp hạng người dùng",
+      "verified": "Đã xác minh",
+      "items": [
+        {
+          "date": "2025-06-15",
+          "rating": 5,
+          "country": "Trung Quốc",
+          "flag": "🇨🇳",
+          "text": "Dùng ba tháng, cảm nhận lớn nhất là đặt lệnh nhanh, thời gian đáo hạn linh hoạt. 30 giây đến 5 phút đều chọn được, phù hợp trade lúc rảnh. Rút tiền về cũng nhanh.",
+          "author": "T*********"
+        },
+        {
+          "date": "2025-06-02",
+          "rating": 5,
+          "country": "Singapore",
+          "flag": "🇸🇬",
+          "text": "Thử vài nền tảng, tỷ lệ trả lời của JPM thực sự cao, 92% là thật. Giao diện sạch không quảng cáo rác, thao tác mượt, người mới cũng dễ dùng.",
+          "author": "L******"
+        },
+        {
+          "date": "2025-05-21",
+          "rating": 5,
+          "country": "Nhật Bản",
+          "flag": "🇯🇵",
+          "text": "Tốc độ khớp lệnh nhanh, biểu đồ rõ ràng. Trade vàng và BTC ba tháng rồi, rút tiền ok. Support trả lời trong vài phút.",
+          "author": "Y****"
+        },
+        {
+          "date": "2025-05-08",
+          "rating": 4,
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "text": "Bắt đầu từ $1, không áp lực. Ba tuần đã lãi chút. Chỉ ước có thêm cặp ngoại hối, nhưng nói chung khá hài lòng, hợp để luyện.",
+          "author": "M******"
+        },
+        {
+          "date": "2025-04-27",
+          "rating": 5,
+          "country": "Nga",
+          "flag": "🇷🇺",
+          "text": "Nền tảng ổn định, lúc biến động mạnh cũng không lag. Thích nhất là không phí, kiếm bao nhiêu giữ bấy nhiêu. Rút tiền 2 tiếng đã về.",
+          "author": "A*****"
+        },
+        {
+          "date": "2025-04-15",
+          "rating": 5,
+          "country": "Mỹ",
+          "flag": "🇺🇸",
+          "text": "Trade option hai năm, giao diện JPM sạch nhất từng dùng. Lệnh zero-latency không trượt giá, tài khoản demo giúp test chiến lược trước khi vào tiền thật.",
+          "author": "J****"
+        },
+        {
+          "date": "2025-04-03",
+          "rating": 5,
+          "country": "UAE",
+          "flag": "🇦🇪",
+          "text": "Đầu tiên dùng demo một tuần rồi chuyển tài khoản thật. Lợi nhuận về nhanh, support online 24/7, hỏi lúc nào cũng được, thân thiện với người mới.",
+          "author": "K***"
+        },
+        {
+          "date": "2025-03-22",
+          "rating": 5,
+          "country": "Việt Nam",
+          "flag": "🇻🇳",
+          "text": "Giao diện gọn gàng, flow đặt lệnh rõ ràng. Thích nhất là không phí, lời bao nhiêu giữ hết. Lần rút đầu tiên 3 ngày đã về, uy tín.",
+          "author": "N******"
+        },
+        {
+          "date": "2025-03-10",
+          "rating": 5,
+          "country": "Hàn Quốc",
+          "flag": "🇰🇷",
+          "text": "Không phí thật sự tuyệt. Bắt đầu từ $1, dần dần lên vài trăm. Có app mobile, đi làm về vẫn trade được, đã giới thiệu cho bạn bè.",
+          "author": "P***"
+        },
+        {
+          "date": "2025-02-26",
+          "rating": 4,
+          "country": "Indonesia",
+          "flag": "🇮🇩",
+          "text": "Chỉ $5 đã bắt đầu trade, đúng hướng thì lời 90%+. Khá hài lòng, nhưng lúc sóng yếu thỉnh thoảng load hơi chậm, mong cải thiện.",
+          "author": "S******"
+        },
+        {
+          "date": "2025-02-14",
+          "rating": 5,
+          "country": "Philippines",
+          "flag": "🇵🇭",
+          "text": "Thân thiện với người mới và người cũ. Biểu đồ dễ nhìn, khớp lệnh nhanh. So với các nền tảng khác, tỷ lệ trả lời rõ ràng cao hơn.",
+          "author": "R****"
+        },
+        {
+          "date": "2025-02-01",
+          "rating": 5,
+          "country": "Thái Lan",
+          "flag": "🇹🇭",
+          "text": "Nền tảng sạch, không quảng cáo phiền. Thực sự có lãi, rút tiền về vài tiếng. Phủ nhiều loại tài sản — vàng, bitcoin, forex đều có.",
+          "author": "C***"
+        },
+        {
+          "date": "2025-01-20",
+          "rating": 5,
+          "country": "Tây Ban Nha",
+          "flag": "🇪🇸",
+          "text": "Tìm lâu một nền tảng option nhị phân uy tín. JPM đáp ứng: khớp lệnh nhanh, minh bạch, support tốt. 92% là top thị trường.",
+          "author": "D******"
+        },
+        {
+          "date": "2025-01-08",
+          "rating": 5,
+          "country": "Malaysia",
+          "flag": "🇲🇾",
+          "text": "Thử nhiều nền tảng, cái này chắc nhất. Không hoa hồng, trả lời cao, phí nạp rút tối thiểu. Rất hợp với người mới muốn học.",
+          "author": "G***"
+        },
+        {
+          "date": "2024-12-25",
+          "rating": 4,
+          "country": "Anh",
+          "flag": "🇬🇧",
+          "text": "Nền tảng ổn. Khớp lệnh nhanh, tài sản đa dạng. Mong thêm nhiều chỉ số. Rút tiền trong 24h, chưa gặp vấn đề gì.",
+          "author": "E****"
+        },
+        {
+          "date": "2024-12-11",
+          "rating": 5,
+          "country": "Ấn Độ",
+          "flag": "🇮🇳",
+          "text": "Bắt đầu từ $1, giờ mỗi lệnh $500. Trung tâm học tập giúp người mới rất nhiều. Lần rút đầu 3 tiếng đã về, dịch vụ tốt.",
+          "author": "H***"
+        }
+      ]
+    },
+    "forPros": {
+      "title": "Dành cho nhà giao dịch chuyên nghiệp",
+      "subtitle": "Trải nghiệm giao dịch hiệu năng cao dành cho nhà đầu tư nâng cao",
+      "features": [
+        {
+          "title": "Tỷ lệ trả thưởng cao",
+          "desc": "Lợi nhuận lên đến hơn 90% trên các giao dịch thành công",
+          "detail": "Tỷ lệ trả thưởng hàng đầu ngành, tự động kết toán khi đáo hạn, thanh toán real-time, mỗi phán đoán chính xác đều được thưởng xứng đáng."
+        },
+        {
+          "title": "Thời gian đáo hạn linh hoạt",
+          "desc": "Tùy chỉnh chu kỳ giao dịch của bạn",
+          "detail": "Nhiều khung thời gian từ 30 giây đến vài giờ, phù hợp chiến lược lướt sóng, swing và trung hạn, linh hoạt nắm bắt nhịp thị trường."
+        },
+        {
+          "title": "Hỗ trợ 24/7",
+          "desc": "Quản lý tài khoản chuyên trách",
+          "detail": "Quản lý tài khoản kỳ cựu phục vụ 1-1, kênh VIP phản hồi nhanh, cung cấp tư vấn chiến lược cá nhân hóa và thông tin thị trường."
+        },
+        {
+          "title": "Giao dịch demo miễn phí",
+          "desc": "Nhận ngay $50,000 vốn demo",
+          "detail": "Nhận ngay $50,000 vốn demo khi đăng ký, trải nghiệm toàn bộ quy trình giao dịch và kiểm chứng chiến lược không rủi ro trước khi vào lệnh thật"
+        }
+      ]
+    },
+    "ourMarkets": {
+      "title": "Thị trường của chúng tôi",
+      "browseAll": "Duyệt tất cả thị trường",
+      "categories": {
+        "all": "Tất cả",
+        "forex": "Forex",
+        "indices": "Chỉ số",
+        "commodities": "Hàng hóa",
+        "crypto": "Tiền điện tử",
+        "stocks": "Cổ phiếu"
+      },
+      "sort": {
+        "mostTraded": "Giao dịch nhiều nhất",
+        "topGainers": "Tăng giá mạnh nhất",
+        "topLosers": "Giảm giá mạnh nhất",
+        "mostVolatile": "Biến động mạnh nhất"
+      },
+      "viewMore": "Xem tất cả sản phẩm"
+    },
+    "forBeginners": {
+      "title": "Dành cho người mới giao dịch",
+      "subtitle": "Trải nghiệm nhập môn được thiết kế riêng cho nhà đầu tư lần đầu",
+      "features": [
+        {
+          "title": "Tài khoản thử trực quan",
+          "desc": "Thực hành không rủi ro",
+          "detail": "Dữ liệu thị trường theo thời gian thực và tiền ảo trong môi trường mô phỏng để luyện tập chiến lược an tâm."
+        },
+        {
+          "title": "Giáo dục toàn diện",
+          "desc": "Từ người mới đến chuyên gia",
+          "detail": "Khóa học video, hướng dẫn hình ảnh, phân tích thị trường, dẫn dắt từng bước giúp bạn làm chủ tùy chọn nhị phân."
+        },
+        {
+          "title": "Hỗ trợ chuyên trách 24/7",
+          "desc": "Giải đáp mọi lúc bạn cần",
+          "detail": "Đội ngũ hỗ trợ đa ngôn ngữ trực tuyến 24/7 với hướng dẫn chuyên nghiệp 1-1, không để câu hỏi nào không được trả lời."
+        },
+        {
+          "title": "Số vốn đầu tư linh hoạt",
+          "desc": "Bắt đầu chỉ từ 1 USD",
+          "detail": "Rào cản thấp để tham gia thị trường toàn cầu, nhiều mức vốn để mỗi nhà đầu tư tìm được nhịp độ phù hợp."
+        }
+      ],
+      "cta": "Đăng ký",
+      "ctaTitle": "Sẵn sàng bắt đầu hành trình giao dịch?",
+      "ctaSubtitle": "Đăng ký miễn phí — $50,000 vốn demo và giao dịch thật từ chỉ $1, mọi lúc mọi nơi",
+      "ctaNote": "Nhận vốn demo miễn phí khi đăng ký, không cần thẻ tín dụng"
+    },
+    "globalTraders": {
+      "badge": "Cộng đồng Trader Toàn cầu · Trực tuyến",
+      "title": "Đầu tư toàn cầu cùng 3.000.000 trader",
+      "subtitle": "Kéo dài hơn 180 quốc gia và vùng lãnh thổ, chia sẻ thông tin thị trường, chiến lược giao dịch và khoảnh khắc lợi nhuận. Mỗi trader là người đồng hành trên con đường đầu tư của bạn.",
+      "cta": "Tham gia ngay",
+      "stats": [
+        {
+          "value": "3M+",
+          "label": "Trader hoạt động"
+        },
+        {
+          "value": "180+",
+          "label": "Quốc gia"
+        },
+        {
+          "value": "$50B+",
+          "label": "Tổng khối lượng"
+        }
+      ],
+      "traders": [
+        {
+          "name": "Alex Chen",
+          "country": "Singapore",
+          "flag": "🇸🇬",
+          "pnl": "+92%"
+        },
+        {
+          "name": "Maria Silva",
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "pnl": "+87%"
+        },
+        {
+          "name": "Yuki Tanaka",
+          "country": "Nhật Bản",
+          "flag": "🇯🇵",
+          "pnl": "+91%"
+        },
+        {
+          "name": "Mohammed Ali",
+          "country": "UAE",
+          "flag": "🇦🇪",
+          "pnl": "+85%"
+        },
+        {
+          "name": "Olga Petrov",
+          "country": "Nga",
+          "flag": "🇷🇺",
+          "pnl": "+89%"
+        },
+        {
+          "name": "Sarah Johnson",
+          "country": "Mỹ",
+          "flag": "🇺🇸",
+          "pnl": "+90%"
+        }
+      ]
+    },
+    "threeSteps": {
+      "title": "Ba bước bắt đầu giao dịch",
+      "subtitle": "Mở tài khoản cực nhanh, 30 giây để bắt đầu lệnh đầu tiên",
+      "steps": [
+        {
+          "title": "Đăng ký tài khoản",
+          "subtitle": "Đăng ký trong 30 giây",
+          "desc": "Điền thông tin, xác minh email để kích hoạt — hoàn toàn online, không chờ đợi."
+        },
+        {
+          "title": "Nạp tiền",
+          "subtitle": "Bắt đầu từ $1",
+          "desc": "Hỗ trợ thẻ ngân hàng, ví điện tử, crypto. Không phí, vào tiền ngay lập tức."
+        },
+        {
+          "title": "Bắt đầu giao dịch",
+          "subtitle": "300+ tài sản toàn cầu phổ biến",
+          "desc": "Chọn tài sản và hướng, đặt lệnh một chạm. Tự động kết toán khi đáo hạn, thanh toán real-time."
+        }
+      ]
+    }
+  },
+  "trading": {
+    "hero": {
+      "title": "Giao dịch tùy chọn nhị phân trên hàng trăm thị trường qua nền tảng đoạt giải của chúng tôi",
+      "cta": "Tạo tài khoản",
+      "demoCta": "Thử tài khoản thử"
+    },
+    "whyTrade": {
+      "title": "Tại sao giao dịch tùy chọn nhị phân với JPM Trading?",
+      "subtitle": "Sáu lợi thế cốt lõi, bảo vệ mọi giao dịch của bạn",
+      "features": [
+        {
+          "title": "Đơn giản & Minh bạch",
+          "desc": "Chỉ cần dự đoán lên hoặc xuống",
+          "detail": "Không cần chỉ báo phức tạp — một chạm cho call/put, P&L rõ ràng, đưa giao dịch về bản chất giản đơn."
+        },
+        {
+          "title": "Nền tảng dễ sử dụng",
+          "desc": "Giao dịch một cú nhấp",
+          "detail": "Giao diện trực quan, mượt mà, thân thiện người mới, đầy đủ tính năng, không cần tải xuống — dùng ngay."
+        },
+        {
+          "title": "Hỗ trợ chuyên nghiệp",
+          "desc": "Hỗ trợ chuyên gia 24/7",
+          "detail": "Đội ngũ phân tích viên kỳ cựu online 24/7, trả lời phân tích thị trường và chiến lược, đồng hành mỗi bước."
+        },
+        {
+          "title": "Nạp rút nhanh chóng",
+          "desc": "Nhiều phương thức thanh toán",
+          "detail": "Thẻ ngân hàng, ví điện tử, crypto và hơn thế — không phí, vào tiền ngay, vốn luôn linh hoạt."
+        },
+        {
+          "title": "Thực thi nhanh",
+          "desc": "Thực thi giao dịch tính bằng mili-giây",
+          "detail": "Tốc độ lệnh hàng đầu ngành, giá đồng bộ real-time, không trượt giá, mỗi quyết định đều chính xác."
+        },
+        {
+          "title": "Khối lượng hàng tỷ",
+          "desc": "Khách hàng đã giao dịch hơn hàng tỷ",
+          "detail": "Hàng triệu trader trên toàn cầu tin tưởng, thanh khoản sâu đảm bảo khớp lệnh ổn định — quy mô minh chứng sức mạnh."
+        }
+      ]
+    },
+    "platforms": {
+      "title": "Giao dịch đa nền tảng theo cách của bạn",
+      "web": {
+        "title": "Nền tảng web",
+        "desc": "Giao dịch trực tiếp trên trình duyệt, không cần tải xuống",
+        "link": "Tìm hiểu thêm",
+        "comingSoon": "Sắp ra mắt, xin vui lòng chờ"
+      },
+      "mobile": {
+        "title": "Ứng dụng di động",
+        "desc": "Giao dịch mọi lúc, mọi nơi",
+        "link": "Tìm hiểu thêm"
+      }
+    },
+    "benefits": {
+      "title": "Lợi ích khi mở tài khoản JPMTrading",
+      "subtitle": "Toàn bộ năng lực của app: vốn demo, lợi nhuận cao, sự kiện đồng hành và rút tiền siêu nhanh, bảo vệ giao dịch của bạn",
+      "features": [
+        {
+          "title": "Giao dịch demo miễn phí",
+          "desc": "Nhận ngay $50,000 vốn demo miễn phí, làm quen nền tảng và kiểm chứng chiến lược không rủi ro"
+        },
+        {
+          "title": "Tỷ lệ chi trả tới 92%",
+          "desc": "Mức chi trả dẫn đầu ngành, phán đoán đúng sẽ nhận lợi nhuận hấp dẫn"
+        },
+        {
+          "title": "Sự kiện và nhiệm vụ đồng hành",
+          "desc": "Năm sự kiện từ tân thủ đến nâng cao cùng giải thưởng bảng tuần, phần thưởng liên tục"
+        },
+        {
+          "title": "Rút tiền nhanh chóng",
+          "desc": "Nhiều phương thức thanh toán, nhanh nhất 2 giờ, miễn phí rút tiền"
+        },
+        {
+          "title": "Dịch vụ khách hàng 24/7",
+          "desc": "Đội ngũ chuyên nghiệp trực suốt ngày đêm, hỗ trợ 11 ngôn ngữ"
+        },
+        {
+          "title": "Phân tích và thông tin thị trường",
+          "desc": "Báo giá thời gian thực, biểu đồ chuyên nghiệp và báo cáo sâu, hỗ trợ quyết định sáng suốt hơn"
+        }
+      ],
+      "stats": [
+        {
+          "value": "92%",
+          "label": "Tỷ lệ chi trả cao nhất"
+        },
+        {
+          "value": "$50,000",
+          "label": "Vốn demo miễn phí"
+        },
+        {
+          "value": "2h",
+          "label": "Rút tiền nhanh nhất"
+        },
+        {
+          "value": "11+",
+          "label": "Đa ngôn ngữ"
+        }
+      ]
+    },
+    "readMore": {
+      "title": "Đọc thêm trước khi giao dịch",
+      "items": [
+        {
+          "title": "Hướng dẫn người mới bắt đầu về tùy chọn nhị phân",
+          "desc": "Hiểu các khái niệm cơ bản, cơ chế hoạt động và quy trình giao dịch của tùy chọn nhị phân",
+          "articleId": "basics-1",
+          "category": "basics",
+          "link": "Đọc hướng dẫn"
+        },
+        {
+          "title": "Lên hay Xuống: Cách chọn hướng",
+          "desc": "Nắm vững phương pháp cốt lõi để đánh giá hướng thị trường",
+          "articleId": "basics-2",
+          "category": "basics",
+          "link": "Đọc hướng dẫn"
+        },
+        {
+          "title": "5 chiến lược giao dịch tùy chọn nhị phân phổ biến",
+          "desc": "Từ chiến lược theo xu hướng đến đảo chiều, tìm phương pháp phù hợp với bạn",
+          "articleId": "strategies-1",
+          "category": "strategies",
+          "link": "Đọc hướng dẫn"
+        }
+      ]
+    },
+    "demo": {
+      "badge": "Tài khoản demo miễn phí",
+      "title": "Nhận ngay $50,000 vốn demo miễn phí",
+      "subtitle": "Đăng ký ngay nhận 50.000 USD vốn ảo, luyện tập không rủi ro trên giá thị trường thật, rồi tự tin bước vào thị trường thực khi đã sẵn sàng.",
+      "features": [
+        {
+          "title": "Khởi đầu không tốn phí",
+          "desc": "Không cần nạp tiền — nhận $50,000 vốn ảo ngay khi đăng ký."
+        },
+        {
+          "title": "Đồng bộ giá thực",
+          "desc": "Tài khoản demo đồng bộ hoàn toàn với giá thị trường thật, mỗi lần luyện tập là một lần diễn tập thực chiến."
+        },
+        {
+          "title": "Thử và sai không rủi ro",
+          "desc": "Lỗ không đau, chiến lược có thể rèn giũa liên tục để tìm nhịp giao dịch phù hợp nhất."
+        },
+        {
+          "title": "Chuyển tài khoản thật một chạm",
+          "desc": "Khi chiến lược đã thuần thục, đưa ngay vào tài khoản thật — chuyển từ demo sang thực chiến liền mạch."
+        }
+      ],
+      "balanceLabel": "Vốn demo",
+      "pnlLabel": "Lãi/lỗ tuần này",
+      "cta": "Nhận vốn demo miễn phí"
+    },
+    "realAccount": {
+      "title": "Tài khoản thật — ưu đãi nhiều hơn",
+      "subtitle": "Người dùng tài khoản thật được tham gia hàng loạt hoạt động độc quyền và nhiệm vụ đồng hành, vừa giao dịch vừa nhận thưởng.",
+      "items": [
+        {
+          "title": "Ưu đãi nạp tiền cho người mới",
+          "desc": "Nạp lần đầu nhận thưởng thêm độc quyền, đa kênh thanh toán, miễn phí và về tài khoản ngay."
+        },
+        {
+          "title": "Nhiệm vụ đồng hành cho người mới",
+          "desc": "Từ lần nạp đầu tiên đến lệnh giao dịch đầu tiên, nhiệm vụ hướng dẫn mở khóa từng cấp, phần thưởng nhận từng bước."
+        },
+        {
+          "title": "Thử thách bảng xếp hạng tuần",
+          "desc": "Lên bảng xếp hạng giao dịch tuần để nhận thưởng tiền mặt, cùng tranh tài với trader toàn cầu."
+        },
+        {
+          "title": "Dịch vụ đồng hành riêng",
+          "desc": "CSKH 24/7 cùng đội ngũ chuyên viên phân tích đồng hành suốt, giải đọc thị trường và gợi ý chiến lược mọi lúc."
+        }
+      ],
+      "cta": "Mở tài khoản thật"
+    }
+  },
+  "markets": {
+    "hero": {
+      "title": "Truy cập hàng trăm thị trường toàn cầu",
+      "cta": "Tạo tài khoản",
+      "demoCta": "Thử tài khoản thử"
+    },
+    "categories": {
+      "title": "Thị trường tùy chọn nhị phân",
+      "items": [
+        {
+          "title": "Forex",
+          "desc": "Giao dịch các cặp tiền tệ chính",
+          "link": "Xem Forex"
+        },
+        {
+          "title": "Chỉ số",
+          "desc": "Chỉ số chứng khoán toàn cầu",
+          "link": "Xem chỉ số"
+        },
+        {
+          "title": "Hàng hóa",
+          "desc": "Vàng, dầu và nhiều hơn nữa",
+          "link": "Xem hàng hóa"
+        },
+        {
+          "title": "Cổ phiếu",
+          "desc": "Cổ phiếu cá nhân phổ biến",
+          "link": "Xem cổ phiếu"
+        },
+        {
+          "title": "Tiền điện tử",
+          "desc": "BTC, ETH và nhiều hơn nữa",
+          "link": "Xem tiền điện tử"
+        },
+        {
+          "title": "Trái phiếu & Lãi suất",
+          "desc": "Thị trường thu nhập cố định",
+          "link": "Xem trái phiếu"
+        }
+      ]
+    },
+    "category": {
+      "forex": {
+        "title": "Giao dịch Forex",
+        "subtitle": "Giao dịch các cặp tiền tệ chính toàn cầu, spread thấp, thanh khoản sâu, 24/5",
+        "count": "30 cặp tiền tệ"
+      },
+      "indices": {
+        "title": "Giao dịch Chỉ số",
+        "subtitle": "Các chỉ số chứng khoán toàn cầu — xu hướng vĩ mô trong một rổ",
+        "count": "30 chỉ số"
+      },
+      "commodities": {
+        "title": "Giao dịch Hàng hóa",
+        "subtitle": "Vàng, dầu, khí tự nhiên — tài sản thật phòng trừ lạm phát",
+        "count": "30 công cụ"
+      },
+      "crypto": {
+        "title": "Giao dịch Crypto",
+        "subtitle": "BTC, ETH và các tài sản số chính — giao dịch 24/7 toàn cầu",
+        "count": "30 đồng coin"
+      },
+      "stocks": {
+        "title": "Giao dịch Cổ phiếu",
+        "subtitle": "Cổ phiếu công nghệ Mỹ và blue chip toàn cầu — hưởng cổ tức tăng trưởng",
+        "count": "30 cổ phiếu"
+      },
+      "stats": {
+        "instruments": "Công cụ",
+        "change24h": "Biến động 24h",
+        "tradeNow": "Giao dịch ngay"
+      }
+    },
+    "allMarkets": {
+      "title": "Tất cả thị trường",
+      "search": "Tìm kiếm thị trường...",
+      "sell": "Bán",
+      "buy": "Mua",
+      "change": "Thay đổi"
+    },
+    "explore": {
+      "title": "Khám phá giao dịch tùy chọn nhị phân",
+      "items": [
+        {
+          "title": "Tùy chọn nhị phân là gì?",
+          "link": "Học kiến thức cơ bản"
+        },
+        {
+          "title": "Bạn có thể giao dịch thị trường nào?",
+          "link": "Tìm hiểu thêm về từng thị trường"
+        }
+      ]
+    },
+    "leaderboard": {
+      "preview": {
+        "title": "Bảng xếp hạng giao dịch tuần",
+        "participants": "Số người tham gia",
+        "viewAll": "Xem bảng xếp hạng đầy đủ"
+      },
+      "page": {
+        "title": "Bảng xếp hạng giao dịch tuần",
+        "subtitle": "Một cuộc thi giao dịch thật toàn cầu mỗi tuần: dùng thực lực giành phần thưởng tiền mặt và vinh quang thuộc về bạn.",
+        "cta": "Tạo tài khoản",
+        "demoCta": "Dùng thử tài khoản demo",
+        "prize": "Giải thưởng tiền mặt",
+        "participants": "Số người tham gia",
+        "weekRange": "Kỳ thống kê"
+      },
+      "tabs": {
+        "winRate": "Tỷ lệ thắng",
+        "profit": "Lợi nhuận",
+        "amount": "Khối lượng"
+      },
+      "table": {
+        "user": "Người dùng",
+        "trades": "Số lệnh",
+        "winRate": "Tỷ lệ thắng",
+        "profit": "Lợi nhuận",
+        "amount": "Khối lượng"
+      },
+      "empty": "Chưa có dữ liệu bảng xếp hạng",
+      "deposit": {
+        "title": "Nạp tiền nổi bật",
+        "subtitle": "Cập nhật trực tiếp từ người dùng thực",
+        "deposited": "Đã nạp",
+        "unlocked": "thưởng đã mở khóa"
+      },
+      "disclaimer": {
+        "title": "Miễn trừ trách nhiệm & Tuân thủ",
+        "data": "Lưu ý dữ liệu: Mọi dữ liệu giao dịch trong bảng xếp hạng này đều dựa trên ghi chép hệ thống của nền tảng, chỉ phản ánh mức độ hoạt động và kết quả giai đoạn của người dùng, không cấu thành bất kỳ khuyến nghị đầu tư hay cam kết thu nhập nào.",
+        "antiCheat": "Chống gian lận: Nền tảng nghiêm cấm mọi hình thức thao túng giao dịch, bao gồm giao dịch tần suất cao với vị thế cực nhỏ, phòng hộ nội bộ đa tài khoản, dùng vốn thưởng để arbitrage và script/EA tự động. Vi phạm sẽ bị loại khỏi bảng, từ chối thưởng, đóng băng tài khoản và thu hồi lợi nhuận vi phạm.",
+        "interpretation": "Quyền giải thích cuối: Khi gặp bất khả kháng hoặc lỗi hệ thống, nền tảng giữ quyền giải thích cuối cùng về luật chơi và việc phát thưởng."
+      },
+      "heroTag": "Sàn giao dịch thật toàn cầu · Mỗi tuần",
+      "glory": {
+        "title": "Vì sao mỗi tuần nên góp mặt trên bảng xếp hạng",
+        "subtitle": "Mỗi giao dịch không chỉ là lãi hay lỗ, mà còn là sân khấu để bạn thể hiện thực lực với toàn cầu",
+        "items": [
+          {
+            "title": "Cạnh tranh cùng thế giới",
+            "desc": "Giao dịch cùng các nhà giao dịch thật khắp nơi, thử thách chiến lược của bạn trong thị trường toàn cầu"
+          },
+          {
+            "title": "Vinh quang riêng có",
+            "desc": "Lên bảng xếp hạng để được toàn nền tảng ghi nhận, trở thành nhà giao dịch nổi bật được mọi người ngưỡng mộ"
+          },
+          {
+            "title": "Thưởng tiền mặt mỗi tuần",
+            "desc": "Bảng xếp hạng làm mới hằng tuần với quỹ thưởng $3,000, để thực lực và lợi nhuận đều được hiện thực hóa"
+          },
+          {
+            "title": "Bằng chứng trưởng thành",
+            "desc": "Tỷ lệ thắng, lợi nhuận và khối lượng được ghi nhận mỗi tuần, mỗi bước tiến của bạn đều có dấu vết"
+          }
+        ]
+      },
+      "steps": {
+        "title": "Ba bước lên bảng xếp hạng",
+        "subtitle": "Mỗi tuần là một khởi đầu mới, ai cũng có cơ hội đứng đầu",
+        "items": [
+          {
+            "title": "Tạo tài khoản thật",
+            "desc": "Hoàn tất đăng ký và nạp tiền để nhận ngay suất tham gia bảng tuần này"
+          },
+          {
+            "title": "Thoải mái thể hiện",
+            "desc": "Thực thi chiến lược trên thị trường thật, tỷ lệ thắng, lợi nhuận và khối lượng đều được ghi lại"
+          },
+          {
+            "title": "Lên bảng nhận thưởng",
+            "desc": "Bảng xếp hạng công bố mỗi tuần, người dẫn đầu chia quỹ tiền mặt và nhận sự ghi nhận toàn nền tảng"
+          }
+        ]
+      },
+      "finalCta": {
+        "title": "Bảng tuần này đang chờ bạn",
+        "subtitle": "Cái tên tiếp theo được giới giao dịch toàn cầu ghi nhớ, sao lại không phải là bạn?",
+        "button": "Đăng ký ngay"
+      }
+    },
+    "instrument": {
+      "chart": {
+        "title": "Biểu đồ giá",
+        "ranges": {
+          "week": "1 tuần",
+          "month": "1 tháng",
+          "quarter": "3 tháng",
+          "year": "1 năm"
+        },
+        "periodChange": "biến động giai đoạn",
+        "loading": "Đang tải…"
+      },
+      "stats": {
+        "high": "Cao 24h",
+        "low": "Thấp 24h",
+        "open": "Giá mở",
+        "volume": "Khối lượng"
+      },
+      "overview": {
+        "title": "Giới thiệu sản phẩm"
+      },
+      "faq": {
+        "title": "Câu hỏi thường gặp"
+      },
+      "company": {
+        "title": "Thông tin công ty",
+        "name": "Tên công ty",
+        "ceo": "CEO",
+        "isin": "Mã ISIN",
+        "market": "Thị trường",
+        "country": "Quốc gia",
+        "listingDate": "Ngày niêm yết",
+        "issuePrice": "Giá phát hành",
+        "foundedYear": "Năm thành lập",
+        "fiscalYearEnd": "Kết thúc năm tài chính",
+        "employees": "Số nhân viên",
+        "website": "Trang web"
+      },
+      "tradingHours": {
+        "title": "Giờ giao dịch",
+        "note": "Giờ giao dịch tuân theo lịch nghỉ lễ của nền tảng.",
+        "allDay": "cả ngày",
+        "closedAllDay": "Nghỉ cả ngày",
+        "nextDay": "ngày hôm sau"
+      },
+      "cta": {
+        "trade": "Giao dịch ngay",
+        "demo": "Dùng thử tài khoản demo",
+        "note": "Tạo tài khoản để giao dịch sản phẩm này"
+      },
+      "ctaSection": {
+        "title": "Sẵn sàng giao dịch?",
+        "desc": "Giao dịch sản phẩm này bất cứ lúc nào với báo giá trực tiếp trên JPM Trading."
+      },
+      "notFound": {
+        "title": "Không tìm thấy sản phẩm",
+        "desc": "Sản phẩm này có thể đã bị gỡ hoặc chưa mở.",
+        "back": "Quay lại thị trường"
+      },
+      "meta": {
+        "title": "Chi tiết sản phẩm"
+      },
+      "coin": {
+        "title": "Thông tin tiền mã hóa",
+        "marketCapRank": "Xếp hạng vốn hóa",
+        "marketCap": "Vốn hóa thị trường",
+        "fullyDiluted": "Vốn hóa pha loãng hoàn toàn",
+        "circulating": "Nguồn cung lưu hành",
+        "maxSupply": "Nguồn cung tối đa",
+        "totalSupply": "Tổng nguồn cung",
+        "issueDate": "Ngày phát hành",
+        "ath": "Đỉnh lịch sử",
+        "atl": "Đáy lịch sử"
+      }
+    }
+  },
+  "learn": {
+    "title": "Trung tâm giáo dục giao dịch",
+    "metaDescription": "Trung tâm giáo dục giao dịch JPM Trading: các bài viết về quyền chọn nhị phân, chiến lược giao dịch và quản trị rủi ro giúp bạn nâng cao kỹ năng giao dịch một cách hệ thống.",
+    "backToList": "Quay lại danh sách",
+    "search": "Tìm kiếm bài viết học tập...",
+    "categories": {
+      "all": "📚 Tất cả",
+      "basics": "📊 Kiến thức cơ bản về tùy chọn nhị phân",
+      "strategies": "📈 Chiến lược giao dịch",
+      "risk": "🛡️ Quản lý rủi ro",
+      "technical": "📉 Phân tích kỹ thuật",
+      "fundamental": "📰 Phân tích cơ bản",
+      "psychology": "🧠 Tâm lý giao dịch",
+      "platform": "💻 Hướng dẫn nền tảng",
+      "legal": "⚖️ Pháp lý & Quy định",
+      "payments": "💰 Nạp & Rút tiền"
+    },
+    "articles": [
+      {
+        "id": "basics-1",
+        "category": "basics",
+        "title": "Hướng dẫn người mới về tùy chọn nhị phân",
+        "desc": "Tìm hiểu các khái niệm cơ bản, cơ chế và quy trình giao dịch tùy chọn nhị phân",
+        "content": "Giao dịch tùy chọn nhị phân cung cấp một cách đơn giản để tham gia vào các thị trường tài chính với rủi ro và phần thưởng được xác định trước. Khác với giao dịch truyền thống, bạn không cần sở hữu tài sản cơ bản – thay vào đó, bạn chỉ cần dự đoán giá sẽ tăng hay giảm trong một khung thời gian xác định. Điều này làm cho tùy chọn nhị phân dễ tiếp cận với những người muốn có mức rủi ro xác định mà không cần các phức tạp của tài khoản ký quỹ hoặc đòn bẩy.\n\nCơ chế cơ bản bao gồm chọn tài sản, chọn thời gian hết hạn và quyết định giá sẽ tăng (Call) hay giảm (Put). Nếu dự đoán của bạn chính xác khi hết hạn, bạn nhận được khoản thanh toán cố định thường từ 70% đến 92% khoản đầu tư. Nếu sai, bạn mất số tiền đã đặt. Bản chất được hoặc mất này có nghĩa là quản lý rủi ro là thiết yếu ngay từ đầu hành trình giao dịch của bạn.\n\nĐể bắt đầu, bạn cần chọn một nhà môi giới được quản lý, hoàn thành đăng ký tài khoản và làm quen với nền tảng giao dịch. Hầu hết các nền tảng đều cung cấp tài khoản demo nơi bạn có thể thực hành với tiền ảo trước khi mạo hiểm tiền thật. Bắt đầu với các khoản đầu tư nhỏ và tập trung vào việc học các mô hình thị trường và hành vi giá trước khi mở rộng hoạt động giao dịch của bạn.",
+        "readTime": "5 phút"
+      },
+      {
+        "id": "basics-2",
+        "category": "basics",
+        "title": "Call vs Put: Cách chọn hướng giao dịch",
+        "desc": "Nắm vững phương pháp cốt lõi để xác định hướng thị trường",
+        "content": "Lựa chọn giữa tùy chọn Call và Put là quyết định cơ bản mà mọi nhà giao dịch tùy chọn nhị phân phải đưa ra. Tùy chọn Call thắng khi giá kết thúc trên mức giá thực hiện khi hết hạn, trong khi tùy chọn Put thắng khi giá giảm xuống dưới nó. Hiểu cách phân tích hướng thị trường là điều phân biệt những nhà giao dịch có lãi với những người đang vật lộn.\n\nPhân tích kỹ thuật cung cấp một số công cụ để xác định hướng. Đường xu hướng giúp xác định hướng chung của thị trường, trong khi các mức hỗ trợ và kháng cự cho biết giá có thể bật lên hoặc phá vỡ ở đâu. Các mô hình nến như doji, búa và nến bao trùm báo hiệu khả năng đảo chiều hoặc tiếp tục. Kết hợp nhiều chỉ báo tăng sự tự tin vào hướng bạn chọn.\n\nCác yếu tố cơ bản cũng đóng vai trò quan trọng. Các thông báo tin tức kinh tế, tuyên bố của ngân hàng trung ương và các sự kiện địa chính trị có thể gây ra những biến động đột ngột của thị trường. Trước khi vào giao dịch, hãy kiểm tra lịch kinh tế và hiểu tác động tiềm năng của các sự kiện sắp tới. Điều quan trọng là phát triển một phương pháp nhất quán để phân tích hướng và gắn bó với nó, thay vì đưa ra quyết định cảm xúc dựa trên biến động giá ngắn hạn.",
+        "readTime": "6 phút"
+      },
+      {
+        "id": "strategies-1",
+        "category": "strategies",
+        "title": "5 chiến lược giao dịch tùy chọn nhị phân phổ biến",
+        "desc": "Từ theo dõi xu hướng đến chiến lược đảo ngược, tìm phương pháp phù hợp với bạn",
+        "content": "Giao dịch tùy chọn nhị phân thành công dựa vào việc có một chiến lược rõ ràng. Chiến lược theo dõi xu hướng là một trong những cách tiếp cận phổ biến nhất, nơi các nhà giao dịch xác định và đi theo hướng thị trường hiện tại. Khi một tài sản liên tục tạo mức cao hơn và mức thấp cao hơn, các nhà giao dịch tìm kiếm cơ hội Call. Điều ngược lại áp dụng cho các giao dịch Put trong xu hướng giảm. Chiến lược này hoạt động tốt nhất trong các biến động thị trường mạnh và liên tục.\n\nChiến lược đảo ngược liên quan đến việc xác định các điểm thị trường có khả năng thay đổi hướng. Các nhà giao dịch tìm kiếm các điều kiện quá mua hoặc quá bán bằng cách sử dụng các chỉ báo như RSI hoặc Stochastic. Khi các chỉ báo này đạt mức cực đoan, khả năng đảo chiều cao hơn. Các mức hỗ trợ và kháng cự cũng cung cấp các điểm đảo chiều xác suất cao nơi giá có xu hướng bật lại trong lịch sử.\n\nChiến lược giao dịch tin tức tận dụng sự biến động thị trường xung quanh các thông báo kinh tế. Các nhà giao dịch vào vị thế ngay trước các thông báo tin tức quan trọng, dự đoán hướng di chuyển điển hình theo sau. Chiến lược phạm vi hoạt động tốt nhất trong thị trường đi ngang nơi giá bật giữa các mức hỗ trợ và kháng cự được thiết lập. Cuối cùng, chiến lược scalping liên quan đến việc thực hiện nhiều giao dịch nhanh trong ngày, nắm bắt các biến động giá nhỏ với thời gian hết hạn ngắn. Mỗi chiến lược có hồ sơ rủi ro riêng và đòi hỏi phải thực hành để thành thạo.",
+        "readTime": "7 phút"
+      },
+      {
+        "id": "strategies-2",
+        "category": "strategies",
+        "title": "Cách lập kế hoạch giao dịch",
+        "desc": "Hướng dẫn đầy đủ để phát triển chiến lược giao dịch có hệ thống",
+        "content": "Kế hoạch giao dịch là lộ trình của bạn để tạo ra lợi nhuận nhất quán. Nó ghi lại các mục tiêu, khả năng chấp nhận rủi ro, giờ giao dịch và các chiến lược bạn sẽ sử dụng. Không có kế hoạch bằng văn bản, các nhà giao dịch có xu hướng đưa ra quyết định bốc đồng dựa trên cảm xúc thay vì phân tích. Kế hoạch của bạn nên chỉ rõ bạn sẽ giao dịch tài sản nào, khi nào giao dịch và bạn sẽ mạo hiểm bao nhiêu cho mỗi giao dịch.\n\nBắt đầu bằng cách xác định các mục tiêu tài chính thực tế. Bạn đang tìm kiếm thu nhập bổ sung hay xây dựng sự giàu có dài hạn? Mục tiêu lợi nhuận hàng tháng của bạn là gì và mức rút lui tối đa chấp nhận được là bao nhiêu? Các tham số này định hình mọi quyết định khác trong kế hoạch của bạn. Các quy tắc quản lý rủi ro nên chỉ rõ rủi ro tối đa cho mỗi giao dịch (thường là 1-5% tài khoản) và giới hạn thua lỗ hàng ngày.\n\nKế hoạch của bạn phải bao gồm các tiêu chí vào và thoát rõ ràng. Chỉ rõ chỉ báo hoặc mô hình giá nào kích hoạt giao dịch và định nghĩa các điều kiện đóng vị thế. Bao gồm các quy tắc khi KHÔNG giao dịch – như trong thời gian thanh khoản thấp hoặc khi có tin tức kinh tế sắp tới. Đánh giá và cập nhật kế hoạch của bạn thường xuyên khi bạn tích lũy kinh nghiệm và điều kiện thị trường thay đổi.",
+        "readTime": "6 phút"
+      },
+      {
+        "id": "risk-1",
+        "category": "risk",
+        "title": "Quản lý vốn: Bảo vệ vốn giao dịch của bạn",
+        "desc": "Tìm hiểu các nguyên tắc cốt lõi về quản lý vị thế và phân bổ vốn",
+        "content": "Quản lý tiền là nền tảng của giao dịch bền vững. Nếu không có bảo vệ vốn phù hợp, ngay cả chiến lược tốt nhất cuối cùng cũng sẽ thất bại do những chuỗi thua lỗ không thể tránh khỏi. Quy tắc chính là không bao giờ mạo hiểm hơn số tiền bạn có thể mất. Điều này có nghĩa là vốn giao dịch của bạn nên là tiền dành riêng cho giao dịch, không phải tiền cần cho chi phí sinh hoạt hàng ngày hoặc dự trữ khẩn cấp.\n\nKích thước vị thế xác định bạn mạo hiểm bao nhiêu cho mỗi giao dịch. Các nhà giao dịch chuyên nghiệp thường mạo hiểm từ 1% đến 5% tài khoản cho bất kỳ vị thế nào. Điều này đảm bảo rằng ngay cả một loạt thua lỗ cũng sẽ không làm cạn kiệt đáng kể tài khoản của bạn. Ví dụ, mạo hiểm 2% cho mỗi giao dịch có nghĩa là bạn cần thua 50 giao dịch liên tiếp để cắt giảm tài khoản của bạn một nửa – một kịch bản không thể xảy ra với chiến lược hợp lý.\n\nPhân bổ vốn liên quan đến việc phân tán vốn giao dịch của bạn qua các tài sản hoặc chiến lược khác nhau để giảm rủi ro tổng thể. Tránh tập trung tất cả tiền của bạn vào một tài sản hoặc loại giao dịch duy nhất. Đa dạng hóa giúp làm mượt đường cong vốn của bạn và giảm áp lực tâm lý của các giao dịch cá nhân. Ngoài ra, duy trì một quỹ dự trữ trong tài khoản của bạn mà bạn không bao giờ giao dịch – điều này cung cấp sự ổn định tâm lý trong các giai đoạn rút lui.",
+        "readTime": "5 phút"
+      },
+      {
+        "id": "risk-2",
+        "category": "risk",
+        "title": "Cách đặt cắt lỗ và chốt lời",
+        "desc": "Quản lý rủi ro và phần thưởng hiệu quả cho mỗi giao dịch",
+        "content": "Mặc dù tùy chọn nhị phân không sử dụng các lệnh cắt lỗ truyền thống vì rủi ro của bạn được giới hạn trong số tiền đặt, việc thực hiện cắt lỗ tâm lý hoặc dựa trên nền tảng là rất quan trọng cho giao dịch có kỷ luật. Cắt lỗ là một mức giá được xác định trước nơi bạn chấp nhận rằng lập luận giao dịch của bạn sai và đóng vị thế. Điều này ngăn chặn sai lầm phổ biến là giữ các vị thế thua lỗ với hy vọng đảo chiều.\n\nCác mức chốt lời nên được đặt dựa trên kỳ vọng thị trường thực tế thay vì mộng tưởng. Phân tích các biến động giá gần đây và xác định các vùng mục tiêu hợp lý nơi giá có khả năng gặp kháng cự hoặc hỗ trợ. Đặt mục tiêu quá táo bạo thường dẫn đến thất vọng khi giá đảo chiều ngay trước khi đạt mục tiêu của bạn. Xem xét sự biến động điển hình của tài sản và chọn thời gian hết hạn phù hợp với mục tiêu lợi nhuận của bạn.\n\nTỷ lệ rủi ro-phần thưởng hướng dẫn các quyết định này. Ngay cả trong tùy chọn nhị phân khi payouts cố định, bạn nên hướng tới các chiến lược nơi tỷ lệ thành công và tỷ lệ phần trăm payout kết hợp tạo ra kỳ vọng dương. Tính toán tỷ lệ chính xác tối thiểu cần thiết để hòa vốn (cho payout 80%, bạn cần khoảng 56% độ chính xác). Sau đó phát triển các chiến lược vượt qua ngưỡng này một cách nhất quán.",
+        "readTime": "5 phút"
+      },
+      {
+        "id": "technical-1",
+        "category": "technical",
+        "title": "Kiến thức cơ bản về biểu đồ nến: Đọc tín hiệu thị trường",
+        "desc": "Nắm vững công cụ phân tích biểu đồ được sử dụng phổ biến nhất",
+        "content": "Biểu đồ nến hiển thị hành động giá ở định dạng trực quan revealing tâm lý thị trường và khả năng đảo chiều. Mỗi nến hiển thị bốn điểm giá chính: giá mở cửa, giá đóng cửa, giá cao nhất và giá thấp nhất trong khoảng thời gian. Thân nến được tô đặc hoặc rỗng, cho biết giá tăng hay giảm trong khoảng thời gian đó.\n\nCác mô hình nến đơn lẻ cung cấp tín hiệu nhanh về khả năng biến động giá. Doji hình thành khi giá mở cửa và đóng cửa gần như bằng nhau, cho thấy sự do dự của thị trường. Búa có thân nhỏ với bóng dưới dài, gợi ý rằng người mua đẩy giá lên sau áp lực bán ban đầu. Mô hình bao trùm xảy ra khi thân nến hoàn toàn bao phủ thân nến trước đó, báo hiệu khả năng đảo chiều xu hướng.\n\nCác mô hình nến đa lẻ cung cấp tín hiệu mạnh hơn. Ba nến trắng liên tiếp (ba nến xanh tăng) cho thấy áp lực mua mạnh và khả năng tiếp tục. Ngược lại, ba quạ đen (ba nến đỏ giảm) gợi ý sự chi phối của người bán. Các mô hình sao mai và sao trưa gồm ba nến thường báo hiệu các đảo chiều lớn ở đáy và đỉnh xu hướng tương ứng.",
+        "readTime": "6 phút"
+      },
+      {
+        "id": "technical-2",
+        "category": "technical",
+        "title": "Giải thích các chỉ báo kỹ thuật phổ biến",
+        "desc": "Ứng dụng thực tế của RSI, MACD, Bollinger Bands và nhiều hơn nữa",
+        "content": "Các chỉ báo kỹ thuật chuyển đổi dữ liệu giá thô thành các tín hiệu có thể hành động. Chỉ số Sức mạnh Tương đối (RSI) đo động lượng trên thang từ 0 đến 100. Đọc trên 70 gợi ý tài sản đang quá mua và có thể đảo chiều giảm, trong khi đọc dưới 30 cho thấy điều kiện quá bán, sẵn sàng cho một đợt phục hồi. Sự phân kỳ giữa RSI và giá thường báo hiệu các đảo chiều sắp tới.\n\nMACD (Moving Average Convergence Divergence) bao gồm đường MACD, đường tín hiệu và biểu đồ histogram. Khi đường MACD cắt lên trên đường tín hiệu, nó tạo ra tín hiệu tăng giá; cắt xuống dưới tạo ra tín hiệu giảm giá. Biểu đồ histogram hiển thị sự khác biệt giữa hai đường, lớn hơn trong các xu hướng mạnh và nhỏ hơn khi động lượng yếu đi.\n\nBollinger Bands bao gồm một dải giữa (thường là đường trung bình động 20 kỳ) với các dải trên và dưới đại diện cho độ lệch chuẩn của giá. Khi giá chạm dải trên, tài sản có thể đang quá mua; chạm dải dưới gợi ý điều kiện quá bán. Độ rộng của các dải cho biết sự biến động của thị trường – các dải thu hẹp (nút thắt) thường đi trước các biến động giá đáng kể.",
+        "readTime": "7 phút"
+      },
+      {
+        "id": "fundamental-1",
+        "category": "fundamental",
+        "title": "Dữ liệu kinh tế ảnh hưởng đến thị trường như thế nào",
+        "desc": "Tác động của các dữ liệu quan trọng như NFP, CPI đến giao dịch",
+        "content": "Các chỉ số kinh tế báo cáo sức khỏe của nền kinh tế và tác động đáng kể đến giá tiền tệ và hàng hóa. Dữ liệu việc làm phi nông nghiệp (NFP), được phát hành hàng tháng, cho thấy sự thay đổi việc làm tại Hoa Kỳ. Số liệu NFP mạnh thường thúc đẩy đồng đô la Mỹ vì chúng gợi ý tăng trưởng kinh tế và có thể lãi suất cao hơn. Dữ liệu yếu có tác động ngược lại, thường khiến các nhà giao dịch bán đồng đô la.\n\nDữ liệu lạm phát, đặc biệt là Chỉ số Giá Tiêu dùng (CPI) và Chỉ số Giá Sản xuất (PPI), ảnh hưởng trực tiếp đến các quyết định chính sách của ngân hàng trung ương. Lạm phát cao có thể kích hoạt tăng lãi suất để làm mát nền kinh tế, trong khi lạm phát thấp có thể dẫn đến cắt giảm lãi suất. Chênh lệch lãi suất giữa các quốc gia thúc đẩy dòng tiền và ảnh hưởng đến tùy chọn nhị phân trên các cặp tiền tệ.\n\nCác chỉ số quan trọng khác bao gồm tăng trưởng GDP, chỉ số sản xuất, khảo sát niềm tin người tiêu dùng và dữ liệu nhà ở. Mỗi chỉ số tạo ra các phản ứng thị trường khác nhau. Các quyết định chính của ngân hàng trung ương về lãi suất và các chương trình nới lỏng định lượng thường gây ra biến động đáng kể. Giao dịch tin tức đòi hỏi quyết định nhanh và mang lại rủi ro cao hơn, vì vậy nhiều nhà giao dịch thích đợi phản ứng thị trường ban đầu trước khi vào vị thế.",
+        "readTime": "6 phút"
+      },
+      {
+        "id": "fundamental-2",
+        "category": "fundamental",
+        "title": "Chính sách ngân hàng trung ương và xu hướng thị trường",
+        "desc": "Quyết định lãi suất và chính sách tiền tệ ảnh hưởng đến các tài sản như thế nào",
+        "content": "Các ngân hàng trung ương kiểm soát chính sách tiền tệ để duy trì sự ổn định kinh tế, và các quyết định của họ di chuyển thị trường toàn cầu. Cục Dự trữ Liên bang (Mỹ), Ngân hàng Trung ương Châu Âu (ECB), Ngân hàng Anh (BOE) và Ngân hàng Nhật Bản (BOJ) là một trong những ngân hàng có ảnh hưởng nhất. Các tuyên bố, biên bản họp và quyết định lãi suất của họ có thể gây ra các biến động giá nhanh chóng và đáng kể.\n\nThay đổi lãi suất ảnh hưởng trực tiếp đến giá trị tiền tệ. Lãi suất cao hơn thu hút đầu tư nước ngoài tìm kiếm lợi nhuận tốt hơn, tăng cường đồng tiền trong nước. Lãi suất thấp hơn có thể làm suy yếu tiền tệ khi nhà đầu tư tìm kiếm lợi nhuận cao hơn ở nơi khác. Các nhà giao dịch tùy chọn nhị phân trên các cặp tiền tệ phải theo dõi chặt chẽ các thông tin liên lạc của ngân hàng trung ương để biết hướng chính sách tương lai.\n\nCác chương trình nới lỏng định lượng (QE) liên quan đến việc ngân hàng trung ương mua chứng khoán để bơm thanh khoản vào nền kinh tế. Điều này thường làm suy yếu đồng tiền trong khi có thể thúc đẩy các chỉ số chứng khoán và hàng hóa. Ngược lại, thắt chặt định lượng (QT) loại bỏ thanh khoản và có xu hướng tăng cường tiền tệ. Hiểu các công cụ chính sách này giúp các nhà giao dịch dự đoán các biến động thị trường và định vị phù hợp trước các thông báo quan trọng.",
+        "readTime": "6 phút"
+      },
+      {
+        "id": "psychology-1",
+        "category": "psychology",
+        "title": "Vượt qua cạm bẫy cảm xúc trong giao dịch",
+        "desc": "Lòng tham và nỗi sợ ảnh hưởng đến quyết định giao dịch của bạn như thế nào",
+        "content": "Cảm xúc là kẻ thù của giao dịch có hệ thống. Nỗi sợ bỏ lỡ (FOMO) khiến các nhà giao dịch đuổi theo giá sau khi một biến động đã xảy ra, mua ở đỉnh và bán ở đáy. Lòng tham thúc đẩy các nhà giao dịch đòn bẩy quá mức vị thế của họ hoặc bỏ qua các quy tắc quản lý rủi ro để theo đuổi lợi nhuận lớn hơn. Cả hai cảm xúc đều dẫn đến quyết định kém và cạn kiệt tài khoản.\n\nChu kỳ giao dịch trả đũa đặc biệt có hại. Sau một thua lỗ, các nhà giao dịch cảm thấy bắt buộc phải ngay lập tức lấy lại tiền bằng cách vào các vị thế lớn hơn hoặc táo bạo hơn. Điều này hiếm khi kết thúc tốt, vì trạng thái cảm xúc làm mờ phán đoán đúng lúc cần sự suy nghĩ rõ ràng nhất. Tạo và tuân thủ một kế hoạch giao dịch là sự bảo vệ tốt nhất chống lại giao dịch trả đũa.\n\nXây dựng kỷ luật cảm xúc đòi hỏi nhận thức và thực hành. Giữ một nhật ký giao dịch để xác định các mô hình cảm xúc dẫn đến quyết định kém. Sau những thua lỗ, nghỉ ngơi trước khi phân tích điều gì đã sai. Ăn mừng các giao dịch tốt mà không trở nên quá tự tin. Các kỹ thuật chuẩn bị tâm lý như hình dung và đặt ý định hàng ngày có thể giúp bạn bước vào các phiên giao dịch với tâm trạng đúng đắn.",
+        "readTime": "5 phút"
+      },
+      {
+        "id": "psychology-2",
+        "category": "psychology",
+        "title": "Phương pháp duy trì kỷ luật giao dịch",
+        "desc": "Xây dựng thói quen và tư duy giao dịch ổn định",
+        "content": "Kỷ luật giao dịch phân biệt những nhà giao dịch có lãi nhất quán với những người đang vật lộn. Nó liên quan đến việc tuân thủ kế hoạch giao dịch của bạn mà không có ngoại lệ, ngay cả khi cảm xúc gợi ý ngược lại. Nền tảng của kỷ luật là có một kế hoạch được thiết kế tốt mà bạn đã kiểm tra kỹ lưỡng và tin tưởng. Giao dịch ngẫu nhiên hoặc bốc đồng là đối lập của kỷ luật và thường dẫn đến thua lỗ.\n\nThiết lập các thói quen tạo cấu trúc hỗ trợ giao dịch có kỷ luật. Đặt giờ giao dịch cụ thể và bám sát chúng. Phân tích trước thị trường nên diễn ra trước khi bạn nhìn thấy giá, để bạn không bị ảnh hưởng bởi hành động thị trường hiện tại. Xác định trước các thiết lập nào bạn sẽ thực hiện và những thiết lập nào bạn sẽ bỏ qua. Điều này giảm tải nhận thức trong giờ giao dịch và giảm thiểu các quyết định bốc đồng.\n\nCác cơ chế trách nhiệm tăng cường kỷ luật. Một số nhà giao dịch chia sẻ nhật ký giao dịch của họ với các cố vấn hoặc đồng nghiệp. Những người khác sử dụng phần mềm để theo dõi các chỉ số của họ và cảnh báo họ khi họ deviated khỏi kế hoạch. Đánh giá thường xuyên các thống kê giao dịch của bạn giúp xác định khi kỷ luật đang trượt. Nhớ rằng kỷ luật là một kỹ năng cải thiện với thực hành – bạn càng tuân theo các quy tắc, hành vi có kỷ luật càng trở nên tự động.",
+        "readTime": "5 phút"
+      },
+      {
+        "id": "platform-1",
+        "category": "platform",
+        "title": "Cách đăng ký và xác minh tài khoản của bạn",
+        "desc": "Quy trình mở tài khoản từng bước",
+        "content": "Đăng ký tài khoản thường chỉ mất vài phút. Bạn sẽ cần cung cấp thông tin cá nhân cơ bản bao gồm họ tên đầy đủ, địa chỉ email, số điện thoại và quốc gia cư trú. Chọn một mật khẩu mạnh kết hợp chữ cái, số và ký tự đặc biệt. Hầu hết các nền tảng gửi email xác minh ngay sau khi đăng ký – nhấp vào liên kết để kích hoạt tài khoản của bạn.\n\nXác minh danh tính (KYC – Know Your Customer) được yêu cầu bởi các quy định tài chính. Bạn sẽ cần tải lên giấy tờ tùy thân do chính phủ cấp như hộ chiếu hoặc bằng lái xe. Tài liệu chứng minh địa chỉ như hóa đơn tiện ích hoặc sao kê ngân hàng từ ba tháng gần đây cũng có thể được yêu cầu. Những tài liệu này xác nhận danh tính của bạn và giúp ngăn chặn gian lận.\n\nQuy trình xác minh thường mất 24-48 giờ, mặc dù một số nền tảng cung cấp xác minh tức thì. Sau khi được chấp thuận, bạn có thể nạp tiền và bắt đầu giao dịch. Giữ thông tin đăng nhập của bạn an toàn và bật xác thực hai yếu tố nếu nền tảng cung cấp nó. Thường xuyên cập nhật mật khẩu của bạn và không bao giờ chia sẻ quyền truy cập tài khoản của bạn với người khác.",
+        "readTime": "4 phút"
+      },
+      {
+        "id": "platform-2",
+        "category": "platform",
+        "title": "Hướng dẫn tính năng nền tảng giao dịch",
+        "desc": "Tổng quan toàn diện về mọi tính năng trên giao diện giao dịch",
+        "content": "Giao diện giao dịch thường hiển thị biểu đồ tài sản với nhiều tùy chọn khung thời gian từ 1 phút đến 1 tháng. Biểu đồ có thể được tùy chỉnh với các kiểu hình ảnh khác nhau bao gồm nến, đường và thanh. Hầu hết các nền tảng cung cấp các lớp phủ chỉ báo kỹ thuật mà bạn có thể áp dụng trực tiếp vào biểu đồ để hỗ trợ phân tích.\n\nVé giao dịch là nơi bạn thực hiện các vị thế. Nó hiển thị giá hiện tại, tỷ lệ phần trăm payout và cho phép bạn chọn quy mô giao dịch. Bạn thường có thể đặt nhiều thời gian hết hạn từ 30 giây đến nhiều giờ. Một số nền tảng cung cấp tính năng đóng sớm cho phép bạn thoát khỏi vị thế trước khi hết hạn, mặc dù điều này thường dẫn đến payout giảm.\n\nCác tính năng quản lý tài khoản bao gồm chức năng gửi và rút tiền, lịch sử giao dịch và thống kê hiệu suất. Nhiều nền tảng cung cấp tài nguyên giáo dục, phân tích thị trường và lịch kinh tế. Tài khoản demo cho phép bạn thực hành với tiền ảo. Ứng dụng di động cho phép giao dịch từ bất cứ đâu. Dành thời gian khám phá tất cả các tính năng ở chế độ demo trước khi giao dịch thực sự.",
+        "readTime": "5 phút"
+      },
+      {
+        "id": "legal-1",
+        "category": "legal",
+        "title": "Tình trạng pháp lý của tùy chọn nhị phân",
+        "desc": "Bối cảnh quản lý hiện tại đối với giao dịch tùy chọn nhị phân tại các quốc gia",
+        "content": "Quy định về tùy chọn nhị phân khác nhau đáng kể theo quốc gia. Trong Khu vực Kinh tế Châu Âu, tùy chọn nhị phân được quản lý theo Chỉ thị Thị trường Công cụ Tài chính (MiFID). Cơ quan Chứng khoán và Thị trường Châu Âu (ESMA) đã áp đặt các hạn chế đối với tiếp thị và bán tùy chọn nhị phân cho khách hàng bán lẻ do tỷ lệ thua lỗ cao trong số các nhà giao dịch.\n\nTại Hoa Kỳ, tùy chọn nhị phân là hợp pháp và được quản lý bởi Ủy ban Giao dịch Hàng hóa Tương lai (CFTC). Chỉ các sàn giao dịch được quản lý như Nadex mới được phép cung cấp tùy chọn nhị phân cho cư dân Hoa Kỳ. Nhiều nhà môi giới nước ngoài nhắm mục tiêu bất hợp pháp vào các nhà giao dịch Hoa Kỳ đã phải đối mặt với hành động pháp lý, vì vậy các nhà giao dịch nên xác minh tình trạng quản lý của nhà môi giới.\n\nCác khu vực khác có các cách tiếp cận khác nhau. Úc quản lý tùy chọn nhị phân thông qua ASIC với các yêu cầu cấp phép cho các nhà môi giới. Vương quốc Anh có khung quản lý riêng thông qua FCA. Nhiều quốc gia đã cấm hoàn toàn tùy chọn nhị phân hoặc hạn chế nghiêm ngặt quyền truy cập của khách hàng bán lẻ. Luôn xác minh rằng nhà môi giới bạn chọn được cấp phép phù hợp cho quốc gia cư trú của bạn trước khi mở tài khoản.",
+        "readTime": "5 phút"
+      },
+      {
+        "id": "legal-2",
+        "category": "legal",
+        "title": "Cách nhận diện nền tảng giao dịch tuân thủ pháp luật",
+        "desc": "Các tiêu chí chính để xác định độ an toàn của nền tảng",
+        "content": "Tuân thủ quy định là chỉ số chính của một nhà môi giới đáng tin cậy. Các cơ quan quản lý có uy tín bao gồm Ủy ban Chứng khoán và Giao dịch Síp (CySEC), Cơ quan Quản lý Tài chính (FCA) ở Vương quốc Anh, Ủy ban Đầu tư và Chứng khoán Úc (ASIC) và Ủy ban Giao dịch Hàng hóa Tương lai (CFTC) ở Hoa Kỳ. Kiểm tra số giấy phép trên trang web của nhà môi giới và xác minh trực tiếp trên trang web của cơ quan quản lý.\n\nCác tài khoản tách biệt đảm bảo tiền của khách hàng được giữ riêng biệt với tiền vận hành của công ty. Điều này bảo vệ tiền của bạn nếu nhà môi giới gặp khó khăn tài chính. Bảo vệ số dư âm ngăn bạn mất nhiều hơn số tiền gửi ban đầu – một tính năng an toàn thiết yếu.\n\nTìm kiếm các nhà môi giới cung cấp định giá minh bạch không có phí ẩn. Các nền tảng đáng tin cậy cung cấp tài nguyên giáo dục, hỗ trợ khách hàng phản hồi nhanh và điều kiện giao dịch công bằng. Tránh các nhà môi giới đưa ra lời hứa lợi nhuận không thực tế hoặc gây áp lực bạn nạp tiền nhanh. Đọc các đánh giá độc lập và kiểm tra các diễn đàn trực tuyến có thể tiết lộ các cờ đỏ mà các nhà môi giới được quản lý sẽ không bao giờ thể hiện.",
+        "readTime": "5 phút"
+      },
+      {
+        "id": "payments-1",
+        "category": "payments",
+        "title": "Phương thức và quy trình nạp tiền",
+        "desc": "Các phương thức thanh toán được hỗ trợ và các bước nạp tiền",
+        "content": "Hầu hết các nhà môi giới tùy chọn nhị phân cung cấp nhiều phương thức gửi tiền để phục vụ các nhà giao dịch trên toàn thế giới. Thẻ tín dụng và thẻ ghi nợ (Visa, MasterCard, Maestro) cung cấp nạp tiền tức thì và được chấp nhận rộng rãi. Chuyển khoản ngân hàng đáng tin cậy nhưng chậm hơn, thường mất 3-5 ngày làm việc. Ví điện tử như Skrill, Neteller và WebMoney cung cấp giao dịch nhanh chóng với quyền riêng tư bổ sung.\n\nĐể gửi tiền, đăng nhập vào tài khoản giao dịch của bạn và điều hướng đến phần quỹ hoặc gửi tiền. Chọn phương thức thanh toán ưa thích của bạn và nhập số tiền. Một số phương thức có thể yêu cầu xác minh bổ sung hoặc có thể có yêu cầu gửi tiền tối thiểu. Lưu ý bất kỳ phí gửi tiền nào được tính bởi nhà môi giới hoặc nhà xử lý thanh toán.\n\nCác khoản gửi bằng tiền điện tử ngày càng trở nên phổ biến, cung cấp giao dịch nhanh với phí thấp hơn. Bitcoin, Ethereum và các loại tiền điện tử khác có thể được chấp nhận tùy thuộc vào nhà môi giới. Một số nền tảng chỉ hỗ trợ các loại tiền điện tử cụ thể. Luôn kiểm tra thời gian xử lý và bất kỳ phí liên quan nào trước khi nạp tiền vào tài khoản của bạn.",
+        "readTime": "4 phút"
+      },
+      {
+        "id": "payments-2",
+        "category": "payments",
+        "title": "Quy trình rút tiền và thời gian xử lý",
+        "desc": "Cách rút tiền nhanh chóng và an toàn",
+        "content": "Các quy trình rút tiền khác nhau theo nhà môi giới nhưng thường tuân theo các mẫu tương tự. Gửi yêu cầu rút tiền thông qua phần quỹ của nền tảng giao dịch của bạn. Hầu hết các nhà môi giới yêu cầu rút tiền đến cùng một phương thức thanh toán được sử dụng cho các khoản gửi – đây là thực hành chống rửa tiền tiêu chuẩn. Số tiền rút tối thiểu thường dao động từ $10-50.\n\nThời gian xử lý phụ thuộc vào nhà môi giới và phương thức thanh toán. Ví điện tử thường xử lý rút tiền trong vòng 24-48 giờ sau khi được chấp thuận. Thẻ ngân hàng và chuyển khoản có thể mất 3-7 ngày làm việc. Một số nhà môi giới cung cấp rút tiền tức thì cho chủ tài khoản cao cấp. Xác minh bất kỳ phí rút tiền nào trước khi yêu cầu – các nhà môi giới có uy tín thường không tính phí rút tiền.\n\nHoàn thành xác minh tài khoản của bạn trước khi yêu cầu rút tiền lần đầu để tránh chậm trễ. Các nhà môi giới có thể yêu cầu tài liệu bổ sung cho các khoản rút tiền lớn. Giữ hồ sơ của tất cả các giao dịch cho kế toán cá nhân của bạn. Bắt đầu với các khoản rút tiền nhỏ hơn để đảm bảo quy trình hoạt động trơn tru trước khi yêu cầu các khoản lớn hơn.",
+        "readTime": "4 phút"
+      }
+    ],
+    "readMore": "Đọc thêm",
+    "relatedTitle": "Bài viết liên quan",
+    "relatedArticleSubtitle": "Tiếp tục khám phá nội dung học tập trong chuyên mục này"
+  },
+  "about": {
+    "hero": {
+      "title": "Về JPM Trading",
+      "subtitle": "JPM Trading là công ty công nghệ tài chính được cấp phép và quản lý bởi các cơ quan có thẩm quyền, tập trung mang đến cho nhà đầu tư trải nghiệm giao dịch đơn giản và tiện lợi. Nền tảng giao dịch đa dạng và đổi mới, nhiều lần vinh danh với các giải thưởng như Nền tảng Giao dịch Di động Tốt nhất và Sàn Giao dịch Đổi mới Nhất.",
+      "description": "Thông qua nền tảng JPM Trading, bạn có thể đầu tư và giao dịch trên thị trường tài chính quốc tế rộng lớn hơn, bao gồm hàng trăm công cụ phổ biến như cổ phiếu, chỉ số, hàng hóa và ngoại hối. Chúng tôi tập trung cung cấp tốc độ thực hiện siêu nhanh và hiệu suất đáng tin cậy, kết hợp với dịch vụ khách hàng xuyên suốt, giúp bạn nắm bắt kịp thời các cơ hội đầu tư và giao dịch."
+    },
+    "overview": {
+      "title": "Tổng quan công ty",
+      "description": "JPM Trading là nhà cung cấp dịch vụ giao dịch tài chính trực tuyến hàng đầu thế giới, trụ sở chính tại London và có văn phòng tại các trung tâm tài chính như Singapore, Dubai và Síp. Công ty nắm giữ giấy phép dịch vụ tài chính tại nhiều khu vực pháp lý. Tiền của khách hàng được lưu ký độc lập tại các tổ chức tài chính hàng đầu như Barclays và HSBC. Với hơn 10 năm kinh nghiệm trong ngành, dịch vụ của chúng tôi bao phủ 180+ quốc gia và vùng lãnh thổ, phục vụ hơn 3.000.000 nhà giao dịch hoạt động, với khối lượng giao dịch hàng tháng vượt hàng tỷ USD.",
+      "stats": [
+        {
+          "title": "10+ năm",
+          "desc": "Kinh nghiệm sâu sắc trong ngành dịch vụ tài chính"
+        },
+        {
+          "title": "3.000.000+",
+          "desc": "Nhà giao dịch hoạt động toàn cầu"
+        },
+        {
+          "title": "180+",
+          "desc": "Quốc gia và vùng lãnh thổ phục vụ"
+        },
+        {
+          "title": "$50B+",
+          "desc": "Khối lượng giao dịch tích lũy"
+        },
+        {
+          "title": "5+",
+          "desc": "Giấy phép quản lý uy tín"
+        },
+        {
+          "title": "24/7",
+          "desc": "Hỗ trợ khách hàng xuyên suốt"
+        }
+      ]
+    },
+    "advantages": {
+      "title": "Ưu điểm bạn được hưởng",
+      "features": [
+        {
+          "title": "Rút tiền nhanh chóng",
+          "desc": "Truy cập nhanh vào tiền của bạn, nhiều phương thức thanh toán để chọn"
+        },
+        {
+          "title": "Tùy chọn giao dịch linh hoạt",
+          "desc": "Tùy chỉnh trải nghiệm giao dịch của bạn, từ 30 giây đến vài giờ"
+        },
+        {
+          "title": "Nền tảng đáng tin cậy",
+          "desc": "Hiệu suất ổn định và đáng tin cậy, tốc độ thực hiện tính bằng mili giây"
+        },
+        {
+          "title": "Trải nghiệm khách hàng đẳng cấp thế giới",
+          "desc": "Hỗ trợ vượt quá mong đợi, đội ngũ chuyên nghiệp trực tuyến cả ngày"
+        }
+      ]
+    },
+    "awards": {
+      "title": "Sự công nhận của ngành",
+      "subtitle": "Nhiều lần vinh danh giải thưởng ngành, được công nhận bởi các tổ chức uy tín toàn cầu",
+      "items": [
+        {
+          "title": "Nền tảng giao dịch tốt nhất 2024",
+          "organization": "Global Finance Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Sàn giao dịch đổi mới nhất",
+          "organization": "Forex Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Nền tảng giao dịch di động tốt nhất",
+          "organization": "Trading Tech Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Giải thưởng Xuất sắc về Giáo dục",
+          "organization": "Finance Education Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Dịch vụ khách hàng tốt nhất",
+          "organization": "Client Choice Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Nền tảng quyền chọn nhị phân hàng đầu",
+          "organization": "Digital Trading Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Sàn giao dịch an toàn nhất",
+          "organization": "International Finance Magazine",
+          "year": "2023"
+        },
+        {
+          "title": "Giải thưởng Đột phá FinTech của năm",
+          "organization": "FinTech Breakthrough Awards",
+          "year": "2023"
+        }
+      ]
+    },
+    "products": {
+      "title": "Sản phẩm & Dịch vụ của chúng tôi",
+      "items": [
+        {
+          "title": "Giao dịch tùy chọn nhị phân",
+          "desc": "Bao phủ hàng trăm công cụ phổ biến toàn cầu bao gồm ngoại hối, chỉ số, hàng hóa, tiền điện tử và cổ phiếu, tỷ lệ trả thưởng lên đến 92%, đáo hạn nhanh trong 30 giây, đặt lệnh một chạm đơn giản tiện lợi",
+          "link": "Bắt đầu giao dịch"
+        },
+        {
+          "title": "Nền tảng giao dịch",
+          "desc": "Tốc độ thực hiện tính bằng mili giây, trải nghiệm liền mạch giữa web và di động, công cụ biểu đồ chuyên nghiệp và báo giá thời gian thực, mang đến trải nghiệm giao dịch tối ưu",
+          "link": "Xem nền tảng của chúng tôi"
+        },
+        {
+          "title": "Giáo dục",
+          "desc": "Từ nhập môn cho người mới đến chiến lược nâng cao, trung tâm học tập hệ thống, video hướng dẫn và phân tích thị trường, giúp bạn liên tục nâng cao kỹ năng giao dịch",
+          "link": "Học giao dịch"
+        }
+      ]
+    },
+    "philosophy": {
+      "title": "Triết lý của chúng tôi",
+      "subtitle": "Lấy trách nhiệm, bao trùm, minh bạch và đổi mới làm cốt lõi, kiến tạo hệ sinh thái giao dịch đáng tin cậy",
+      "items": [
+        {
+          "title": "Trách nhiệm",
+          "desc": "Giao dịch tiềm ẩn rủi ro đáng kể và chúng tôi rất nghiêm túc về điều đó. JPM Trading hoạt động thông qua các thực thể được quản lý uy tín tại nhiều khu vực pháp lý, duy trì các tiêu chuẩn cao nhất về an toàn, ổn định và toàn vẹn vận hành."
+        },
+        {
+          "title": "Bao trùm",
+          "desc": "Ưu tiên tính dễ sử dụng và tính bao trùm để đáp ứng nhu cầu đa dạng của người dùng. Dù bạn đang trau dồi kỹ năng giao dịch hay thực thi các chiến lược phức tạp hơn, chúng tôi cung cấp các công cụ và hỗ trợ cần thiết để giúp bạn đạt được mục tiêu giao dịch."
+        },
+        {
+          "title": "Minh bạch",
+          "desc": "Tuân thủ quản lý nghiêm ngặt để đảm bảo môi trường giao dịch công bằng và minh bạch. Cung cấp thông tin toàn diện về sản phẩm, giá cả, dữ liệu thực thi và tình trạng thị trường, mọi loại phí được niêm yết rõ ràng trước để bạn có thể đưa ra quyết định sáng suốt."
+        },
+        {
+          "title": "Đổi mới",
+          "desc": "Liên tục nâng cao tốc độ thực thi, tăng cường năng lực phân tích dữ liệu, xây dựng nền tảng giao dịch thông minh hơn. Chúng tôi cam kết dẫn đầu sự phát triển của ngành công nghệ tài chính, đồng thời cung cấp cho nhà giao dịch lợi thế cạnh tranh cần thiết."
+        }
+      ]
+    },
+    "offices": {
+      "title": "Văn phòng toàn cầu",
+      "subtitle": "Bao phủ các trung tâm tài chính lớn trên toàn thế giới, cung cấp dịch vụ địa phương cho bạn",
+      "link": "Văn phòng trên bốn châu lục",
+      "items": [
+        {
+          "city": "London",
+          "country": "Vương quốc Anh",
+          "address": "1 Canada Square, Canary Wharf, London E14 5AB",
+          "image": "/images/offices/london.jpg"
+        },
+        {
+          "city": "Singapore",
+          "country": "Singapore",
+          "address": "8 Marina Boulevard, Marina Bay Financial Centre, Singapore 018981",
+          "image": "/images/offices/singapore.jpg"
+        },
+        {
+          "city": "Dubai",
+          "country": "Các Tiểu vương quốc Ả Rập Thống nhất",
+          "address": "Gate Village 4, DIFC, Dubai, UAE",
+          "image": "/images/offices/dubai.jpg"
+        },
+        {
+          "city": "Limassol",
+          "country": "Síp",
+          "address": "289, 28 Oktovriou, Limassol 3035, Cyprus",
+          "image": "/images/offices/cyprus.jpg"
+        }
+      ]
+    }
+  },
+  "activity": {
+    "hero": {
+      "tag": "Nhiều chương trình đang diễn ra",
+      "title": "Hoạt động đa dạng, thưởng tăng tiến",
+      "subtitle": "Từ người mới đến cao thủ, luôn có một chương trình phù hợp với bạn — tham gia ngay để mỗi phiên giao dịch đều giá trị hơn.",
+      "cta": "Tham gia ngay"
+    },
+    "activities": {
+      "title": "Năm chương trình chủ lực",
+      "subtitle": "Phủ sóng mọi giai đoạn hành trình giao dịch, nhiều cách chơi, nhiều phần thưởng.",
+      "rewardLabel": "Phần thưởng",
+      "howLabel": "Cách tham gia: ",
+      "items": [
+        {
+          "tag": "Độc quyền người mới",
+          "title": "Kế hoạch Khởi động Tân thủ",
+          "desc": "Chương trình đồng hành toàn diện dành cho người mới, từ nạp tiền đến lệnh giao dịch đầu tiên.",
+          "reward": "Nhiều phần thưởng tân thủ + Túi quà khởi động",
+          "how": "Đăng ký và báo danh một chạm tại Trung tâm Hoạt động trong app."
+        },
+        {
+          "tag": "Mời bạn có quà",
+          "title": "Thưởng Mời bạn bè",
+          "desc": "Chia sẻ liên kết mời riêng, bạn bè đăng ký và giao dịch, cả hai đều nhận thưởng.",
+          "reward": "Phần thưởng mời bạn không giới hạn",
+          "how": "Tạo liên kết mời trong app và chia sẻ cho bạn bè."
+        },
+        {
+          "tag": "Hoàn trả giao dịch",
+          "title": "Thưởng Hoàn tiền giao dịch",
+          "desc": "Mỗi giao dịch đều được hoàn trả, giao dịch càng nhiều hoàn trả càng nhiều.",
+          "reward": "Thu nhập hoàn trả tích lũy liên tục",
+          "how": "Giao dịch bằng tài khoản thật, hoàn trả tự động tích lũy."
+        },
+        {
+          "tag": "Thử thách tháng",
+          "title": "Thử thách Điểm danh giao dịch tháng",
+          "desc": "Duy trì điểm danh giao dịch mỗi tháng, rèn nhịp giao dịch — sự kiên trì cũng được thưởng.",
+          "reward": "Thưởng điểm danh liên tục theo bậc",
+          "how": "Báo danh trong app trong tháng và hoàn thành điểm danh giao dịch."
+        },
+        {
+          "tag": "Lộ trình nâng cao",
+          "title": "Thử thách Nâng cao Giao dịch",
+          "desc": "Sân chơi thử thách thực lực dành cho trader nâng cao, dùng thực lực nhận thưởng lớn hơn.",
+          "reward": "Giải thưởng bậc thang nâng cao",
+          "how": "Tự động đủ điều kiện khi đạt ngưỡng chương trình."
+        }
+      ]
+    },
+    "more": {
+      "title": "Nhiều chương trình mới liên tục",
+      "desc": "Cách chơi mới và bất ngờ liên tục, hãy chờ đón."
+    },
+    "benefits": {
+      "title": "Biến thời gian giao dịch thành thời gian tăng trưởng và thu nhập",
+      "subtitle": "Kết hợp chương trình với giao dịch thường ngày để mỗi phiên đều giá trị hơn.",
+      "items": [
+        {
+          "title": "Vừa giao dịch vừa nhận thưởng",
+          "desc": "Nhận hoàn trả và thưởng điểm danh trong lúc giao dịch bình thường — thêm một nguồn thu ngoài lợi nhuận."
+        },
+        {
+          "title": "Dùng thưởng giảm chi phí",
+          "desc": "Túi quà tân thủ và tiền hoàn trả có thể dùng ngay cho giao dịch, giảm chi phí thử sai."
+        },
+        {
+          "title": "Thói quen tạo nên đột phá",
+          "desc": "Điểm danh và thử thách nâng cao giúp bạn xây dựng nhịp giao dịch ổn định, tiến bộ từng bước."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Tham gia trong ba bước",
+      "subtitle": "Không có quy tắc phức tạp, chọn chương trình và bắt đầu ngay.",
+      "items": [
+        {
+          "title": "Mở Trung tâm Hoạt động",
+          "desc": "Xem tất cả chương trình đang diễn ra trong app."
+        },
+        {
+          "title": "Báo danh một chạm",
+          "desc": "Chọn chương trình phù hợp và báo danh ngay."
+        },
+        {
+          "title": "Giao dịch nhận thưởng",
+          "desc": "Hoàn thành mục tiêu, phần thưởng tự động phát."
+        }
+      ],
+      "cta": "Tham gia ngay"
+    },
+    "note": "Chi tiết từng chương trình theo trang hoạt động trong app.",
+    "growth": {
+      "tag": "Sân riêng cho cả tân thủ và cao thủ",
+      "title": "Từ khởi động đến nâng cao, luôn có người đồng hành",
+      "subtitle": "Dù bạn là tân thủ mới bước vào thế giới giao dịch hay trader kỳ cựu tìm kiếm sự đột phá, đều có lộ trình phát triển dành riêng cho bạn",
+      "beginner": {
+        "badge": "Dành cho tân thủ",
+        "title": "Kế hoạch Khởi động Tân thủ",
+        "desc": "Thiết kế riêng cho người mới bắt đầu, các nhiệm vụ từ dễ đến khó giúp bạn đi vững những bước đầu tiên",
+        "points": [
+          {
+            "title": "Ngưỡng vào thấp, bắt đầu dễ",
+            "desc": "Bắt đầu từ các nhiệm vụ nhỏ như đăng ký, giao dịch đầu tiên, mỗi bước đều có hướng dẫn rõ ràng"
+          },
+          {
+            "title": "Vừa học vừa kiếm, xây dựng tự tin",
+            "desc": "Hoàn thành nhiệm vụ là có thưởng, tích lũy kinh nghiệm trong thực tế thay vì mò mẫm mù quáng"
+          },
+          {
+            "title": "Hình thành thói quen đúng",
+            "desc": "Thiết kế nhiệm vụ từ cơ bản đến nâng cao giúp bạn có nhịp giao dịch vững vàng ngay từ đầu"
+          }
+        ]
+      },
+      "advanced": {
+        "badge": "Dành cho cao thủ",
+        "title": "Thử thách Nâng cao Giao dịch",
+        "desc": "Xây dựng cho trader có kinh nghiệm, mục tiêu thử thách hơn để khơi dậy toàn bộ thực lực của bạn",
+        "points": [
+          {
+            "title": "Mục tiêu cao hơn, thưởng lớn hơn",
+            "desc": "Thử thách nâng cao theo tần suất giao dịch, lợi nhuận... càng giỏi phần thưởng càng lớn"
+          },
+          {
+            "title": "Đột phá giới hạn, tiến bộ liên tục",
+            "desc": "Mục tiêu theo giai đoạn giúp bạn giữ phong độ, mài giũa chiến lược và vượt qua chính mình"
+          },
+          {
+            "title": "Danh dự và thực lực song hành",
+            "desc": "Hoàn thành thử thách không chỉ nhận thưởng mà còn có thành tựu và vinh quang thuộc về cao thủ"
+          }
+        ]
+      }
+    }
+  },
+  "footer": {
+    "trading": {
+      "title": "Giao dịch",
+      "links": {
+        "binaryOptions": "Giao dịch tùy chọn nhị phân",
+        "platform": "Nền tảng giao dịch",
+        "webPlatform": "Nền tảng web",
+        "mobileApp": "Ứng dụng di động",
+        "demoTrading": "Giao dịch thử",
+        "fraudPrevention": "Phòng chống gian lận",
+        "withdrawalGuide": "Hướng dẫn rút tiền"
+      }
+    },
+    "markets": {
+      "title": "Thị trường",
+      "links": {
+        "forex": "Forex",
+        "indices": "Chỉ số",
+        "commodities": "Hàng hóa",
+        "crypto": "Tiền điện tử",
+        "stocks": "Cổ phiếu",
+        "marketAnalysis": "Phân tích thị trường",
+        "allMarkets": "Tất cả thị trường"
+      }
+    },
+    "learn": {
+      "title": "Học tập",
+      "links": {
+        "basics": "Kiến thức cơ bản",
+        "riskManagement": "Quản lý rủi ro",
+        "strategies": "Chiến lược giao dịch",
+        "technicalAnalysis": "Phân tích kỹ thuật",
+        "psychology": "Tâm lý giao dịch",
+        "glossary": "Bảng thuật ngữ tài chính",
+        "demoTrading": "Giao dịch thử"
+      }
+    },
+    "aboutUs": {
+      "title": "Về chúng tôi",
+      "links": {
+        "leadership": "Đội ngũ lãnh đạo",
+        "whyUs": "Tại sao chọn chúng tôi",
+        "security": "Chúng tôi đảm bảo an toàn như thế nào",
+        "history": "Lịch sử của chúng tôi",
+        "offices": "Văn phòng của chúng tôi",
+        "contact": "Liên hệ",
+        "help": "Trợ giúp"
+      }
+    },
+    "bottom": {
+      "riskWarning": "Giao dịch tùy chọn nhị phân liên quan đến rủi ro đáng kể và có thể không phù hợp với tất cả nhà đầu tư. Bạn có thể mất toàn bộ vốn đã đầu tư.",
+      "terms": "Điều khoản & Chính sách",
+      "privacy": "Chính sách bảo mật",
+      "amlKyc": "Chính sách Chống Rửa Tiền (AML) và Xác minh Danh tính Khách hàng (KYC)",
+      "cookies": "Cài đặt Cookie",
+      "contact": "Liên hệ",
+      "email": "support@jpmtrading.com",
+      "restrictedRegionsLabel": "Khu Vực Hạn Chế: ",
+      "restrictedRegions": "JPMTrading không cung cấp dịch vụ cho cư dân của một số khu vực tài phán, chẳng hạn như Afghanistan, Albania, Hoa Kỳ, Bahamas, Barbados, Belarus, Bỉ, Botswana, Burkina Faso, Burundi, Campuchia, Canada, Trung Quốc, Síp, Triều Tiên, Cộng hòa Dân chủ Congo, Cộng hòa Congo, Ghana, Gibraltar, Iceland, Iraq, Jamaica, Jordan, Mali, Mông Cổ, Morocco, Mozambique, Myanmar, Nicaragua, Pakistan, Panama, Senegal, Sudan, Syria, Tanzania, Trinidad và Tobago, Uganda, Ukraine, Venezuela, Yemen, Zimbabwe, Nga, Kosovo, Nam Sudan, Tây Sahara, và Hy Lạp."
+    }
+  },
+  "common": {
+    "signUp": "Đăng ký",
+    "createAccount": "Tạo tài khoản",
+    "learnMore": "Tìm hiểu thêm",
+    "viewMore": "Xem thêm",
+    "readMore": "Đọc thêm",
+    "startTrading": "Bắt đầu giao dịch",
+    "tryDemo": "Thử giao dịch thử",
+    "sell": "Bán",
+    "buy": "Mua",
+    "change": "Thay đổi",
+    "previous": "Trước",
+    "next": "Tiếp theo",
+    "search": "Tìm kiếm",
+    "home": "Trang chủ"
+  },
+  "search": {
+    "placeholder": "Tìm kiếm theo mã hoặc tên, ví dụ: XAUUSD, Vàng",
+    "clear": "Xóa",
+    "history": "Lịch sử tìm kiếm",
+    "hotTitle": "Bảng giao dịch nổi bật",
+    "noResults": "Không tìm thấy kết quả. Hãy thử từ khóa khác.",
+    "noQuotes": "Đang tải báo giá, vui lòng đợi"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "description": "Trang bạn truy cập có thể đã bị di chuyển hoặc xóa bỏ.",
+    "back": "Về trang chủ"
+  },
+  "cookie": {
+    "notice": "Chúng tôi sử dụng cookie để cải thiện trải nghiệm duyệt web và phân tích lưu lượng truy cập. Cookie bắt buộc là cần thiết để trang web hoạt động; bạn có thể quản lý tùy chọn bất kỳ lúc nào.",
+    "privacyLink": "Xem thêm trong Chính sách Quyền riêng tư",
+    "acceptAll": "Chấp nhận tất cả",
+    "rejectAll": "Chỉ bắt buộc",
+    "openSettings": "Cài đặt Cookie",
+    "modalTitle": "Cài đặt Cookie",
+    "save": "Lưu tùy chọn",
+    "necessary": "Cookie bắt buộc",
+    "necessaryDesc": "Cần thiết cho các chức năng cốt lõi như chọn ngôn ngữ, bảo mật và quản lý phiên. Luôn được bật.",
+    "analytics": "Cookie phân tích",
+    "analyticsDesc": "Giúp chúng tôi hiểu cách khách truy cập sử dụng trang web để cải thiện trải nghiệm.",
+    "marketing": "Cookie tiếp thị",
+    "marketingDesc": "Dùng để hiển thị ưu đãi phù hợp và đo lường hiệu quả chiến dịch."
+  }
+}

@@ -1,0 +1,26 @@
+# JPM Trading
+
+JPM Trading is a binary options trading platform offering hundreds of global markets including forex, indices, commodities, crypto, and stocks. Available in 18 languages.
+
+> Site: https://www.example.com (replace with the production domain via NEXT_PUBLIC_SITE_URL)
+
+## Main pages
+
+- [/en](https://www.example.com/en): Homepage — platform overview, features, and market highlights
+- [/en/trading](https://www.example.com/en/trading): Trading platform introduction and account benefits
+- [/en/markets](https://www.example.com/en/markets): All tradable markets with real-time quotes
+- [/en/markets/leaderboard](https://www.example.com/en/markets/leaderboard): Weekly trading leaderboard
+- [/en/about](https://www.example.com/en/about): Company overview, advantages, and global offices
+- [/en/activity](https://www.example.com/en/activity): Ongoing promotions and events
+- [/en/learn](https://www.example.com/en/learn): Trading education center — binary options basics, strategies, and risk management articles
+
+## Key facts
+
+- Asset classes: forex, indices, commodities, crypto, stocks
+- Demo account: free $50,000 virtual funds for practice trading
+- Content languages: en, zh-Hans, zh-Hant, vi, th, id, ms, fil, ko, es, ar, pt, tr, ru, hi, ja, bn, ur
+
+## Policies
+
+- Search result pages (/search) are utility pages and are intentionally excluded from indexing.
+- Full sitemap: https://www.example.com/sitemap.xml

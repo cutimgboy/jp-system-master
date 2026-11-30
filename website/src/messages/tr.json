@@ -1,0 +1,1420 @@
+{
+  "nav": {
+    "home": "Ana Sayfa",
+    "trading": "İşlem",
+    "markets": "Piyasalar",
+    "leaderboard": "Sıralama",
+    "learn": "Eğitim",
+    "aboutUs": "Hakkımızda",
+    "activity": "Kampanyalar",
+    "login": "Giriş Yap",
+    "demoTrading": "Demo İşlem",
+    "openPlatform": "Açık Platform",
+    "tradingDropdown": {
+      "binaryOptions": "İkili Opsiyon İşlemleri",
+      "platform": "İşlem Platformu",
+      "tools": "İşlem Araçları"
+    },
+    "marketsDropdown": {
+      "forex": "Forex",
+      "indices": "Endeksler",
+      "commodities": "Emtia",
+      "crypto": "Kripto",
+      "stocks": "Hisseler"
+    },
+    "learnDropdown": {
+      "beginners": "Yeni Başlayanlar",
+      "advanced": "İleri Düzey Traders"
+    },
+    "aboutDropdown": {
+      "aboutUs": "Hakkımızda",
+      "getHelp": "Yardım Alın"
+    },
+    "qrModal": {
+      "title": "Mobilde Giriş için Taratın",
+      "subtitle": "Küresel Popüler Varlıklar İşlem Platformu"
+    },
+    "search": "Ara"
+  },
+  "languageSwitcher": {
+    "title": "Dil Seçin",
+    "en": "English",
+    "zh-Hans": "简体中文",
+    "zh-Hant": "繁體中文",
+    "vi": "Tiếng Việt",
+    "th": "ไทย",
+    "id": "Bahasa Indonesia",
+    "ms": "Bahasa Melayu",
+    "fil": "Filipino",
+    "ko": "한국어",
+    "es": "Español",
+    "ar": "العربية",
+    "pt": "Português",
+    "tr": "Türkçe",
+    "ru": "Русский",
+    "hi": "हिन्दी",
+    "ja": "日本語",
+    "bn": "বাংলা",
+    "ur": "اردو"
+  },
+  "home": {
+    "hero": {
+      "title": "Anında İşlem Yapın, Küresel Piyasa Fırsatlarını Yakalayın",
+      "subtitle": "Rekabetçi getiriler ve kullanımı kolay bir platformla ikili opsiyon işlemlerinin sadeliğini deneyimleyin",
+      "cta": "Kayıt Ol",
+      "demoCta": "Demo İşlemi Deneyin",
+      "fallingTitle": "Küresel Varlıklar Elinizin Altında",
+      "fallingSubtitle": "30+ birinci sınıf varlık, tek ekranda"
+    },
+    "whyChooseUs": {
+      "title": "Neden JPM Trading?",
+      "features": [
+        {
+          "title": "Sektörün En Yüksek Getirisi +%92",
+          "desc": "%92'ye varan getiri oranı, sektöre öncülük eden seviye, her işlemin değerini en üst düzeye çıkarır"
+        },
+        {
+          "title": "Düşük Giriş Barajı",
+          "desc": "Sadece $1 ile başlayın, sıfır baskıyla kâr yolculuğunuza başlayın"
+        },
+        {
+          "title": "Esnek İşlem Saatleri",
+          "desc": "30 saniyeye kadar düşen vade süreleri, 5 dakika içinde esnek seçim, sürekli değişen piyasa hareketlerini yakalayın"
+        },
+        {
+          "title": "Sezgisel İşlem Platformu",
+          "desc": "Minimalist operasyon, tek tıkla işlem, yeni başlayanlar hemen başlayabilir"
+        },
+        {
+          "title": "Sıfır İşlem Ücreti",
+          "desc": "Enstrüman veya sıklıktan bağımsız olarak her zaman %0 komisyon, tüm kârlar size ait"
+        },
+        {
+          "title": "Fon Güvenliği, Küresel Uyumluluk",
+          "desc": "Ayrı fon saklaması, uluslararası çoklu regulasyona sıkı uyum, banka düzeyinde güvenlik"
+        },
+        {
+          "title": "7/24 Profesyonel Destek",
+          "desc": "Profesyonel ekip günün her saati çevrimiçi, her zaman yanıt veriyor, sorunsuz işlem"
+        },
+        {
+          "title": "Küresel Popüler Varlıklar, Tek Ekranda",
+          "desc": "Altın, Bitcoin, Nasdaq ve daha fazlası önde gelen küresel varlıklar bir bakışta, fırsatlar tek ekranda"
+        },
+        {
+          "title": "Sıfır Gecikmeli Emirler, Her Saniyeyi Yakalayın",
+          "desc": "Milisaniye eşleştirme motoru, sıfır gecikmeli emir uygulaması, anlık piyasa hareketlerini hassas şekilde yakalayın"
+        }
+      ]
+    },
+    "reviews": {
+      "title": "Kullanıcı Yorumları ve Puanları",
+      "verified": "Doğrulanmış",
+      "items": [
+        {
+          "date": "2025-06-15",
+          "rating": 5,
+          "country": "Çin",
+          "flag": "🇨🇳",
+          "text": "Üç aydır kullanıyorum. Gördüğüm en hızlı emir uygulaması ve en esnek vade süreleri. 30 saniyeden 5 dakikaya kadar her şey molalarda hızlı işlemler için harika çalışıyor. Para çekme işlemleri de hızlı geliyor.",
+          "author": "T*********"
+        },
+        {
+          "date": "2025-06-02",
+          "rating": 5,
+          "country": "Singapur",
+          "flag": "🇸🇬",
+          "text": "Birkaç platform denedim ve JPM'nin getirisi gerçekten yüksek — %92 gerçek. Karmaşık reklamları olmayan temiz bir arayüz. Akıcı operasyon, yeni başlayanlar için de uygun.",
+          "author": "L******"
+        },
+        {
+          "date": "2025-05-21",
+          "rating": 5,
+          "country": "Japonya",
+          "flag": "🇯🇵",
+          "text": "Uygulama hızı hızlı, grafikler net. 3 aydır burada altın ve BTC işlemi yapıyorum, para çekme sorunu yaşamadım. Destek dakikalar içinde yanıt veriyor.",
+          "author": "Y****"
+        },
+        {
+          "date": "2025-05-08",
+          "rating": 4,
+          "country": "Brezilya",
+          "flag": "🇧🇷",
+          "text": "$1 ile başladım, baskı yok. Üç haftada küçük bir kâr ettim. Keşke daha fazla egzotik döviz çifti olsaydı ama genel olarak oldukça memnunum. Pratik yapmak için harika.",
+          "author": "M******"
+        },
+        {
+          "date": "2025-04-27",
+          "rating": 5,
+          "country": "Rusya",
+          "flag": "🇷🇺",
+          "text": "Platform yüksek volatilite dönemlerinde bile stabil çalışıyor. Ücretlerin sıfır olmasını seviyorum — kazandığınız neyse o sizin kalır. Para çekme 2 saatte kartıma geçti. Ç güven verici.",
+          "author": "A*****"
+        },
+        {
+          "date": "2025-04-15",
+          "rating": 5,
+          "country": "ABD",
+          "flag": "🇺🇸",
+          "text": "İki yıldır opsiyon işlemi yapıyorum. JPM'nin arayüzü kullandığım en temiz arayüzlerden biri. Sıfır gecikmeli emirler, kayma yok. Demo hesap, canlıya geçmeden önce stratejilerimi test etmeme yardımcı oldu.",
+          "author": "J****"
+        },
+        {
+          "date": "2025-04-03",
+          "rating": 5,
+          "country": "BAE",
+          "flag": "🇦🇪",
+          "text": "Bir hafta demo ile başladım, sonra gerçeğine geçtim. Kârlar hızla geliyor, destek günün her saati müsait. Yeni başlayanlar için gerçekten samimi.",
+          "author": "K***"
+        },
+        {
+          "date": "2025-03-22",
+          "rating": 5,
+          "country": "Vietnam",
+          "flag": "🇻🇳",
+          "text": "Temiz işlem arayüzü, net emir akışı. Ücretsiz olmasını seviyorum — tüm kârlar bende kalıyor. İlk para çekme 3 günde geldi. Güvenilir platform.",
+          "author": "N******"
+        },
+        {
+          "date": "2025-03-10",
+          "rating": 5,
+          "country": "Güney Kore",
+          "flag": "🇰🇷",
+          "text": "Sıfır ücret harika. $1'den başlayıp yavaş yavaş birkaç yüze ulaştım. Mobil uygulaması da var, işe giderken işlem yapabiliyorum. Arkadaşlarıma tavsiye ettim.",
+          "author": "P***"
+        },
+        {
+          "date": "2025-02-26",
+          "rating": 4,
+          "country": "Endonezya",
+          "flag": "🇮🇩",
+          "text": "Sadece $5 ile işlem yapmaya başlayabilirsiniz. Yönü doğru bildiğinizde getiriler gerçekten %90+ oluyor. Oldukça memnunum, ancak zayıf sinyalde yükleme bazen yavaş oluyor. Umarım gelişir.",
+          "author": "S******"
+        },
+        {
+          "date": "2025-02-14",
+          "rating": 5,
+          "country": "Filipinler",
+          "flag": "🇵🇭",
+          "text": "Hem yeni başlayanlar hem de profesyoneller için kullanıcı dostu. Grafikleri okumak kolay, emir uygulaması hızlı. Denediğim diğer platformlara kıyasla getiri oranı belirgin şekilde daha yüksek.",
+          "author": "R****"
+        },
+        {
+          "date": "2025-02-01",
+          "rating": 5,
+          "country": "Tayland",
+          "flag": "🇹🇭",
+          "text": "Dikkat dağıtan reklamları olmayan temiz bir platform. Gerçekten kârlı, para çekme işlemleri saatler içinde geliyor. Birçok varlık türünü kapsıyor — altın, bitcoin, forex hepsi mevcut.",
+          "author": "C***"
+        },
+        {
+          "date": "2025-01-20",
+          "rating": 5,
+          "country": "İspanya",
+          "flag": "🇪🇸",
+          "text": "Güvenilir bir ikili opsiyon platformu için uzun süre araştırdım. JPM veriyor: hızlı uygulama, şeffaf, iyi destek. %92 getiri sektörün en üst düzeyi.",
+          "author": "D******"
+        },
+        {
+          "date": "2025-01-08",
+          "rating": 5,
+          "country": "Malezya",
+          "flag": "🇲🇾",
+          "text": "Birçok platform denedim, bu en sağlamı. Sıfır komisyon, yüksek getiriler, minimum para yatırma/çekme ücreti. Öğrenmek isteyen yeni başlayanlar için harika. Demo mükemmel.",
+          "author": "G***"
+        },
+        {
+          "date": "2024-12-25",
+          "rating": 4,
+          "country": "Birleşik Krallık",
+          "flag": "🇬🇧",
+          "text": "Genel olarak sağlam bir platform. Hızlı uygulama, iyi varlık kapsamı. Gelecekte daha fazla endeks eklenmesini isterim. Para çekme 24 saat içinde işlendi, şu ana kadar sorun yok.",
+          "author": "E****"
+        },
+        {
+          "date": "2024-12-11",
+          "rating": 5,
+          "country": "Hindistan",
+          "flag": "🇮🇳",
+          "text": "$1 ile başladım, şimdi pozisyon başına $500 işlem yapıyorum. Eğitim merkezi yeni başlayanlar için gerçekten yararlı. İlk para çekme 3 saatte geldi. Hizmet tam yerinde.",
+          "author": "H***"
+        }
+      ]
+    },
+    "forPros": {
+      "title": "Profesyonel Traders İçin",
+      "subtitle": "İleri düzey yatırımcılar için tasarlanmış yüksek performanslı bir işlem deneyimi",
+      "features": [
+        {
+          "title": "Yüksek Getiri Oranları",
+          "desc": "Başarılı işlemlerde %90+ getiri",
+          "detail": "Sektöre öncülük eden getiriler, vade sonunda otomatik uzlaştırma ve gerçek zamanlı hesaba geçirme ile her isabetli tahmin zengin biçimde ödüllendirilir."
+        },
+        {
+          "title": "Esnek Vade Süreleri",
+          "desc": "İşlem döngülerinizi özelleştirin",
+          "detail": "30 saniyeden birkaç saate kadar çoklu vade çerçeveleri; scalping, swing ve uzun vadeli stratejilere kolayca uyum sağlar."
+        },
+        {
+          "title": "7/24 Destek",
+          "desc": "Özel hesap yöneticileri",
+          "detail": "Kıdemli hesap yöneticileri bire bir hizmet verir, VIP kanaldan hızlı yanıt sunar; size özel strateji tavsiyeleri ve piyasa analizleri sağlar."
+        },
+        {
+          "title": "Ücretsiz Demo İşlem",
+          "desc": "$50.000 demo fonu kazanın",
+          "detail": "$50.000 ücretsiz demo fonuyla başlayın — canlıya geçmeden önce tüm işlem akışını riske girmeden uygulayın ve stratejilerinizi geliştirin."
+        }
+      ]
+    },
+    "ourMarkets": {
+      "title": "Piyasalarımız",
+      "browseAll": "Tüm Piyasalara Göz Atın",
+      "categories": {
+        "all": "Tümü",
+        "forex": "Forex",
+        "indices": "Endeksler",
+        "commodities": "Emtia",
+        "crypto": "Kripto",
+        "stocks": "Hisseler"
+      },
+      "sort": {
+        "mostTraded": "En Çok İşlem Gören",
+        "topGainers": "En Çok Yükselenler",
+        "topLosers": "En Çok Düşenler",
+        "mostVolatile": "En Volatil"
+      },
+      "viewMore": "Tüm enstrümanları görüntüle"
+    },
+    "forBeginners": {
+      "title": "Yeni Başlayan Traders İçin",
+      "subtitle": "İlk kez yatırım yapanlar için tasarlanmış özel bir onboarding deneyimi",
+      "features": [
+        {
+          "title": "Sezgisel Demo Hesabı",
+          "desc": "Sıfır riskle pratik yapın",
+          "detail": "Stressiz strateji pratiği için tamamen simüle edilmiş bir ortamda gerçek zamanlı piyasa verileri ve sanal fonlar."
+        },
+        {
+          "title": "Kapsamlı Eğitim",
+          "desc": "Yeni başlayandan uzmana",
+          "detail": "Video kursları, görsel eğitimler ve piyasa analizleri sizi adım adım yönlendirerek ikili opsiyonlarda ustalaştırır."
+        },
+        {
+          "title": "7/24 Özel Destek",
+          "desc": "İhtiyacınız olduğunda yanıtlar",
+          "detail": "Çok dilli destek ekibi günün her saati çevrimiçi, bire bir uzman rehberliğiyle hiçbir sorunuz yanıtsız kalmaz."
+        },
+        {
+          "title": "Esnek Yatırım Miktarları",
+          "desc": "Sadece $1 ile başlayın",
+          "detail": "Küresel piyasalara düşük giriş barajı ve çoklu seviyelerle her yatırımcı kendine uygun bir tempo bulur."
+        }
+      ],
+      "cta": "Kayıt Ol",
+      "ctaTitle": "İşlem yolculuğunuza başlamaya hazır mısınız?",
+      "ctaSubtitle": "Ücretsiz kayıt olun — $50.000 demo fonu ve sadece $1'den başlayan gerçek işlem, her zaman her yerde",
+      "ctaNote": "Kayıtta ücretsiz demo fonu, kredi kartı gerekmez"
+    },
+    "globalTraders": {
+      "badge": "Küresel Traders Topluluğu · Canlı Çevrimiçi",
+      "title": "Dünyanın Her Yerinden 3.000.000 Traders ile Küresel Yatırım Yapın",
+      "subtitle": "180+ ülke ve bölgeye yayılmış, piyasa analizleri, işlem stratejileri ve kârlı anları paylaşan bir topluluk. Her trader, yatırım yolculuğunuzda yanınızda.",
+      "cta": "Hemen Katılın",
+      "stats": [
+        {
+          "value": "3M+",
+          "label": "Aktif Traders"
+        },
+        {
+          "value": "180+",
+          "label": "Ülke"
+        },
+        {
+          "value": "$50B+",
+          "label": "Toplam Hacim"
+        }
+      ],
+      "traders": [
+        {
+          "name": "Alex Chen",
+          "country": "Singapur",
+          "flag": "🇸🇬",
+          "pnl": "+92%"
+        },
+        {
+          "name": "Maria Silva",
+          "country": "Brezilya",
+          "flag": "🇧🇷",
+          "pnl": "+87%"
+        },
+        {
+          "name": "Yuki Tanaka",
+          "country": "Japonya",
+          "flag": "🇯🇵",
+          "pnl": "+91%"
+        },
+        {
+          "name": "Mohammed Ali",
+          "country": "BAE",
+          "flag": "🇦🇪",
+          "pnl": "+85%"
+        },
+        {
+          "name": "Olga Petrov",
+          "country": "Rusya",
+          "flag": "🇷🇺",
+          "pnl": "+89%"
+        },
+        {
+          "name": "Sarah Johnson",
+          "country": "ABD",
+          "flag": "🇺🇸",
+          "pnl": "+90%"
+        }
+      ]
+    },
+    "threeSteps": {
+      "title": "3 Adımda İşleme Başlayın",
+      "subtitle": "Hızlı hesap kurulumu — ilk işleminizi 30 saniyede başlatın",
+      "steps": [
+        {
+          "title": "Hesap Kaydı",
+          "subtitle": "30 saniyelik kayıt",
+          "desc": "Bilgilerinizi girin, hesabınızı etkinleştirmek için e-postanızı doğrulayın — tamamen çevrimiçi, sıfır bekleme."
+        },
+        {
+          "title": "Para Yatırma",
+          "subtitle": "Sadece $1 ile başlayın",
+          "desc": "Banka kartları, e-cüzdanlar, kripto ve daha fazlasını destekler. Sıfır ücret, anında hesaba geçiş."
+        },
+        {
+          "title": "İşleme Başlayın",
+          "subtitle": "300+ popüler küresel varlık arasından seçim yapın",
+          "desc": "Varlığınızı ve yönünüzü seçin, tek tıkla emir verin. Vade sonunda otomatik uzlaştırma, gerçek zamanlı getiri."
+        }
+      ]
+    }
+  },
+  "trading": {
+    "hero": {
+      "title": "Ödüllü Platformumuzla Yüzlerce Piyasada İkili Opsiyon İşlemi Yapın",
+      "cta": "Hesap Oluştur",
+      "demoCta": "Demo Hesabı Deneyin"
+    },
+    "whyTrade": {
+      "title": "Neden JPM Trading ile İkili Opsiyon İşlemi Yapmalısınız?",
+      "subtitle": "Her işleminizi koruyan altı temel avantaj",
+      "features": [
+        {
+          "title": "Basit ve Şeffaf",
+          "desc": "Sadece yukarı mı aşağı mı diye tahmin edin",
+          "detail": "Karmaşık göstergeler yok — alım veya satım için tek tık, net kâr/zarar görünümü ile trading özüne döner."
+        },
+        {
+          "title": "Kullanımı Kolay Platform",
+          "desc": "Tek tıkla işlem",
+          "detail": "Sezgisel arayüz ve akıcı kullanıcı deneyimi, yeni başlayanlara uygun, tüm özellikler mevcut ve indirme gerekmez — anında kullanıma hazır."
+        },
+        {
+          "title": "Profesyonel Destek",
+          "desc": "7/24 uzman yardımı",
+          "detail": "Kıdemli analist ekibi günün her saati çevrimiçi, piyasa analizi ve strateji sorularını yanıtlar, her adımda yanınızda."
+        },
+        {
+          "title": "Hızlı Para Yatırma ve Çekme",
+          "desc": "Çoklu ödeme yöntemleri",
+          "detail": "Banka kartları, e-cüzdanlar, kripto ve daha fazlası — sıfır ücret, anında hesaba geçiş, fonlarınız her zaman esnek."
+        },
+        {
+          "title": "Hızlı Uygulama",
+          "desc": "Milisaniye düzeyinde işlem uygulaması",
+          "detail": "Sektöre öncülük eden emir hızı ve gerçek zamanlı fiyat senkronizasyonu, kayma veya gecikme yok — her karar hassas şekilde gerçekleşir."
+        },
+        {
+          "title": "Milyarlarca Dolarlık Hacim",
+          "desc": "Müşteriler tarafından milyarlarca işlem hacmi",
+          "detail": "Dünyada milyonlarca trader tarafından güvenilir, derin likidite stabil emir dolumları sağlar — bu ölçek gücün kanıtıdır."
+        }
+      ]
+    },
+    "platforms": {
+      "title": "Platformlar Arası İşlem, Size Göre",
+      "web": {
+        "title": "Web Platformu",
+        "desc": "Doğrudan tarayıcınızda işlem yapın, indirme gerekmez",
+        "link": "Daha Fazla Bilgi",
+        "comingSoon": "Yakında"
+      },
+      "mobile": {
+        "title": "Mobil Uygulama",
+        "desc": "Her zaman, her yerde işlem yapın",
+        "link": "Daha Fazla Bilgi"
+      }
+    },
+    "benefits": {
+      "title": "JPMTrading Hesabı Açmanın Avantajları",
+      "subtitle": "JPMTrading uygulamasının sunduğu her şey — demo fonları, en yüksek getiriler, kampanyalar ve daha fazlası, işlemlerinizi korur",
+      "features": [
+        {
+          "title": "Ücretsiz Demo İşlem",
+          "desc": "$50.000 ücretsiz demo fonu kazanın — platformu keşfedin ve sıfır riskle stratejileri test edin"
+        },
+        {
+          "title": "%92'ye Varan Getiri",
+          "desc": "Sektöre öncülük eden getiri oranları — isabetli bir tahmin önemli getiriler sağlar"
+        },
+        {
+          "title": "Kampanyalar ve Refakat Görevleri",
+          "desc": "Başlangıçtan ileri düzeye beş kampanya ve haftalık sıralama ödülleri, boydan boya ödüller"
+        },
+        {
+          "title": "Hızlı Para Çekme",
+          "desc": "Çoklu ödeme yöntemleri, 2 saate kadar hızlı, sıfır para çekme ücreti"
+        },
+        {
+          "title": "7/24 Müşteri Hizmetleri",
+          "desc": "Profesyonel ekip günün her saati çevrimiçi, 11 dilde destek"
+        },
+        {
+          "title": "Piyasa Analizleri ve İçgörüler",
+          "desc": "Gerçek zamanlı kotalar, profesyonel grafikleme ve derinlemesine raporlarla daha akıllı kararlar"
+        }
+      ],
+      "stats": [
+        {
+          "value": "%92",
+          "label": "En Yüksek Getiri"
+        },
+        {
+          "value": "$50,000",
+          "label": "Ücretsiz Demo Fonu"
+        },
+        {
+          "value": "2s",
+          "label": "En Hızlı Para Çekme"
+        },
+        {
+          "value": "11+",
+          "label": "Dil"
+        }
+      ]
+    },
+    "readMore": {
+      "title": "İşlem Yapmadan Önce Daha Fazla Okuyun",
+      "items": [
+        {
+          "title": "İkili Opsiyonlara Yeni Başlayan Rehberi",
+          "desc": "İkili opsiyonların temel kavramlarını, mekaniğini ve işlem sürecini anlayın",
+          "articleId": "basics-1",
+          "category": "basics",
+          "link": "Rehberi Okuyun"
+        },
+        {
+          "title": "Call mı Put mı: Yönü Nasıl Seçersiniz",
+          "desc": "Piyasa yönünü değerlendirmenin temel yöntemlerinde ustalaşın",
+          "articleId": "basics-2",
+          "category": "basics",
+          "link": "Rehberi Okuyun"
+        },
+        {
+          "title": "5 Yaygın İkili Opsiyon İşlem Stratejisi",
+          "desc": "Trend takibinden dönüş stratejilerine, size uygun yöntemi bulun",
+          "articleId": "strategies-1",
+          "category": "strategies",
+          "link": "Rehberi Okuyun"
+        }
+      ]
+    },
+    "demo": {
+      "badge": "Ücretsiz Demo Hesabı",
+      "title": "$50.000 Ücretsiz Demo Fonu Kazanın",
+      "subtitle": "Her yeni hesap, ev sahibi tarafından sağlanan $50.000 sanal fonla gelir — gerçek piyasa verileriyle sıfır riskle pratik yapın, hazır olduğunuzda gerçek piyasaya adım atın.",
+      "features": [
+        {
+          "title": "Sıfır maliyetli başlangıç",
+          "desc": "Para yatırma gerekmez — kayıt olduğunuz anda $50.000 sanal fon hesabınıza geçer."
+        },
+        {
+          "title": "Gerçek zamanlı piyasa verileri",
+          "desc": "Demo kotaları gerçek piyasa ile tamamen senkronize, her pratik seansı canlı işlem gibi hissettirir."
+        },
+        {
+          "title": "Risksiz deneme ve hata yapma",
+          "desc": "Hiçbir kuruş kaybetmeden stratejilerinizi defalarca geliştirin, size uygun tempoyu bulun."
+        },
+        {
+          "title": "Tek dokunuşla gerçek hesaba geçiş",
+          "desc": "Kanıtlanmış stratejinizi hazır olduğunuzda doğrudan gerçek hesaba taşıyın — kusursuz bir geçiş."
+        }
+      ],
+      "balanceLabel": "Demo Fonu",
+      "pnlLabel": "Bu Haftanın K/Z",
+      "cta": "Demo Fonunuzu Talep Edin"
+    },
+    "realAccount": {
+      "title": "Gerçek Hesaplar Gerçek Ödüllerle Gelir",
+      "subtitle": "Canlı hesap sahipleri, eksiksiz bir özel kampanyalar ve refakat görevleri dizisine katılabilir — işlem yaparken ödüller kazanın.",
+      "items": [
+        {
+          "title": "Hoş Geldiniz Para Yatırma Teklifleri",
+          "desc": "Çoklu ödeme kanallarıyla özel ilk para yatırma bonusları, sıfır ücret ve anında hesaba geçiş."
+        },
+        {
+          "title": "Yeni Başlayan Refakat Görevleri",
+          "desc": "İlk para yatırmadan ilk işleme ve ötesine rehberli görevler — adım adım ödüllerin kilidini açın."
+        },
+        {
+          "title": "Haftalık Sıralama Meydan Okuması",
+          "desc": "Nakit ödüller kazanmak ve dünya çapındaki traderslarla yarışmak için haftalık işlem sıralamasında yükselin."
+        },
+        {
+          "title": "Özel Refakat Desteği",
+          "desc": "7/24 destek ve yanınızda bir analist ekibi, talep üzerine piyasa analizleri ve strateji ipuçları."
+        }
+      ],
+      "cta": "Gerçek Hesap Oluşturun"
+    }
+  },
+  "markets": {
+    "hero": {
+      "title": "Yüzlerce Küresel Piyasaya Erişin",
+      "cta": "Hesap Oluştur",
+      "demoCta": "Demo Hesabı Deneyin"
+    },
+    "categories": {
+      "title": "İkili Opsiyon Piyasaları",
+      "items": [
+        {
+          "title": "Forex",
+          "desc": "Önemli döviz çiftleriyle işlem yapın",
+          "link": "Forex'i Görüntüle"
+        },
+        {
+          "title": "Endeksler",
+          "desc": "Küresel borsa endeksleri",
+          "link": "Endeksleri Görüntüle"
+        },
+        {
+          "title": "Emtia",
+          "desc": "Altın, petrol ve daha fazlası",
+          "link": "Emtiayı Görüntüle"
+        },
+        {
+          "title": "Hisseler",
+          "desc": "Popüler bireysel hisseler",
+          "link": "Hisseleri Görüntüle"
+        },
+        {
+          "title": "Kripto",
+          "desc": "BTC, ETH ve daha fazlası",
+          "link": "Kriptoyu Görüntüle"
+        },
+        {
+          "title": "Tahviller ve Oranlar",
+          "desc": "Sabit getirili piyasalar",
+          "link": "Tahvilleri Görüntüle"
+        }
+      ]
+    },
+    "category": {
+      "forex": {
+        "title": "Forex İşlemleri",
+        "subtitle": "Dar spreadler, derin likidite ve 7/24 erişimle küresel önemli döviz çiftleriyle işlem yapın",
+        "count": "30 döviz çifti"
+      },
+      "indices": {
+        "title": "Endeks İşlemleri",
+        "subtitle": "Dünyanın önemli borsa endekslerini kapsayın — geniş makro trendler tek sepette",
+        "count": "30 endeks"
+      },
+      "commodities": {
+        "title": "Emtia İşlemleri",
+        "subtitle": "Altın, petrol, doğal gaz ve diğer sert varlıklar — enflasyona karşı korunma",
+        "count": "30 enstrüman"
+      },
+      "crypto": {
+        "title": "Kripto İşlemleri",
+        "subtitle": "BTC, ETH ve diğer önemli dijital varlıklar — 7/24 küresel işlem",
+        "count": "30 coin"
+      },
+      "stocks": {
+        "title": "Hisse İşlemleri",
+        "subtitle": "ABD teknoloji devleri ve küresel mavi çipler — kurumsal büyüme temettülerini yakalayın",
+        "count": "30 hisse"
+      },
+      "stats": {
+        "instruments": "Enstrümanlar",
+        "change24h": "24s Değişim",
+        "tradeNow": "Hemen İşlem Yap"
+      }
+    },
+    "allMarkets": {
+      "title": "Tüm Piyasalar",
+      "search": "Piyasa ara...",
+      "sell": "Sat",
+      "buy": "Al",
+      "change": "Değişim"
+    },
+    "explore": {
+      "title": "İkili Opsiyon İşlemlerini Keşfedin",
+      "items": [
+        {
+          "title": "İkili Opsiyon Nedir?",
+          "link": "İşlem Temellerini Öğrenin"
+        },
+        {
+          "title": "Hangi Piyasalarda İşlem Yapabilirsiniz?",
+          "link": "Her Piyasa Hakkında Daha Fazla Bilgi"
+        }
+      ]
+    },
+    "leaderboard": {
+      "preview": {
+        "title": "Haftalık İşlem Sıralaması",
+        "participants": "Katılımcılar",
+        "viewAll": "Tam Sıralamayı Görüntüle"
+      },
+      "page": {
+        "title": "Haftalık İşlem Sıralaması",
+        "subtitle": "Gerçek küresel işlemlerin haftalık arenası — yeteneğinizi gösterin, nakit ödüller kazanın ve kendi şeref salonunuzu edinin.",
+        "cta": "Hesap Oluştur",
+        "demoCta": "Demo Hesabı Deneyin",
+        "prize": "Nakit Ödül Havuzu",
+        "participants": "Katılımcılar",
+        "weekRange": "Dönem"
+      },
+      "tabs": {
+        "winRate": "Kazanma Oranı",
+        "profit": "Kâr",
+        "amount": "Hacim"
+      },
+      "table": {
+        "user": "Kullanıcı",
+        "trades": "İşlemler",
+        "winRate": "Kazanma Oranı",
+        "profit": "Kâr",
+        "amount": "Hacim"
+      },
+      "empty": "Henüz sıralama verisi yok",
+      "deposit": {
+        "title": "Para Yatırma Öne Çıkanları",
+        "subtitle": "Gerçek kullanıcılardan canlı güncellemeler",
+        "deposited": "para yatırdı",
+        "unlocked": "ödül açıldı"
+      },
+      "disclaimer": {
+        "title": "Feragatname ve Uyumluluk",
+        "data": "Veri bildirimi: Bu sıralamadaki tüm işlem verileri platform sistem kayıtlarına dayanır ve yalnızca kullanıcı işlem etkinliğini ve dönemsel sonuçları yansıtır. Herhangi bir yatırım tavsiyesi veya gelir garantisi oluşturmaz.",
+        "antiCheat": "Hile karşıtlığı: Platform, minimum pozisyonlarla yüksek frekanslı işlemler, çoklu hesap içi hedge, bonus fonlarla arbitraj ve otomatik betikler/E A'lar dahil her türlü işlem manipülasyonunu kesinlikle yasaklar. İhlal edenler diskalifiye edilebilir, ödüller reddedilebilir ve hesaplar dondurularak tarihi kazançlar geri alınabilir.",
+        "interpretation": "Platform, mücbir sebep veya sistem anomalileri durumunda sıralama kurallarını ve ödül dağıtımını yorumlama nihai hakkını saklı tutar."
+      },
+      "heroTag": "Küresel Gerçek İşlem Arenası · Her Hafta",
+      "glory": {
+        "title": "Neden haftalık sahneye çıkmalısınız",
+        "subtitle": "Her işlem kâr veya zarardan fazlasıdır — dünyaya neyiniz olduğunu gösterme sahnenizdir",
+        "items": [
+          {
+            "title": "Küresel ölçekte yarışın",
+            "desc": "Dünyanın her yerinden gerçek traderslarla birlikte işlem yapın ve stratejinizi gerçek küresel piyasa sınavına sokun"
+          },
+          {
+            "title": "Kendi şeref salonunuz",
+            "desc": "Sıralamaya girin ve platform genelinde yıldız bir trader olarak spot ışıklarda yer alın"
+          },
+          {
+            "title": "Haftalık nakit ödüller",
+            "desc": "Sıralama her hafta $3.000'lık bir nakit havuzuyla sıfırlanır — yetenek ve kârın ikisi de karşılığını bulur"
+          },
+          {
+            "title": "Gelişimin kanıtı",
+            "desc": "Kazanma oranı, kâr ve hacim haftalık olarak izlenir, büyümenin her adımı iz bırakır"
+          }
+        ]
+      },
+      "steps": {
+        "title": "Sıralamaya üç adım",
+        "subtitle": "Her hafta yeni bir başlangıçtır — zirveye herkes çıkabilir",
+        "items": [
+          {
+            "title": "Gerçek hesap oluşturun",
+            "desc": "Bu haftanın sıralamasındaki yerinizi almak için kayıt olun ve para yatırın"
+          },
+          {
+            "title": "İşlem yapın ve parlayın",
+            "desc": "Stratejinizi gerçek piyasalarda uygulayın — kazanma oranı, kâr ve hacmin tümü kaydedilir"
+          },
+          {
+            "title": "Yükselin ve ödül kazanın",
+            "desc": "Haftalık sıralama açıklanır — en iyi traderslar nakit havuzunu ve spot ışıkları paylaşır"
+          }
+        ]
+      },
+      "finalCta": {
+        "title": "Bu haftanın sıralaması sizi bekliyor",
+        "subtitle": "Tradersların hatırlayacağı bir sonraki isim sizin adınız olmasın mı?",
+        "button": "Kayıt Ol ve Yarış"
+      }
+    },
+    "instrument": {
+      "chart": {
+        "title": "Fiyat Grafiği",
+        "ranges": {
+          "week": "1H",
+          "month": "1A",
+          "quarter": "3A",
+          "year": "1Y"
+        },
+        "periodChange": "dönem değişimi",
+        "loading": "Yükleniyor…"
+      },
+      "stats": {
+        "high": "24s En Yüksek",
+        "low": "24s En Düşük",
+        "open": "Açılış",
+        "volume": "Hacim"
+      },
+      "overview": {
+        "title": "Enstrümana Genel Bakış"
+      },
+      "faq": {
+        "title": "SSS"
+      },
+      "company": {
+        "title": "Şirket Bilgileri",
+        "name": "Şirket Adı",
+        "ceo": "CEO",
+        "isin": "ISIN Kodu",
+        "market": "Piyasa",
+        "country": "Ülke",
+        "listingDate": "Borsaya İşlem Tarihi",
+        "issuePrice": "Halka Arz Fiyatı",
+        "foundedYear": "Kuruluş",
+        "fiscalYearEnd": "Mali Yıl Sonu",
+        "employees": "Çalışanlar",
+        "website": "Web Sitesi"
+      },
+      "tradingHours": {
+        "title": "İşlem Saatleri",
+        "note": "İşlem saatleri platformun tatil takvimine tabidir.",
+        "allDay": "tüm gün",
+        "closedAllDay": "Tüm gün kapalı",
+        "nextDay": "ertesi gün"
+      },
+      "cta": {
+        "trade": "İşleme Başla",
+        "demo": "Demo Hesabı Deneyin",
+        "note": "Bu enstrümanla işlem yapmak için hesap oluşturun"
+      },
+      "ctaSection": {
+        "title": "İşlem Yapmaya Hazır mısınız?",
+        "desc": "JPM Trading'de gerçek zamanlı kotalarla bu enstrümanı her zaman işlem yapın."
+      },
+      "notFound": {
+        "title": "Enstrüman Bulunamadı",
+        "desc": "Bu enstrüman kaldırılmış olabilir veya şu anda kullanılamıyor olabilir.",
+        "back": "Piyasalara Dön"
+      },
+      "meta": {
+        "title": "Enstrüman Detayları"
+      },
+      "coin": {
+        "title": "Coin Bilgileri",
+        "marketCapRank": "Piyasa Değeri Sıralaması",
+        "marketCap": "Piyasa Değeri",
+        "fullyDiluted": "Tam Seyreltilmiş Piyasa Değeri",
+        "circulating": "Dolaşımdaki Arz",
+        "maxSupply": "Maksimum Arz",
+        "totalSupply": "Toplam Arz",
+        "issueDate": "Lansman Tarihi",
+        "ath": "Tüm Zamanların En Yükseği",
+        "atl": "Tüm Zamanların En Düşüğü"
+      }
+    }
+  },
+  "learn": {
+    "title": "İşlem Eğitim Merkezi",
+    "metaDescription": "JPM Trading eğitim merkezi: ikili opsiyon temelleri, işlem stratejileri ve risk yönetimi üzerine makalelerle işlem becerilerinizi sistematik biçimde geliştirin.",
+    "backToList": "Makalelere Dön",
+    "search": "Eğitim makalelerinde ara...",
+    "categories": {
+      "all": "📚 Tümü",
+      "basics": "📊 İkili Opsiyon Temelleri",
+      "strategies": "📈 İşlem Stratejileri",
+      "risk": "🛡️ Risk Yönetimi",
+      "technical": "📉 Teknik Analiz",
+      "fundamental": "📰 Temel Analiz",
+      "psychology": "🧠 İşlem Psikolojisi",
+      "platform": "💻 Platform Rehberi",
+      "legal": "⚖️ Hukuki Düzenleme",
+      "payments": "💰 Para Yatırma ve Çekme"
+    },
+    "articles": [
+      {
+        "id": "basics-1",
+        "category": "basics",
+        "title": "İkili Opsiyonlar Yeni Başlayan Rehberi",
+        "desc": "İkili opsiyonların temel kavramlarını, mekaniğini ve işlem sürecini öğrenin",
+        "content": "İkili opsiyon işlemi, finansal piyasalara önceden belirlenmiş risk ve getiriyle katılmanın doğrudan bir yolunu sunar. Geleneksel işlemin aksine, dayanak varlığa sahip olmanız gerekmez — bunun yerine, sadece belirli bir zaman dilimi içinde fiyatın yükseleceğini mi düşeceğini mi tahmin edersiniz. Bu, ikili opsiyonları marj hesapları veya kaldıraç karmaşıklığı olmadan tanımlı risk maruziyeti isteyen traderslar için erişilebilir kılar.\n\nTemel mekanik, bir varlık seçmeyi, bir vade süresi seçmeyi ve fiyatın yukarı mı (Call) yoksa aşağı mı (Put) gideceğine karar vermeyi içerir. Tahmininiz vade sonunda doğruysa, genellikle yatırımınızın %70 ila %92'si arasında değişen sabit bir getiri alırsınız. Yanlışsa, yatırdığınız miktarı kaybedersiniz. Bu kazan-ya-da-kaybet doğası, risk yönetiminin işlem yolculuğunuzun en başından itibaren gerekli olduğu anlamına gelir.\n\nBaşlamak için, düzenlenmiş bir aracı kurum seçmeniz, hesap kaydını tamamlamanız ve işlem platformuna aşina olmanız gerekir. Çoğu platform, gerçek para riske atmadan önce sanal fonlarla pratik yapabileceğiniz demo hesaplar sunar. Küçük yatırımlarla başlayın ve işlem etkinliğinizi artırmadan önce piyasa desenlerini ve fiyat davranışını öğrenmeye odaklanın.",
+        "readTime": "5 dk"
+      },
+      {
+        "id": "basics-2",
+        "category": "basics",
+        "title": "Call vs Put: Yönünüzü Nasıl Seçersiniz",
+        "desc": "Piyasa yönünü belirlemenin temel yöntemlerinde ustalaşın",
+        "content": "Call ve Put opsiyonları arasında seçim, her ikili opsiyon traderının vermesi gereken temel karardır. Bir Call opsiyonu, fiyat vade sonunda kullanım seviyesinin üzerinde bittiğinde kazanır; bir Put opsiyonu ise fiyat onun altına düştüğünde kazanır. Piyasa yönünü nasıl analiz edeceğinizi anlamak, kârlı tradersları zorluk çekenlerden ayıran şeydir.\n\nTeknik analiz, yönü belirlemek için birkaç araç sunar. Trend çizgileri piyasanın genel yönünü belirlemeye yardımcı olurken, destek ve direnç seviyeleri fiyatların nerede sekmesini veya kıracağını gösterir. Doji, çekiç ve yutan mumlar gibi mum desenleri potansiyel dönüşleri veya devam sinyallerini bildirir. Birden fazla göstergeyi birleştirmek, seçtiğiniz yöne olan güveninizi artırır.\n\nTemel faktörler de kritik bir rol oynar. Ekonomik haber bültenleri, merkez bankası açıklamaları ve jeopolitik olaylar ani piyasa hareketlerine neden olabilir. Bir işleme girmeden önce ekonomik takvimi kontrol edin ve yaklaşan olayların potansiyel etkisini anlayın. Önemli olan, kısa vadeli fiyat dalgalanmalarına dayalı duygusal kararlar vermek yerine, yönü analiz etmek için tutarlı bir yöntem geliştirmek ve ona bağlı kalmaktır.",
+        "readTime": "6 dk"
+      },
+      {
+        "id": "strategies-1",
+        "category": "strategies",
+        "title": "5 Yaygın İkili Opsiyon İşlem Stratejisi",
+        "desc": "Trend takibinden dönüş stratejilerine, size uygun yöntemi bulun",
+        "content": "Başarılı ikili opsiyon işlemi, net bir stratejiye sahip olmaya dayanır. Trend Takibi stratejisi en popüler yaklaşımlardan biridir; traderslar piyasanın baskın yönünü tanımlar ve takip eder. Bir varlık tutarlı olarak daha yüksek zirveler ve daha yüksek dipler yaptığında, traderslar Call fırsatları arar. Düşüş trendleri sırasında Put işlemleri için tersi geçerlidir. Bu strateji, güçlü ve sürekli piyasa hareketleri sırasında en iyi şekilde çalışır.\n\nDönüş stratejisi, piyasanın yön değiştirmesi muhtemel noktaları belirlemeyi içerir. Traderslar RSI veya Stokastik gibi göstergeleri kullanarak aşırı alım veya aşırı satım koşullarını arar. Bu göstergeler aşırı seviyelere ulaştığında, bir dönüş daha olası hale gelir. Destek ve direnç seviyeleri de fiyatın tarihsel olarak sekmeye eğilimli olduğu yüksek olasılıklı dönüş noktaları sağlar.\n\nHaber İşlemi stratejisi, ekonomik açıklamalar etrafındaki piyasa volatilitesinden yararlanır. Traderslar, genellikle takip eden yönlü hareketi öngörerek büyük haber bültenlerinin hemen öncesinde pozisyon alır. Range stratejisi, fiyatların belirlenmiş destek ve direnç seviyeleri arasında sekme yaptığı yatay piyasalarda en iyi şekilde çalışır. Son olarak, Scalping stratejisi gün boyunca birden fazla hızlı işlem yapmayı, kısa vade süreleriyle küçük fiyat hareketlerini yakalamayı içerir. Her stratejinin kendi risk profili vardır ve ustalaşmak için pratik gerektirir.",
+        "readTime": "7 dk"
+      },
+      {
+        "id": "strategies-2",
+        "category": "strategies",
+        "title": "İşlem Planı Nasıl Oluşturulur",
+        "desc": "İşlem stratejilerini sistematik olarak geliştirmek için eksiksiz rehber",
+        "content": "Bir işlem planı, tutarlı kârlılığa giden yol haritanızdır. Hedeflerinizi, risk toleransınızı, işlem saatlerinizi ve kullanacağınız stratejileri belgeler. Yazılı bir plan olmadan, traderslar analiz yerine duygulara dayalı dürtüsel kararlar verme eğilimindedir. Planınız hangi varlıklarla işlem yapacağınızı, ne zaman yapacağınızı ve işlem başına ne kadar riske gireceğinizi belirtmelidir.\n\nFinansal hedeflerinizi gerçekçi şekilde tanımlayarak başlayın. Ek gelir mi üretmek yoksa uzun vadeli servet mi inşa etmek istiyorsunuz? Aylık kâr hedefiniz nedir ve kabul edilebilir maksimum düşüşünüz nedir? Bu parametreler planınızdaki diğer tüm kararları şekillendirir. Risk yönetimi kuralları, işlem başına maksimum riski (genellikle hesabınızın %1-5'i) ve günlük zarar sınırlarını belirtmelidir.\n\nPlanınız net giriş ve çıkış kriterleri içermelidir. Hangi göstergelerin veya fiyat desenlerinin bir işlemi tetiklediğini belirtin ve işlemi kapatan koşulları tanımlayın. NE ZAMAN işlem YAPMAMAK gerektiğine dair kurallar ekleyin — örneğin düşük likidite dönemlerinde veya ekonomik haberler beklemede iken. Deneyim kazandıkça ve piyasa koşulları geliştikçe planınızı düzenli olarak gözden geçirin ve güncelleyin.",
+        "readTime": "6 dk"
+      },
+      {
+        "id": "risk-1",
+        "category": "risk",
+        "title": "Para Yönetimi: İşlem Sermayenizi Koruyun",
+        "desc": "Pozisyon boyutlandırma ve sermaye tahsisi temel ilkelerini öğrenin",
+        "content": "Para yönetimi, sürdürülebilir işlemin temelidir. Uygun sermaye koruması olmadan, en iyi strateji bile kaçınılmaz kayıp serileri nedeniyle sonunda başarısız olacaktır. Birincil kural, kaybedebileceğinizden fazlasını asla riske atmamaktır. Bu, işlem sermayenizin özellikle işlem için ayrılmış para olması gerektiği, günlük yaşam giderleri veya acil durum rezervleri için gereken fonlar olmaması anlamına gelir.\n\nPozisyon boyutlandırma, her bir işlemde ne kadar riske gireceğinizi belirler. Profesyonel traderslar herhangi bir tek pozisyonda genellikle hesaplarının %1 ila %5'i arasında risk alır. Bu, kayıplar serisinin bile hesabınızı önemli ölçüde tüketmeyeceğini garanti eder. Örneğin, işlem başına %2 risk almak, hesabınızı yarıya indirmek için 50 ardışık işlem kaybetmeniz gerektiği anlamına gelir — sağlam bir stratejiyle olası olmayan bir senaryo.\n\nSermaye tahsisi, genel risk maruziyetini azaltmak için işlem sermayenizi farklı varlıklara veya stratejilere yaymayı içerir. Tüm fonlarınızı tek bir varlıkta veya işlem türünde yoğunlaştırmaktan kaçının. Çeşitlendirme, özkaynak eğrinizi yumuşatmaya yardımcı olur ve bireysel işlemlerin psikolojik baskısını azaltır. Ayrıca, asla işlem yapmadığınız hesabınızda bir rezerv fon bulundurun — bu, düşüş dönemlerinde psikolojik istikrar sağlar.",
+        "readTime": "5 dk"
+      },
+      {
+        "id": "risk-2",
+        "category": "risk",
+        "title": "Stop Loss ve Take Profit Nasıl Belirlenir",
+        "desc": "Her işlem için riski ve getiriyi etkin şekilde yönetin",
+        "content": "İkili opsiyonlar, riskiniz yatırdığınız tutarla sınırlı olduğundan geleneksel stop loss emirleri kullanmasa da, zihinsel veya platform tabanlı stop kayıpları uygulamak disiplinli işlem için kritiktir. Stop loss, işlem tezinizin yanlış olduğunu kabul ettiğiniz ve pozisyonu kapattığınız önceden belirlenmiş bir fiyat seviyesidir. Bu, tersine dönüş umuduyla kaybeden pozisyonları tutma yaygın hatasını önler.\n\nTake profit seviyeleri, iyimser düşünceye değil gerçekçi piyasa beklentilerine dayalı olarak belirlenmelidir. Son fiyat salınımlarını analiz edin ve fiyatın muhtemelen direnç veya destekle karşılaşacağı mantıksal hedef bölgelerini belirleyin. Çok agresif hedefler belirlemek, fiyatlar hedefinize ulaşmadan hemen önce ters döndüğünde sıkça hayal kırıklığına yol açar. Varlığın tipik volatilitesini göz önünde bulundurun ve kâr hedeflerinizle uyumlu vade süreleri seçin.\n\nRisk-getiri oranı bu kararları yönlendirir. Getirilerin sabit olduğu ikili opsiyonlarda bile, başarı oranınız ve getiri yüzdenizin birleşerek pozitif beklenti ürettiği stratejiler hedeflemelisiniz. Başabaş olmak için gereken minimum isabet oranını hesaplayın (%80 getiri için yaklaşık %56 isabet gerekir). Ardından bu eşiği tutarlı şekilde aşan stratejiler geliştirin.",
+        "readTime": "5 dk"
+      },
+      {
+        "id": "technical-1",
+        "category": "technical",
+        "title": "Mum Grafiği Temelleri: Piyasa Sinyallerini Okuma",
+        "desc": "En yaygın kullanılan grafik analiz aracında ustalaşın",
+        "content": "Mum grafikleri, piyasa duyarlılığını ve potansiyel dönüşleri ortaya çıkaran görsel bir formatta fiyat hareketini görüntüler. Her mum dört temel fiyat noktasını gösterir: açılış fiyatı, kapanış fiyatı, dönem içindeki en yüksek ve en düşük fiyat. Mumun gövdesi dolu veya içi boş olur ve fiyatın o aralıkta yükseldiğini mi düştüğünü mü gösterir.\n\nTek mum desenleri, olası fiyat hareketleri hakkında hızlı sinyaller sağlar. Bir Doji, açılış ve kapanış fiyatları neredeyse eşit olduğunda oluşur ve piyasa kararsızlığını gösterir. Bir Çekiç, küçük gövdeli ve uzun alt fitilli olup, satıcı baskısının ardından alıcıların fiyatları yeniden yukarı ittiğini öne sürer. Bir Yutan desen, bir mumun gövdesi önceki mumun gövdesini tamamen kapladığında gerçekleşir ve potansiyel bir trend dönüşünü bildirir.\n\nÇoklu mum desenleri daha güçlü sinyaller sunar. Üç ardışık beyaz asker (üç yükselen yeşil mum), güçlü alıcı baskısını ve potansiyel devamı gösterir. Tersine, üç siyah karga (üç düşen kırmızı mum), satıcı egemenliğini öne sürer. Üç mumdan oluşan sabah yıldızı ve akşam yıldızı desenleri, sırasıyla trendlerin diplerinde ve tepelerinde büyük dönüşleri sıklıkla sinyaller.",
+        "readTime": "6 dk"
+      },
+      {
+        "id": "technical-2",
+        "category": "technical",
+        "title": "Yaygın Teknik Göstergeler Açıklandı",
+        "desc": "RSI, MACD, Bollinger Bantları ve daha fazlasının pratik uygulaması",
+        "content": "Teknik göstergeler, ham fiyat verilerini uygulanabilir sinyallere dönüştürür. Göreceli Güç Endeksi (RSI), 0'dan 100'e kadar olan bir ölçekte momenti ölçer. 70'in üzerindeki okumalar bir varlığın aşırı alım olduğunu ve düşe dönebileceğini öne sürer; 30'un altındaki okumalar, sekmeye hazır aşırı satım koşullarını gösterir. RSI ile fiyat arasındaki uyumsuzluklar sıkça yaklaşan dönüşleri sinyaller.\n\nMACD (Hareketli Ortalama Yakınsama Iraksama), MACD çizgisi, sinyal çizgisi ve histogramdan oluşur. MACD çizgisi sinyal çizgisinin üzerine çıktığında boğa sinyali üretir; altına indiğinde ayı sinyali üretir. Histogram, iki çizgi arasındaki farkı gösterir; güçlü trendler sırasında büyür ve moment zayıfladığında küçülür.\n\nBollinger Bantları, fiyatın standart sapmalarını temsil eden üst ve alt bantlara sahip bir orta banttan (tipik olarak 20 dönemlik hareketli ortalama) oluşur. Fiyat üst banda değdiğinde varlık aşırı alım olabilir; alt banda değmek aşırı satım koşullarını öne sürer. Bantların genişliği piyasa volatilitesini gösterir — daralan bantlar (sıkışma) sıkça önemli fiyat hareketlerinin önünü açar.",
+        "readTime": "7 dk"
+      },
+      {
+        "id": "fundamental-1",
+        "category": "fundamental",
+        "title": "Ekonomik Veriler Piyasaları Nasıl Etkiler",
+        "desc": "NFP, CPI gibi temel verilerin işleme etkisi",
+        "content": "Ekonomik göstergeler ekonomilerin sağlığını rapor eder ve döviz ile emtia fiyatlarını önemli ölçüde etkiler. Aylık olarak yayımlanan Tarım Dışı İstihdam (NFP) verileri, Amerika Birleşik Devletleri'ndeki istihdam değişikliklerini gösterir. Güçlü NFP rakamları genellikle ekonomik büyümeyi ve potansiyel olarak daha yüksek faiz oranlarını öne sürdüğü için Amerikan dolarını yükseltir. Zayıf verilerin tersi etkisi vardır ve sıkça tradersların dolar satmasına neden olur.\n\nEnflasyon verileri, özellikle Tüketici Fiyat Endeksi (CPI) ve Üretici Fiyat Endeksi (PPI), doğrudan merkez bankası politika kararlarını etkiler. Yüksek enflasyon ekonomiyi soğutmak için faiz artışlarını tetikleyebilir, düşük enflasyon faiz indirimlerine yol açabilir. Ülkeler arasındaki faiz oranları farkları, döviz akışlarını yönlendirir ve döviz çiftleri üzerindeki ikili opsiyonları etkiler.\n\nDiğer kritik göstergeler arasında GSYİH büyüme oranları, imalat endeksleri, tüketici güveni anketleri ve konut verileri yer alır. Her biri farklı piyasa tepkimeleri yaratır. Faiz oranları ve nicel gevşeme programları hakkında önemli merkez bankası kararları sıkça önemli volatiliteye neden olur. Haberlerle işlem yapmak hızlı karar vermeyi gerektirir ve daha yüksek risk taşır, bu nedenle birçok trader pozisyon açmadan önce ilk piyasa tepkimelerini beklemeyi tercih eder.",
+        "readTime": "6 dk"
+      },
+      {
+        "id": "fundamental-2",
+        "category": "fundamental",
+        "title": "Merkez Bankası Politikası ve Piyasa Trendleri",
+        "desc": "Faiz kararı ve para politikasının çeşitli varlıkları nasıl etkilediği",
+        "content": "Merkez bankaları, ekonomik istikrarı korumak için para politikasını kontrol eder ve kararları küresel olarak piyasaları hareket ettirir. Federal Reserve (ABD), Avrupa Merkez Bankası (ECB), İngiltere Merkez Bankası (BOE) ve Japonya Merkez Bankası (BOJ) en etkili olanlar arasındadır. Açıklamaları, toplantı tutanakları ve faiz kararları hızlı, önemli fiyat hareketlerine neden olabilir.\n\nFaiz oranı değişiklikleri döviz değerlerini doğrudan etkiler. Daha yüksek oranlar, daha iyi getiriler arayan yabancı yatırımı çeker ve yerli para birimini güçlendirir. Daha düşük oranlar, yatırımcılar başka yerde daha yüksek getiriler aradığından para birimlerini zayıflatabilir. Döviz çiftleri üzerindeki ikili opsiyon tradersları, gelecekteki politika yönüne dair ipuçları için merkez bankası iletişimlerini yakından izlemelidir.\n\nNicel gevşeme (QE) programları, merkez bankalarının ekonomiye likidite enjekte etmek için menkul kıymet satın almasını içerir. Bu genellikle para birimini zayıflatırken potansiyel olarak borsa endekslerini ve emtia yükseltir. Tersine, nicel sıkılaştırma (QT) likiditeyi azaltır ve para birimlerini güçlendirme eğilimindedir. Bu politika araçlarını anlamak, tradersların piyasa hareketlerini öngörmesine ve büyük açıklamalardan önce uygun şekilde pozisyon almasına yardımcı olur.",
+        "readTime": "6 dk"
+      },
+      {
+        "id": "psychology-1",
+        "category": "psychology",
+        "title": "İşlemede Duygusal Tuzakları Yenmek",
+        "desc": "Açgözlülük ve korkunun işlem kararlarınızı nasıl etkilediği",
+        "content": "Duygular, sistematik işlemin düşmanıdır. Kaçırma korkusu (FOMO), tradersların hareket gerçekleşdikten sonra fiyatların peşinden koşmasına, zirvede alıp dipte satmasına neden olur. Açgözlülük, tradersları daha büyük kârlar peşinde pozisyonları aşırı kaldıraçlamaya veya risk yönetimi kurallarını atlamaya iter. Her iki duygu da zayıf karar almaya ve hesabın tükenmesine yol açar.\n\nİntikam işlemi döngüsü özellikle yıkıcıdır. Bir kayıptan sonra, traderslar paralarını daha büyük veya daha agresif pozisyonlarla hemen geri kazanmak zorunda hisseder. Bu nadiren iyi sonuçlanır, çünkü duygusal durum, net düşüncenin en gerekli olduğu anda yargıyı bulanıklaştırır. İşlem planı oluşturmak ve takip etmek, intikam işlemine karşı en iyi savunmadır.\n\nDuygusal disiplin inşa etmek farkındalık ve pratik gerektirir. Kötü kararlara yol açan duygusal desenleri belirlemek için bir işlem günlüğü tutun. Kayıplardan sonra, neyin yanlış gittiğini analiz etmeden önce bir mola verin. İyi işlemleri aşırı özgüvene kapılmadan kutlayın. Görselleştirme ve günlük niyet belirleme gibi zihinsel hazırlık teknikleri, işlem seanslarına doğru zihinsel durumla girmenize yardımcı olabilir.",
+        "readTime": "5 dk"
+      },
+      {
+        "id": "psychology-2",
+        "category": "psychology",
+        "title": "İşlem Disiplinini Koruma Yöntemleri",
+        "desc": "İstikrarlı işlem alışkanlıkları ve zihniyet inşa etme",
+        "content": "İşlem disiplini, tutarlı şekilde kârlı tradersları zorluk çekenlerden ayırır. Duygular aksini önerse bile, işlem planınızı istisnasız takip etmeyi içerir. Disiplinin temeli, kapsamlı şekilde test ettiğiniz ve güvendiğiniz iyi tasarlanmış bir plana sahip olmaktır. Rastgele veya dürtüsel işlem, disiplinin tam tersidir ve tipik olarak kayıplara yol açar.\n\nRutinler kurmak, disiplinli işlemi destekleyen bir yapı oluşturur. Belirli işlem saatleri belirleyin ve bunlara uyun. Piyasa öncesi analiz, fiyatları görmeden önce yapılmalıdır, böylece güncel piyasa hareketinden etkilenmezsiniz. Hangi kurulumları alacağınızı ve hangilerini atlayacağınızı önceden tanımlayın. Bu, işlem saatleri sırasında bilişsel yükü azaltır ve dürtüsel kararları en aza indirir.\n\nHesap verebilirlik mekanizmaları disiplini güçlendirir. Bazı traderslar işlem günlüklerini mentorlarıyla veya akranlarıyla paylaşır. Diğerleri, metriklerini izlemek ve plandan saparken uyarmak için yazılım kullanır. İşlem istatistiklerinizi düzenli olarak gözden geçirmek, disiplinin ne zaman zayıfladığını belirlemeye yardımcı olur. Unutmayın ki disiplin, pratikle gelişen bir beceridir — kurallarınıza ne kadar çok uyarsanız, disiplinli davranış o kadar otomatik hale gelir.",
+        "readTime": "5 dk"
+      },
+      {
+        "id": "platform-1",
+        "category": "platform",
+        "title": "Hesabınızı Nasıl Kaydeder ve Doğrularsınız",
+        "desc": "Adım adım hesap açma süreci",
+        "content": "Hesap kaydı genellikle sadece birkaç dakika sürer. Tam adınız, e-posta adresiniz, telefon numaranız ve ikamet ülkeniz dahil temel kişisel bilgileri sağlamanız gerekir. Harf, rakam ve özel karakterler birleştiren güçlü bir şifre seçin. Çoğu platform, kayıttan hemen sonra bir doğrulama e-postası gönderir — hesabınızı etkinleştirmek için bağlantıya tıklayın.\n\nKimlik doğrulama (KYC – Müşterini Tanı), finansal düzenlemeler tarafından gereklidir. Pasaport veya ehliyet gibi resmi bir kimlik belgesi yüklemeniz gerekir. Son üç aya ait bir fatura veya banka ekstresi gibi bir adres kanıtı belgesi de gerekebilir. Bu belgeler kimliğinizi doğrular ve dolandırıcılığı önlemeye yardımcı olur.\n\nDoğrulama süreci tipik olarak 24-48 saat sürer, ancak bazı platformlar anında doğrulama sunar. Onaylandıktan sonra hesabınıza fon yatırabilir ve işlem yapmaya başlayabilirsiniz. Giriş bilgilerinizi güvende tutun ve platform sunuyorsa iki faktörlü kimlik doğrulamayı etkinleştirin. Şifrenizi düzenli olarak güncelleyin ve hesap erişiminizi asla başkalarıyla paylaşmayın.",
+        "readTime": "4 dk"
+      },
+      {
+        "id": "platform-2",
+        "category": "platform",
+        "title": "İşlem Platformu Özellikleri Rehberi",
+        "desc": "İşlem arayüzündeki her özelliğin kapsamlı genel bakışı",
+        "content": "İşlem arayüzü tipik olarak 1 dakikadan 1 aya kadar çeşitli zaman dilimi seçenekleri sunan bir varlık grafiği görüntüler. Grafikler, mum, çizgi ve çubuk grafikler dahil farklı görsel stillerle özelleştirilebilir. Çoğu platform, analize yardımcı olmak için doğrudan grafiğe uygulayabileceğiniz teknik gösterge katmanları sunar.\n\nİşlem bileti pozisyonları uyguladığınız yerdir. Güncel fiyatı, getiri yüzdesini gösterir ve işlem boyutu seçmenize izin verir. Genellikle 30 saniyeden birkaç saate kadar birden fazla vade süresi ayarlayabilirsiniz. Bazı platformlar, pozisyonlardan vade dolmadan önce çıkmayı mümkün kılan erken kapatma özellikleri sunar, ancak bu genellikle azaltılmış getiriyle sonuçlanır.\n\nHesap yönetimi özellikleri arasında para yatırma ve çekme işlevleri, işlem geçmişi ve performans istatistikleri yer alır. Birçok platform eğitim kaynakları, piyasa analizi ve ekonomik takvimler sunar. Demo hesaplar, sanal fonlarla pratik yapmanızı sağlar. Mobil uygulamalar her yerden işlem yapmayı mümkün kılar. Canlı işlem yapmadan önce tüm özellikleri demo modda keşfetmek için zaman ayırın.",
+        "readTime": "5 dk"
+      },
+      {
+        "id": "legal-1",
+        "category": "legal",
+        "title": "İkili Opsiyonların Hukuki Durumu",
+        "desc": "Ülkeler genelinde ikili opsiyon işleminin güncel düzenleyici görünümü",
+        "content": "İkili opsiyon düzenlemesi yetki alanına göre önemli ölçüde değişir. Avrupa Ekonomik Alanında, ikili opsiyonlar Finansal Araçlar Piyasaları Direktifi (MiFID) kapsamında düzenlenir. Avrupa Menkul Kıymetler ve Piyasalar Otoritesi (ESMA), traderslar arasındaki yüksek kayıp oranları nedeniyle ikili opsiyonların perakende müşterilere pazarlanması ve satışı konusunda kısıtlamalar getirmiştir.\n\nAmerika Birleşik Devletleri'nde, ikili opsiyonlar yasaldır ve Commodity Futures Trading Commission (CFTC) tarafından düzenlenir. Sadece Nadex gibi düzenlenmiş borsaların ABD sakinlerine ikili opsiyon sunmasına izin verilir. Amerikalı tradersları hedefleyen birçok offshore aracı kurum yasal işlemle karşılaşmıştır, bu nedenle tradersların aracı kurumlarının düzenleyici durumunu doğrulaması gerekir.\n\nDiğer bölgelerin farklı yaklaşımları vardır. Avustralya, ikili opsiyonları brokerlar için lisans gereklilikleriyle ASIC üzerinden düzenler. Birleşik Krallık, FCA aracılığıyla kendi düzenleyici çerçevesine sahiptir. Birçok ülke ikili opsiyonları tamamen yasaklamış veya perakende erişimi ciddi şekilde kısıtlamıştır. Hesap açmadan önce, seçtiğiniz aracı kurumun ikamet ülkeniz için uygun şekilde lisanslandığını her zaman doğrulayın.",
+        "readTime": "5 dk"
+      },
+      {
+        "id": "legal-2",
+        "category": "legal",
+        "title": "Uyumlu bir İşlem Platformunu Nasıl Belirlersiniz",
+        "desc": "Platform güvenliğini belirlemek için temel standartlar",
+        "content": "Düzenleyici uyumluluk, güvenilir bir aracı kurumun birincil göstergesidir. Saygın düzenleyiciler arasında Kıbrıs Menkul Kıymetler ve Borsa Komisyonu (CySEC), Birleşik Krallık'taki Financial Conduct Authority (FCA), Australian Securities and Investments Commission (ASIC) ve ABD'deki Commodity Futures Trading Commission (CFTC) yer alır. Aracı kurumun web sitesinden lisans numaralarını kontrol edin ve bunları doğrudan düzenleyicinin web sitesinde doğrulayın.\n\nAyrık hesaplar, müşteri fonlarının şirket işletme fonlarından ayrı tutulmasını garanti eder. Bu, aracı kurum finansal zorluklarla karşılaşırsa paranızı korur. Negatif bakiye koruması, ilk para yatırmanızdan fazlasını kaybetmenizi önler — kritik bir güvenlik özelliğidir.\n\nGizli ücretler olmadan şeffaf fiyatlandırma sunan brokerlar arayın. Güvenilir platformlar eğitim kaynakları, duyarlı müşteri desteği ve adil işlem koşulları sağlar. Gerçekçi olmayan kâr vaatleri yapan veya sizi hızlıca para yatırmaya zorlayan brokerlardan kaçının. Bağımsız incelemeleri okumak ve çevrimiçi forumları kontrol etmek, düzenlenmiş brokerların asla sergilemeyeceği kırmızı bayrakları ortaya çıkarabilir.",
+        "readTime": "5 dk"
+      },
+      {
+        "id": "payments-1",
+        "category": "payments",
+        "title": "Para Yatırma Yöntemleri ve Süreci",
+        "desc": "Desteklenen ödeme yöntemleri ve para yatırma adımları",
+        "content": "Çoğu ikili opsiyon brokerı, dünyadaki tradersları karşılamak için birden fazla para yatırma yöntemi sunar. Kredi ve banka kartları (Visa, MasterCard, Maestro) anında fonlama sağlar ve yaygın şekilde kabul edilir. Banka havaleleri güvenilirdir ancak daha yavaştır, tipik olarak 3-5 iş günü sürer. Skrill, Neteller ve WebMoney gibi e-cüzdanlar, ek gizlilikle hızlı işlemler sunar.\n\nPara yatırmak için, işlem hesabınıza giriş yapın ve kasa veya para yatırma bölümüne gidin. Tercih ettiğiniz ödeme yöntemini seçin ve miktarı girin. Bazı yöntemler ek doğrulama gerektirir veya minimum para yatırma gereksinimleri olabilir. Aracı kurum veya ödeme işlemcisi tarafından alınan para yatırma ücretlerine dikkat edin.\n\nKriptopara para yatırmaları, daha düşük ücretlerle hızlı işlemler sunarak giderek popülerleşmiştir. Bitcoin, Ethereum ve diğer kriptoparalar aracı kuruma bağlı olarak kabul edilebilir. Bazı platformlar yalnızca belirli kriptoparaları destekler. Hesabınıza fon yatırmadan önce her zaman işlem sürelerini ve ilgili ücretleri kontrol edin.",
+        "readTime": "4 dk"
+      },
+      {
+        "id": "payments-2",
+        "category": "payments",
+        "title": "Para Çekme Süreci ve İşlem Süresi",
+        "desc": "Fonlarınızı hızlı ve güvenli şekilde nasıl çekersiniz",
+        "content": "Para çekme süreçleri brokerlar arasında değişir ancak tipik olarak benzer kalıpları izler. İşlem platformunuzun kasa bölümünden bir para çekme talebi gönderin. Çoğu broker, para çekmelerin para yatırmak için kullanılan ödeme yöntemine yapılmasını gerektirir — bu standart bir kara para aklamayı önleme uygulamasıdır. Minimum para çekme tutarı genellikle yaklaşık $10-50 civarındadır.\n\nİşlem süreleri brokera ve ödeme yöntemine bağlıdır. E-cüzdanlar tipik olarak onaylandıktan sonra 24-48 saat içinde para çekme işlemlerini gerçekleştirir. Banka kartları ve havaleler 3-7 iş günü sürebilir. Bazı brokerlar premium hesap sahipleri için anında para çekme sunar. Talep etmeden önce para çekme ücretlerini doğrulayın — saygın brokerlar genellikle para çekme ücreti almaz.\n\nGecikmeleri önlemek için ilk para çekme talebinizden önce hesap doğrulamanızı tamamlayın. Brokerlar, büyük para çekmeler için ek belgeler talep edebilir. Kişisel muhasebeniz için tüm işlemlerin kayıtlarını tutun. Daha büyük miktarlar talep etmeden önce sürecin sorunsuz çalıştığından emin olmak için daha küçük para çekmelerle başlayın.",
+        "readTime": "4 dk"
+      }
+    ],
+    "readMore": "Daha Fazla Oku",
+    "relatedTitle": "İlgili Makaleler",
+    "relatedArticleSubtitle": "Bu kategorideki eğitim içeriğini keşfetmeye devam edin"
+  },
+  "about": {
+    "hero": {
+      "title": "JPM Trading Hakkında",
+      "subtitle": "JPM Trading, yetkili kuruluşlar tarafından lisanslanmış ve düzenlenmiş bir finansal teknoloji şirketidir; yatırımcılara basit ve kullanışlı bir işlem deneyimi sunmaya odaklanır. İnovatif ve çeşitlendirilmiş bir işlem platformu, En İyi Mobil İşlem Platformu ve En İnovatif Aracı Kurum gibi ödülleriyle defalarca onurlandırılmıştır.",
+      "description": "JPM Trading platformu aracılığıyla, hisseler, endeksler, emtia ve forex dahil yüzlerce popüler enstrümanı kapsayan daha geniş bir uluslararası finansal piyasa yelpazesine yatırım yapabilir ve işlem yapabilirsiniz. Ultra hızlı uygulama hızları ve güvenilir performans sunmaya, buna 7/24 müşteri hizmetleri desteği ekleyerek yatırım ve işlem fırsatlarını zamanında değerlendirmenize yardımcı olmaya odaklanıyoruz."
+    },
+    "overview": {
+      "title": "Şirket Genel Bakışı",
+      "description": "JPM Trading, merkezi Londra'da bulunan ve Singapur, Dubai, Kıbrıs gibi finans merkezlerinde ofisleri olan küresel lider bir online finansal işlem hizmeti sağlayıcısıdır. Şirket, birden fazla yetki alanında finansal hizmetler lisanslarına sahiptir. Müşteri fonları, Barclays ve HSBC gibi birinci sınıf finans kuruluşlarında bağımsız olarak ayrık hesaplarda tutulur. 10 yılı aşkın sektör deneyimiyle hizmetlerimiz 180'den fazla ülke ve bölgeyi kapsamakta, 3.000.000'dan fazla aktif tradera hizmet vermekte ve aylık işlem hacmi milyarlarca doları aşmaktadır.",
+      "stats": [
+        {
+          "title": "10+ Yıl",
+          "desc": "Finansal hizmetlerde derin deneyim"
+        },
+        {
+          "title": "3.000.000+",
+          "desc": "Dünya genelinde aktif traders"
+        },
+        {
+          "title": "180+",
+          "desc": "Kapsanan ülke ve bölge"
+        },
+        {
+          "title": "$50B+",
+          "desc": "Kümülatif işlem hacmi"
+        },
+        {
+          "title": "5+",
+          "desc": "Yetkili düzenleyici lisanslar"
+        },
+        {
+          "title": "7/24",
+          "desc": "Kesintisiz müşteri desteği"
+        }
+      ]
+    },
+    "advantages": {
+      "title": "Faydalandığınız Avantajlar",
+      "features": [
+        {
+          "title": "Hızlı Para Çekme",
+          "desc": "Fonlarınıza hızlı erişim, kullanılabilir çoklu ödeme yöntemleri"
+        },
+        {
+          "title": "Esnek İşlem Seçenekleri",
+          "desc": "İşlem deneyiminizi özelleştirin, 30 saniyeden birkaç saate kadar"
+        },
+        {
+          "title": "Güvenebileceğiniz bir Platform",
+          "desc": "Güvenilir ve stabil performans, milisaniye düzeyinde uygulama hızı"
+        },
+        {
+          "title": "Dünya Standartlarında Müşteri Deneyimi",
+          "desc": "Beklentileri aşan destek, profesyonel ekip günün her saati çevrimiçi"
+        }
+      ]
+    },
+    "awards": {
+      "title": "Sektör Takdiri",
+      "subtitle": "Sektör ödülleriyle defalarca onurlandırıldı, yetkili küresel kuruluşlar tarafından tanındı",
+      "items": [
+        {
+          "title": "2024 En İyi İşlem Platformu",
+          "organization": "Global Finance Awards",
+          "year": "2024"
+        },
+        {
+          "title": "En İnovatif Aracı Kurum",
+          "organization": "Forex Awards",
+          "year": "2024"
+        },
+        {
+          "title": "En İyi Mobil İşlem Platformu",
+          "organization": "Trading Tech Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Eğitim Mükemmelliği Ödülü",
+          "organization": "Finance Education Awards",
+          "year": "2024"
+        },
+        {
+          "title": "En İyi Müşteri Hizmetleri",
+          "organization": "Client Choice Awards",
+          "year": "2024"
+        },
+        {
+          "title": "En İyi İkili Opsiyon Platformu",
+          "organization": "Digital Trading Awards",
+          "year": "2024"
+        },
+        {
+          "title": "En Güvenli Aracı Kurum",
+          "organization": "International Finance Magazine",
+          "year": "2023"
+        },
+        {
+          "title": "Yılın FinTech Atılım Ödülü",
+          "organization": "FinTech Breakthrough Awards",
+          "year": "2023"
+        }
+      ]
+    },
+    "products": {
+      "title": "Ürünlerimiz ve Hizmetlerimiz",
+      "items": [
+        {
+          "title": "İkili Opsiyon İşlemleri",
+          "desc": "Forex, endeksler, emtia, kripto ve hisseler dahil yüzlerce popüler küresel enstrümanı kapsar; %92'ye varan getiri, 30 saniyelik hızlı vade ve tek tıkla kolay işlem sunar",
+          "link": "İşleme Başla"
+        },
+        {
+          "title": "İşlem Platformu",
+          "desc": "Milisaniye düzeyinde uygulama hızı, web ve mobil arasında kusursuz deneyim, profesyonel grafik araçları ve gerçek zamanlı kotalar ile mükemmel bir işlem deneyimi",
+          "link": "Platformumuzu Görüntüleyin"
+        },
+        {
+          "title": "Eğitim",
+          "desc": "Yeni başlayan temellerinden ileri stratejilere, sistematik bir eğitim merkezi, video eğitimleri ve piyasa analizleri ile işlem becerilerinizi sürekli geliştirin",
+          "link": "İşlem Öğrenin"
+        }
+      ]
+    },
+    "philosophy": {
+      "title": "Felsefemiz",
+      "subtitle": "Sorumluluk, kapsayıcılık, şeffaflık ve inovasyon üzerine kurulu, güvenebileceğiniz bir işlem ekosistemi oluşturuyoruz",
+      "items": [
+        {
+          "title": "Sorumluluk",
+          "desc": "İşlem önemli riskler içerir ve biz bunu çok ciddiye alıyoruz. JPM Trading, birden fazla yetki alanında yetkili kuruluşlar tarafından düzenlenen varlıklar aracılığıyla faaliyet gösterir; en yüksek güvenlik, stabilite ve operasyonel bütünlük standartlarını korur."
+        },
+        {
+          "title": "Kapsayıcılık",
+          "desc": "Çeşitli kullanıcı ihtiyaçlarını karşılamak için kullanım kolaylığına ve kapsayıcılığa öncelik veriyoruz. İster işlem becerilerinizi geliştiriyor olun ister daha karmaşık stratejiler uyguluyor olun, işlem hedeflerinize ulaşmak için ihtiyacınız olan araçları ve desteği sağlıyoruz."
+        },
+        {
+          "title": "Şeffaflık",
+          "desc": "Adil ve şeffaf bir işlem ortamı garanti etmek için sıkı düzenlemeye bağlıyız. Ürünler, fiyatlandırma, uygulama verileri ve piyasa koşulları hakkında kapsamlı bilgi sağlıyor; tüm ücretler önceden net şekilde listeleniyor, böylece bilinçli kararlar verebilirsiniz."
+        },
+        {
+          "title": "İnovasyon",
+          "desc": "Uygulama hızını sürekli iyileştiriyor, veri analitiği yeteneklerini güçlendiriyor ve daha akıllı bir işlem platformu oluşturuyoruz. Tradersların ihtiyaç duyduğu rekabet avantajını sağlarken finansal teknoloji sektörüne liderlik etmeye kararlıyız."
+        }
+      ]
+    },
+    "offices": {
+      "title": "Küresel Ofisler",
+      "subtitle": "Dünyanın önemli finans merkezlerini kapsayarak size yerelleştirilmiş hizmet sunuyoruz",
+      "link": "Dört Kıtada Ofisler",
+      "items": [
+        {
+          "city": "Londra",
+          "country": "Birleşik Krallık",
+          "address": "1 Canada Square, Canary Wharf, London E14 5AB",
+          "image": "/images/offices/london.jpg"
+        },
+        {
+          "city": "Singapur",
+          "country": "Singapur",
+          "address": "8 Marina Boulevard, Marina Bay Financial Centre, Singapore 018981",
+          "image": "/images/offices/singapore.jpg"
+        },
+        {
+          "city": "Dubai",
+          "country": "Birleşik Arap Emirlikleri",
+          "address": "Gate Village 4, DIFC, Dubai, UAE",
+          "image": "/images/offices/dubai.jpg"
+        },
+        {
+          "city": "Limassol",
+          "country": "Kıbrıs",
+          "address": "289, 28 Oktovriou, Limassol 3035, Cyprus",
+          "image": "/images/offices/cyprus.jpg"
+        }
+      ]
+    }
+  },
+  "activity": {
+    "hero": {
+      "tag": "Şu anda birden fazla kampanya aktif",
+      "title": "Daha Fazla Kampanya, Daha Büyük Ödüller",
+      "subtitle": "İlk işleminizden profesyonel düzeye kadar, size uygun her zaman bir kampanya vardır — katılın ve her işlemin anlam kazanmasını sağlayın.",
+      "cta": "Bir Kampanyaya Katılın"
+    },
+    "activities": {
+      "title": "Kampanyalarımızı Keşfedin",
+      "subtitle": "Tüm işlem yolculuğunuzu kapsayan beş imza kampanya — her biri kendi ödülleriyle.",
+      "rewardLabel": "Ödüller",
+      "howLabel": "Nasıl katılırım: ",
+      "items": [
+        {
+          "tag": "Yeni Gelenlere Özel",
+          "title": "Yeni Başlayan Kalkış Planı",
+          "desc": "Yeni traderslar için tasarlanmış rehberli bir büyüme programı — ilk para yatırmanızdan ilk işleminize kadar yanınızdayız.",
+          "reward": "Çok kademeli yeni gelen ödülleri + özel başlangıç paketi",
+          "how": "Kayıt olun ve tek dokunuşla kampanya merkezine katılın."
+        },
+        {
+          "tag": "Davet Et ve Kazan",
+          "title": "Arkadaş Davet Ödülleri",
+          "desc": "Kişisel davet bağlantınızı paylaşın — arkadaşlarınız kayıt olup işlem yaptığında ikiniz de kazanırsınız.",
+          "reward": "Sınırsız davet ödülü",
+          "how": "Uygulamada davet bağlantınızı oluşturun ve arkadaşlarınızla paylaşın."
+        },
+        {
+          "tag": "İşlem Avantajı",
+          "title": "İşlem Geri Ödeme Ödülleri",
+          "desc": "Yaptığınız her işlem bir geri ödeme kazandırır — ne kadar çok işlem yaparsanız o kadar çok geri alırsınız.",
+          "reward": "Sürekli geri ödeme geliri",
+          "how": "Gerçek hesapla işlem yapın, geri ödemeler otomatik birikir."
+        },
+        {
+          "tag": "Aylık Meydan Okuma",
+          "title": "Aylık İşlem Check-in'i",
+          "desc": "Aylık işlem serinizi koruyun ve alışkanlık edinin — tutarlılığın kendisi ödüllendirilir.",
+          "reward": "Seri check-in ödülleri",
+          "how": "Bu ay uygulamada kaydolun ve işlem check-in'lerinizi tamamlayın."
+        },
+        {
+          "tag": "Seviye Atla",
+          "title": "İşlem İlerletme Meydan Okuması",
+          "desc": "İleri düzeye geçen traderslar için beceri tabanlı bir meydan okuma — üstünlüğünüzü kanıtlayın ve daha büyük kazanın.",
+          "reward": "Kademeli meydan okuma ödülleri",
+          "how": "Nitelik eşiğine ulaştığınız anda otomatik kaydolunursunuz."
+        }
+      ]
+    },
+    "more": {
+      "title": "Daha Fazla Kampanya Geliyor",
+      "desc": "Yeni kampanyalar ve sürprizler gelmeye devam ediyor — takipte kalın."
+    },
+    "benefits": {
+      "title": "İşlem Süresini Büyüme ve Kazanca Dönüştürün",
+      "subtitle": "Kampanyaları günlük işleminizle birleştirin — her seans daha değerli hale gelir.",
+      "items": [
+        {
+          "title": "İşlem yaparken ödül kazanın",
+          "desc": "Geri ödemeler ve check-in ödülleri normal işleminizle birlikte birikir — kârlarınızın üzerine ekstra gelir."
+        },
+        {
+          "title": "Ödüller maliyetlerinizi düşürür",
+          "desc": "Yeni gelen paketleri ve geri ödemeler doğrudan işleme geri döner, deneme yanılma maliyetini azaltır."
+        },
+        {
+          "title": "Alışkanlıklar ilerlemeyi hızlandırır",
+          "desc": "Check-in'ler ve ilerletme meydan okumaları istikrarlı bir ritim kurmanıza ve becerilerinizi yükseltmenize yardımcı olur."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Üç Adımda Katılın",
+      "subtitle": "Karmaşık kurallar yok — bir kampanya seçin ve hemen başlayın.",
+      "items": [
+        {
+          "title": "Kampanya Merkezini Açın",
+          "desc": "Uygulamada tüm aktif kampanyaları tek yerde bulun."
+        },
+        {
+          "title": "Tek dokunuşla kaydolun",
+          "desc": "Size uygun kampanyayı seçin ve anında kaydolun."
+        },
+        {
+          "title": "İşlem yapın ve ödülleri alın",
+          "desc": "Hedefleri tamamlayın, ödüller otomatik olarak gelir."
+        }
+      ],
+      "cta": "Hemen Başlayın"
+    },
+    "note": "Kampanya detayları uygulamadaki kampanya sayfalarına tabidir.",
+    "growth": {
+      "tag": "Yeni başlayanlara ve profesyonellere bir sahne",
+      "title": "İlk adımlardan ustalığa, boydan boya yanınızdayız",
+      "subtitle": "İster işlemden yeni adım atıyor olun ister bir atılım arayan deneyimli bir trader, size özel tasarlanmış bir büyüme yolu var",
+      "beginner": {
+        "badge": "Yeni Başlayanlar İçin",
+        "title": "Yeni Başlayan Kalkış Planı",
+        "desc": "Yeni başlayanlar için tasarlandı — adım adım görevler, ilk işlem adımlarınızı güvenle atmanıza yardımcı olur",
+        "points": [
+          {
+            "title": "Düşük baraj, kolay başlangıç",
+            "desc": "Kayıt olma ve ilk işlem gibi basit görevlerle başlayın, her adım net rehberlikle"
+          },
+          {
+            "title": "Öğrenirken ve giderken kazanın",
+            "desc": "Görevleri tamamlarken ödüller kazanın, kör deneme yanılma yerine gerçek deneyim biriktirin"
+          },
+          {
+            "title": "Doğru alışkanlıklar edinin",
+            "desc": "Kademeli görev tasarımı, ilk günden itibaren istikrarlı bir işlem ritmi kurmanıza yardımcı olur"
+          }
+        ]
+      },
+      "advanced": {
+        "badge": "Profesyoneller İçin",
+        "title": "İşlem İlerletme Meydan Okuması",
+        "desc": "Deneyimli traderslar için inşa edildi — tüm potansiyelinizi açığa çıkaran iddialı hedefler",
+        "points": [
+          {
+            "title": "Daha yüksek hedefler, daha büyük ödüller",
+            "desc": "İşlem sıklığı, kâr ve daha fazlası genelinde ileri meydan okumalar — ne kadar güçlüyseniz getirisi o kadar büyük"
+          },
+          {
+            "title": "Durgunluğunuzu aşın",
+            "desc": "Kademeli hedefler sizi keskin tutar, meydan okuma aracılığıyla stratejilerinizi rafine etmenize ve kendinizi aşmanıza olanak tanır"
+          },
+          {
+            "title": "Beceri ve onur kanıtı",
+            "desc": "Meydan okumayı tamamlamak ödüllerden fazlasını getirir — en iyi traderslara ait olan başarıyı ve prestiji getirir"
+          }
+        ]
+      }
+    }
+  },
+  "footer": {
+    "trading": {
+      "title": "İşlem",
+      "links": {
+        "binaryOptions": "İkili Opsiyon İşlemleri",
+        "platform": "İşlem Platformu",
+        "webPlatform": "Web Platformu",
+        "mobileApp": "Mobil Uygulama",
+        "demoTrading": "Demo İşlem",
+        "fraudPrevention": "Dolandırıcılık Önleme",
+        "withdrawalGuide": "Para Çekme Rehberi"
+      }
+    },
+    "markets": {
+      "title": "Piyasalar",
+      "links": {
+        "forex": "Forex",
+        "indices": "Endeksler",
+        "commodities": "Emtia",
+        "crypto": "Kripto",
+        "stocks": "Hisseler",
+        "marketAnalysis": "Piyasa Analizi",
+        "allMarkets": "Tüm Piyasalar"
+      }
+    },
+    "learn": {
+      "title": "Eğitim",
+      "links": {
+        "basics": "İşlem Temelleri",
+        "riskManagement": "Risk Yönetimi",
+        "strategies": "İşlem Stratejileri",
+        "technicalAnalysis": "Teknik Analiz",
+        "psychology": "İşlem Psikolojisi",
+        "glossary": "Finansal Sözlük",
+        "demoTrading": "Demo İşlem"
+      }
+    },
+    "aboutUs": {
+      "title": "Hakkımızda",
+      "links": {
+        "leadership": "Liderlik Ekibi",
+        "whyUs": "Neden Bizi Seçmelisiniz",
+        "security": "Güvenliği Nasıl Sağlıyoruz",
+        "history": "Tarihimiz",
+        "offices": "Ofislerimiz",
+        "contact": "Bize Ulaşın",
+        "help": "Yardım"
+      }
+    },
+    "bottom": {
+      "riskWarning": "İkili opsiyon işlemi önemli riskler içerir ve tüm yatırımcılar için uygun olmayabilir. Yatırdığınız sermayenin tamamını kaybedebilirsiniz.",
+      "terms": "Şartlar ve Politikalar",
+      "privacy": "Gizlilik Politikası",
+      "amlKyc": "Kara Para Aklamayı Önleme (AML) ve Müşteri Kimliği Doğrulama (KYC) Politikası",
+      "cookies": "Çerez Ayarları",
+      "contact": "Bize Ulaşın",
+      "email": "support@jpmtrading.com",
+      "restrictedRegionsLabel": "Kısıtlı Bölgeler: ",
+      "restrictedRegions": "JPMTrading, Afganistan, Arnavutluk, Amerika Birleşik Devletleri, Bahamalar, Barbados, Belarus, Belçika, Botsvana, Burkina Faso, Burundi, Kamboçya, Kanada, Çin, Kıbrıs, Kuzey Kore, Kongo Demokratik Cumhuriyeti, Kongo Cumhuriyeti, Gana, Cebelitarık, İzlanda, Irak, Jamaika, Ürdün, Mali, Moğolistan, Fas, Mozambik, Myanmar, Nikaragua, Pakistan, Panama, Senegal, Sudan, Suriye, Tanzanya, Trinidad ve Tobago, Uganda, Ukrayna, Venezuela, Yemen, Zimbabve, Rusya, Kosova, Güney Sudan, Batı Sahra ve Yunanistan gibi belirli yetki alanlarında ikamet edenlere hizmet sağlamamaktadır."
+    }
+  },
+  "common": {
+    "signUp": "Kayıt Ol",
+    "createAccount": "Hesap Oluştur",
+    "learnMore": "Daha Fazla Bilgi",
+    "viewMore": "Daha Fazla Görüntüle",
+    "readMore": "Daha Fazla Oku",
+    "startTrading": "İşleme Başla",
+    "tryDemo": "Demo İşlemi Deneyin",
+    "sell": "Sat",
+    "buy": "Al",
+    "change": "Değişim",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "search": "Ara",
+    "home": "Ana Sayfa"
+  },
+  "search": {
+    "placeholder": "Sembol veya isme göre arayın, ör. XAUUSD, Gold",
+    "clear": "Temizle",
+    "history": "Son aramalar",
+    "hotTitle": "Popüler İşlemler",
+    "noResults": "Sonuç bulunamadı. Başka bir anahtar kelime deneyin.",
+    "noQuotes": "Kotalar yükleniyor, lütfen bekleyin"
+  },
+  "notFound": {
+    "title": "Sayfa Bulunamadı",
+    "description": "Aradığınız sayfa taşınmış veya silinmiş olabilir.",
+    "back": "Ana sayfaya dön"
+  },
+  "cookie": {
+    "notice": "Gezinme deneyiminizi iyileştirmek ve site trafiğini analiz etmek için çerez kullanıyoruz. Zorunlu çerezler sitenin çalışması için gereklidir; tercihlerinizi dilediğiniz zaman yönetebilirsiniz.",
+    "privacyLink": "Ayrıntılar için Gizlilik Politikası",
+    "acceptAll": "Tümünü kabul et",
+    "rejectAll": "Yalnızca zorunlu",
+    "openSettings": "Çerez ayarları",
+    "modalTitle": "Çerez ayarları",
+    "save": "Tercihleri kaydet",
+    "necessary": "Zorunlu çerezler",
+    "necessaryDesc": "Dil seçimi, güvenlik ve oturum yönetimi gibi temel işlevler için gereklidir. Her zaman etkin.",
+    "analytics": "Analitik çerezler",
+    "analyticsDesc": "Ziyaretçilerin siteyi nasıl kullandığını anlamamıza ve siteyi geliştirmemize yardımcı olur.",
+    "marketing": "Pazarlama çerezleri",
+    "marketingDesc": "Size uygun teklifleri göstermek ve kampanya etkinliğini ölçmek için kullanılır."
+  }
+}

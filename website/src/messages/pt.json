@@ -1,0 +1,1420 @@
+{
+  "nav": {
+    "home": "Início",
+    "trading": "Trading",
+    "markets": "Mercados",
+    "leaderboard": "Ranking",
+    "learn": "Aprenda",
+    "aboutUs": "Sobre Nós",
+    "activity": "Promoções",
+    "login": "Entrar",
+    "demoTrading": "Conta Demo",
+    "openPlatform": "Plataforma Aberta",
+    "tradingDropdown": {
+      "binaryOptions": "Trading de Opções Binárias",
+      "platform": "Plataforma de Trading",
+      "tools": "Ferramentas de Trading"
+    },
+    "marketsDropdown": {
+      "forex": "Forex",
+      "indices": "Índices",
+      "commodities": "Commodities",
+      "crypto": "Cripto",
+      "stocks": "Ações"
+    },
+    "learnDropdown": {
+      "beginners": "Traders Iniciantes",
+      "advanced": "Traders Avançados"
+    },
+    "aboutDropdown": {
+      "aboutUs": "Sobre Nós",
+      "getHelp": "Obter Ajuda"
+    },
+    "qrModal": {
+      "title": "Escaneie para Entrar no Celular",
+      "subtitle": "Plataforma Global de Trading de Ativos Populares"
+    },
+    "search": "Buscar"
+  },
+  "languageSwitcher": {
+    "title": "Selecionar Idioma",
+    "en": "English",
+    "zh-Hans": "简体中文",
+    "zh-Hant": "繁體中文",
+    "vi": "Tiếng Việt",
+    "th": "ไทย",
+    "id": "Bahasa Indonesia",
+    "ms": "Bahasa Melayu",
+    "fil": "Filipino",
+    "ko": "한국어",
+    "es": "Español",
+    "ar": "العربية",
+    "pt": "Português",
+    "tr": "Türkçe",
+    "ru": "Русский",
+    "hi": "हिन्दी",
+    "ja": "日本語",
+    "bn": "বাংলা",
+    "ur": "اردو"
+  },
+  "home": {
+    "hero": {
+      "title": "Opere Instantaneamente, Aproveite as Oportunidades do Mercado Global",
+      "subtitle": "Experimente a simplicidade do trading de opções binárias com retornos competitivos e uma plataforma fácil de usar",
+      "cta": "Cadastrar-se",
+      "demoCta": "Experimentar Conta Demo",
+      "fallingTitle": "Ativos Globais ao Alcance das suas Mãos",
+      "fallingSubtitle": "Mais de 30 ativos de primeira linha, tudo em uma única tela"
+    },
+    "whyChooseUs": {
+      "title": "Por que Escolher a JPM Trading?",
+      "features": [
+        {
+          "title": "Maior Retorno do Setor +92%",
+          "desc": "Taxa de retorno de até 92%, nível líder do setor, maximizando o valor de cada operação"
+        },
+        {
+          "title": "Baixa Barreira de Entrada",
+          "desc": "Comece com apenas $1, inicie sua jornada de lucros sem pressão"
+        },
+        {
+          "title": "Horários de Trading Flexíveis",
+          "desc": "Prazos de expiração a partir de 30 segundos, seleção flexível em até 5 minutos, capturando os movimentos mais voláteis do mercado"
+        },
+        {
+          "title": "Plataforma de Trading Intuitiva",
+          "desc": "Operação minimalista, trading com um clique, iniciantes começam imediatamente"
+        },
+        {
+          "title": "Zero Taxas de Trading",
+          "desc": "Independentemente do ativo ou da frequência, sempre 0% de comissão, todos os lucros são seus"
+        },
+        {
+          "title": "Segurança de Fundos, Conformidade Global",
+          "desc": "Custódia segregada de fundos, rigorosa adesão à regulamentação internacional múltipla, com segurança de nível bancário"
+        },
+        {
+          "title": "Suporte Profissional 24/7",
+          "desc": "Equipe profissional online 24 horas, sempre pronta para responder, trading sem preocupações"
+        },
+        {
+          "title": "Ativos Globais em Alta, em uma Tela",
+          "desc": "Ouro, Bitcoin, Nasdaq e mais os principais ativos globais de relance, oportunidades em uma só tela"
+        },
+        {
+          "title": "Ordens sem Latência, Capture Cada Segundo",
+          "desc": "Motor de execução em milissegundos, ordens executadas sem latência, capturando com precisão os movimentos instantâneos do mercado"
+        }
+      ]
+    },
+    "reviews": {
+      "title": "Avaliações e Comentários dos Usuários",
+      "verified": "Verificado",
+      "items": [
+        {
+          "date": "2025-06-15",
+          "rating": 5,
+          "country": "China",
+          "flag": "🇨🇳",
+          "text": "Uso há três meses. A execução de ordens mais rápida e os prazos de expiração mais flexíveis que já vi. De 30s a 5min funcionam muito bem para operações rápidas durante as pausas. Os saques chegam rápido também.",
+          "author": "T*********"
+        },
+        {
+          "date": "2025-06-02",
+          "rating": 5,
+          "country": "Singapura",
+          "flag": "🇸🇬",
+          "text": "Testei várias plataformas e o retorno da JPM é realmente alto — 92% é verdade. Interface limpa, sem anúncios confusos. Operação fluida e amigável para iniciantes.",
+          "author": "L******"
+        },
+        {
+          "date": "2025-05-21",
+          "rating": 5,
+          "country": "Japão",
+          "flag": "🇯🇵",
+          "text": "Velocidade de execução rápida, gráficos claros. Operei ouro e BTC aqui por 3 meses, sem problemas de saque. O suporte responde em minutos.",
+          "author": "Y****"
+        },
+        {
+          "date": "2025-05-08",
+          "rating": 4,
+          "country": "Brasil",
+          "flag": "🇧🇷",
+          "text": "Comecei com $1, sem pressão. Obtive um pequeno lucro em três semanas. Só gostaria que houvesse mais pares de moedas exóticas, mas no geral estou bastante satisfeito. Ótimo para praticar.",
+          "author": "M******"
+        },
+        {
+          "date": "2025-04-27",
+          "rating": 5,
+          "country": "Rússia",
+          "flag": "🇷🇺",
+          "text": "A plataforma roda estável mesmo em alta volatilidade. Adoro que não há taxas — o que você ganha é o que fica. O saque caiu no meu cartão em 2 horas. Muito tranquilo.",
+          "author": "A*****"
+        },
+        {
+          "date": "2025-04-15",
+          "rating": 5,
+          "country": "EUA",
+          "flag": "🇺🇸",
+          "text": "Dois anos operando opções. A interface da JPM é uma das mais limpas que já usei. Ordens sem latência e sem slippage. A conta demo me ajudou a testar estratégias antes de ir para o real.",
+          "author": "J****"
+        },
+        {
+          "date": "2025-04-03",
+          "rating": 5,
+          "country": "Emirados Árabes Unidos",
+          "flag": "🇦🇪",
+          "text": "Comecei com uma demo por uma semana e depois mudei para a real. Os lucros chegam rápido, o suporte está disponível 24 horas. Muito amigável para quem está começando.",
+          "author": "K***"
+        },
+        {
+          "date": "2025-03-22",
+          "rating": 5,
+          "country": "Vietnã",
+          "flag": "🇻🇳",
+          "text": "Interface de trading limpa, fluxo de ordens claro. Adoro o aspecto sem taxas — todos os lucros ficam comigo. O primeiro saque chegou em 3 dias. Plataforma confiável.",
+          "author": "N******"
+        },
+        {
+          "date": "2025-03-10",
+          "rating": 5,
+          "country": "Coreia do Sul",
+          "flag": "🇰🇷",
+          "text": "Zero taxas é incrível. Comecei com $1 e construí lentamente até algumas centenas. Tem aplicativo móvel também, então posso operar no trajeto. Recomendei aos amigos.",
+          "author": "P***"
+        },
+        {
+          "date": "2025-02-26",
+          "rating": 4,
+          "country": "Indonésia",
+          "flag": "🇮🇩",
+          "text": "Dá para começar a operar com apenas $5. Quando você acerta a direção, os retornos realmente são de 90%+. Bastante satisfeito, embora o carregamento ocasionalmente seja lento com sinal fraco. Espero que melhore.",
+          "author": "S******"
+        },
+        {
+          "date": "2025-02-14",
+          "rating": 5,
+          "country": "Filipinas",
+          "flag": "🇵🇭",
+          "text": "Fácil de usar tanto para iniciantes quanto para profissionais. Gráficos fáceis de ler, execução de ordens rápida. Comparado a outras plataformas que já testei, a taxa de retorno é claramente maior.",
+          "author": "R****"
+        },
+        {
+          "date": "2025-02-01",
+          "rating": 5,
+          "country": "Tailândia",
+          "flag": "🇹🇭",
+          "text": "Plataforma limpa, sem anúncios que distraem. Lucrativa de verdade, os saques chegam em horas. Cobre muitos tipos de ativos — ouro, bitcoin, forex, tudo disponível.",
+          "author": "C***"
+        },
+        {
+          "date": "2025-01-20",
+          "rating": 5,
+          "country": "Espanha",
+          "flag": "🇪🇸",
+          "text": "Pesquisei por muito tempo uma plataforma confiável de opções binárias. A JPM entrega: execução rápida, transparente, bom suporte. Retorno de 92% é top de linha no setor.",
+          "author": "D******"
+        },
+        {
+          "date": "2025-01-08",
+          "rating": 5,
+          "country": "Malásia",
+          "flag": "🇲🇾",
+          "text": "Testei muitas plataformas, esta é a mais sólida. Zero comissão, altos retornos, taxas mínimas de depósito/saque. Ótima para iniciantes que querem aprender. A demo é excelente.",
+          "author": "G***"
+        },
+        {
+          "date": "2024-12-25",
+          "rating": 4,
+          "country": "Reino Unido",
+          "flag": "🇬🇧",
+          "text": "Plataforma sólida no geral. Execução rápida, boa cobertura de ativos. Gostaria de ver mais índices adicionados no futuro. Saque processado em 24h, sem problemas até agora.",
+          "author": "E****"
+        },
+        {
+          "date": "2024-12-11",
+          "rating": 5,
+          "country": "Índia",
+          "flag": "🇮🇳",
+          "text": "Comecei com $1, agora opero $500 por posição. O centro de aprendizado é realmente útil para iniciantes. O primeiro saque chegou em 3 horas. O serviço é impecável.",
+          "author": "H***"
+        }
+      ]
+    },
+    "forPros": {
+      "title": "Para Traders Profissionais",
+      "subtitle": "Uma experiência de trading de alto desempenho construída para investidores avançados",
+      "features": [
+        {
+          "title": "Altas Taxas de Retorno",
+          "desc": "Até 90%+ de retorno em operações bem-sucedidas",
+          "detail": "Retornos líderes do setor com liquidação automática no vencimento e crédito em tempo real, para que cada previsão precisa seja ricamente recompensada."
+        },
+        {
+          "title": "Prazos de Expiração Flexíveis",
+          "desc": "Personalize seus ciclos de trading",
+          "detail": "Múltiplos prazos de 30 segundos a várias horas, adaptando-se facilmente ao scalping, ao swing e a estratégias de longo prazo."
+        },
+        {
+          "title": "Suporte 24/7",
+          "desc": "Gerentes de conta dedicados",
+          "detail": "Gerentes de conta sêniores em atendimento 1-a-1 com resposta rápida pelo canal VIP, oferecendo estratégias personalizadas e insights de mercado."
+        },
+        {
+          "title": "Trading Demo Gratuito",
+          "desc": "Receba $50.000 em fundos demo",
+          "detail": "Comece com $50.000 em fundos demo gratuitos — pratique o fluxo completo de trading e refine estratégias sem riscos antes de ir para o real."
+        }
+      ]
+    },
+    "ourMarkets": {
+      "title": "Nossos Mercados",
+      "browseAll": "Ver Todos os Mercados",
+      "categories": {
+        "all": "Todos",
+        "forex": "Forex",
+        "indices": "Índices",
+        "commodities": "Commodities",
+        "crypto": "Cripto",
+        "stocks": "Ações"
+      },
+      "sort": {
+        "mostTraded": "Mais Operados",
+        "topGainers": "Maiores Altas",
+        "topLosers": "Maiores Baixas",
+        "mostVolatile": "Mais Voláteis"
+      },
+      "viewMore": "Ver todos os ativos"
+    },
+    "forBeginners": {
+      "title": "Para Traders Iniciantes",
+      "subtitle": "Uma experiência de integração personalizada, projetada para investidores de primeira viagem",
+      "features": [
+        {
+          "title": "Conta Demo Intuitiva",
+          "desc": "Pratique sem nenhum risco",
+          "detail": "Dados de mercado em tempo real e fundos virtuais em um ambiente totalmente simulado para praticar estratégias sem estresse."
+        },
+        {
+          "title": "Educação Completa",
+          "desc": "De iniciante a especialista",
+          "detail": "Cursos em vídeo, tutoriais ilustrados e análises de mercado que guiam você passo a passo para dominar as opções binárias."
+        },
+        {
+          "title": "Suporte Dedicado 24/7",
+          "desc": "Respostas sempre que você precisar",
+          "detail": "Equipe de suporte multilíngue online 24 horas com orientação especializada 1-a-1, para que nenhuma dúvida fique sem resposta."
+        },
+        {
+          "title": "Valores de Investimento Flexíveis",
+          "desc": "Comece com apenas $1",
+          "detail": "Baixa barreira de entrada nos mercados globais com múltiplas faixas, para que cada investidor encontre seu ritmo ideal."
+        }
+      ],
+      "cta": "Cadastrar-se",
+      "ctaTitle": "Pronto para começar sua jornada de trading?",
+      "ctaSubtitle": "Cadastre-se grátis — $50.000 em fundos demo e trading real a partir de apenas $1, a qualquer hora e em qualquer lugar",
+      "ctaNote": "Fundos demo gratuitos no cadastro, sem necessidade de cartão de crédito"
+    },
+    "globalTraders": {
+      "badge": "Comunidade Global de Traders · Online Agora",
+      "title": "Invista Globalmente com 3.000.000 de Traders no Mundo Todo",
+      "subtitle": "Presente em mais de 180 países e regiões, compartilhando insights de mercado, estratégias de trading e momentos de lucro. Cada trader é seu companheiro na jornada de investimento.",
+      "cta": "Participe Agora",
+      "stats": [
+        {
+          "value": "3M+",
+          "label": "Traders Ativos"
+        },
+        {
+          "value": "180+",
+          "label": "Países"
+        },
+        {
+          "value": "$50B+",
+          "label": "Volume Total"
+        }
+      ],
+      "traders": [
+        {
+          "name": "Alex Chen",
+          "country": "Singapura",
+          "flag": "🇸🇬",
+          "pnl": "+92%"
+        },
+        {
+          "name": "Maria Silva",
+          "country": "Brasil",
+          "flag": "🇧🇷",
+          "pnl": "+87%"
+        },
+        {
+          "name": "Yuki Tanaka",
+          "country": "Japão",
+          "flag": "🇯🇵",
+          "pnl": "+91%"
+        },
+        {
+          "name": "Mohammed Ali",
+          "country": "EAU",
+          "flag": "🇦🇪",
+          "pnl": "+85%"
+        },
+        {
+          "name": "Olga Petrov",
+          "country": "Rússia",
+          "flag": "🇷🇺",
+          "pnl": "+89%"
+        },
+        {
+          "name": "Sarah Johnson",
+          "country": "EUA",
+          "flag": "🇺🇸",
+          "pnl": "+90%"
+        }
+      ]
+    },
+    "threeSteps": {
+      "title": "Comece a Operar em 3 Passos",
+      "subtitle": "Abertura de conta rápida — faça sua primeira operação em 30 segundos",
+      "steps": [
+        {
+          "title": "Cadastre sua Conta",
+          "subtitle": "Registro em 30 segundos",
+          "desc": "Preencha seus dados, verifique seu e-mail para ativar a conta — totalmente online e sem espera."
+        },
+        {
+          "title": "Deposite",
+          "subtitle": "Comece com apenas $1",
+          "desc": "Suporta cartões bancários, carteiras digitais, cripto e mais. Zero taxas com crédito instantâneo."
+        },
+        {
+          "title": "Comece a Operar",
+          "subtitle": "Mais de 300 ativos globais populares para escolher",
+          "desc": "Escolha seu ativo e a direção, envie a ordem com um clique. Liquidação automática no vencimento com retorno em tempo real."
+        }
+      ]
+    }
+  },
+  "trading": {
+    "hero": {
+      "title": "Opere Opções Binárias em Centenas de Mercados pela Nossa Plataforma Premiada",
+      "cta": "Criar Conta",
+      "demoCta": "Experimentar Conta Demo"
+    },
+    "whyTrade": {
+      "title": "Por que Operar Opções Binárias com a JPM Trading?",
+      "subtitle": "Seis vantagens essenciais que protegem cada uma das suas operações",
+      "features": [
+        {
+          "title": "Simples e Transparente",
+          "desc": "Basta prever alta ou baixa",
+          "detail": "Sem indicadores complexos — um clique para compra ou venda, com visibilidade clara de lucros e perdas que traz o trading de volta à sua essência."
+        },
+        {
+          "title": "Plataforma Fácil de Usar",
+          "desc": "Trading com um clique",
+          "detail": "Interface intuitiva e experiência fluida, amigável para iniciantes, com todos os recursos e sem necessidade de download — pronta para uso imediato."
+        },
+        {
+          "title": "Suporte Profissional",
+          "desc": "Assistência especializada 24/7",
+          "detail": "Equipe sênior de analistas online 24 horas, respondendo a análises de mercado e dúvidas de estratégia, acompanhando você em cada etapa."
+        },
+        {
+          "title": "Depósitos e Saques Rápidos",
+          "desc": "Vários métodos de pagamento",
+          "detail": "Cartões bancários, carteiras digitais, cripto e mais — zero taxas com crédito instantâneo, para que seus fundos fiquem sempre flexíveis."
+        },
+        {
+          "title": "Execução Rápida",
+          "desc": "Execução de operações em milissegundos",
+          "detail": "Velocidade de ordens líder do setor com sincronização de preços em tempo real, sem slippage ou latência — cada decisão é executada com precisão."
+        },
+        {
+          "title": "Volume Bilionário",
+          "desc": "Bilhões negociados por clientes",
+          "detail": "Confiada por milhões de traders no mundo todo, com liquidez profunda que garante execuções estáveis — uma escala que comprova nossa força."
+        }
+      ]
+    },
+    "platforms": {
+      "title": "Opere em Diversas Plataformas, do Seu Jeito",
+      "web": {
+        "title": "Plataforma Web",
+        "desc": "Opere diretamente no navegador, sem downloads",
+        "link": "Saiba Mais",
+        "comingSoon": "Em Breve"
+      },
+      "mobile": {
+        "title": "Aplicativo Móvel",
+        "desc": "Opere a qualquer hora, em qualquer lugar",
+        "link": "Saiba Mais"
+      }
+    },
+    "benefits": {
+      "title": "Vantagens de Abrir uma Conta JPMTrading",
+      "subtitle": "Tudo o que o aplicativo JPMTrading entrega — fundos demo, altos retornos, campanhas e mais, protegendo seu trading",
+      "features": [
+        {
+          "title": "Trading Demo Gratuito",
+          "desc": "Receba $50.000 em fundos demo gratuitos — explore a plataforma e teste estratégias sem nenhum risco"
+        },
+        {
+          "title": "Retorno de até 92%",
+          "desc": "Taxas de retorno líderes do setor — uma previsão correta gera retornos substanciais"
+        },
+        {
+          "title": "Campanhas e Missões Acompanhadas",
+          "desc": "Cinco campanhas de iniciante a avançado, mais prêmios semanais do ranking, recompensas o tempo todo"
+        },
+        {
+          "title": "Saques Rápidos",
+          "desc": "Vários métodos de pagamento, em até 2 horas, zero taxas de saque"
+        },
+        {
+          "title": "Atendimento 24/7",
+          "desc": "Equipe profissional online 24 horas, suporte em 11 idiomas"
+        },
+        {
+          "title": "Insights e Análises de Mercado",
+          "desc": "Cotações em tempo real, gráficos profissionais e relatórios detalhados para decisões mais inteligentes"
+        }
+      ],
+      "stats": [
+        {
+          "value": "92%",
+          "label": "Retorno Máximo"
+        },
+        {
+          "value": "$50,000",
+          "label": "Fundos Demo Gratuitos"
+        },
+        {
+          "value": "2h",
+          "label": "Saque Mais Rápido"
+        },
+        {
+          "value": "11+",
+          "label": "Idiomas"
+        }
+      ]
+    },
+    "readMore": {
+      "title": "Leia Mais Antes de Operar",
+      "items": [
+        {
+          "title": "Guia de Opções Binárias para Iniciantes",
+          "desc": "Entenda os conceitos básicos, a mecânica e o processo de trading de opções binárias",
+          "articleId": "basics-1",
+          "category": "basics",
+          "link": "Ler o Guia"
+        },
+        {
+          "title": "Call ou Put: Como Escolher a Direção",
+          "desc": "Domine os métodos essenciais para julgar a direção do mercado",
+          "articleId": "basics-2",
+          "category": "basics",
+          "link": "Ler o Guia"
+        },
+        {
+          "title": "5 Estratégias Comuns de Opções Binárias",
+          "desc": "De seguir tendências a estratégias de reversão, encontre o método ideal para você",
+          "articleId": "strategies-1",
+          "category": "strategies",
+          "link": "Ler o Guia"
+        }
+      ]
+    },
+    "demo": {
+      "badge": "Conta Demo Gratuita",
+      "title": "Receba $50.000 em Fundos Demo Gratuitos",
+      "subtitle": "Cada nova conta vem com $50.000 em fundos virtuais por conta da casa — pratique com dados de mercado reais sem riscos e entre no mercado real quando estiver pronto.",
+      "features": [
+        {
+          "title": "Começo sem custo",
+          "desc": "Sem necessidade de depósito — $50.000 em fundos virtuais são creditados no momento do cadastro."
+        },
+        {
+          "title": "Dados de mercado em tempo real",
+          "desc": "As cotações demo são totalmente sincronizadas com o mercado real, para que cada prática pareça trading ao vivo."
+        },
+        {
+          "title": "Testes e erros sem riscos",
+          "desc": "Refine suas estratégias quantas vezes quiser sem perder um centavo, e encontre o ritmo ideal para você."
+        },
+        {
+          "title": "Migração para conta real com um toque",
+          "desc": "Leve sua estratégia comprovada direto para uma conta real quando estiver pronto — uma transição sem interrupções."
+        }
+      ],
+      "balanceLabel": "Fundos Demo",
+      "pnlLabel": "L/P da Semana",
+      "cta": "Resgatar Seus Fundos Demo"
+    },
+    "realAccount": {
+      "title": "Contas Reais Vêm com Recompensas Reais",
+      "subtitle": "Titulares de contas reais podem participar de um leque completo de campanhas exclusivas e missões acompanhadas — ganhe recompensas enquanto opera.",
+      "items": [
+        {
+          "title": "Ofertas de Boas-vindas de Depósito",
+          "desc": "Bônus exclusivos no primeiro depósito com múltiplos canais de pagamento, zero taxas e crédito instantâneo."
+        },
+        {
+          "title": "Missões Acompanhadas para Iniciantes",
+          "desc": "Missões guiadas do primeiro depósito à primeira operação e além — desbloqueie recompensas passo a passo."
+        },
+        {
+          "title": "Desafio Semanal do Ranking",
+          "desc": "Suba no ranking semanal de trading para ganhar prêmios em dinheiro e competir com traders do mundo todo."
+        },
+        {
+          "title": "Suporte Acompanhado Dedicado",
+          "desc": "Suporte 24/7 e uma equipe de analistas ao seu lado, com insights de mercado e dicas de estratégia sob demanda."
+        }
+      ],
+      "cta": "Criar uma Conta Real"
+    }
+  },
+  "markets": {
+    "hero": {
+      "title": "Acesse Centenas de Mercados Globais",
+      "cta": "Criar Conta",
+      "demoCta": "Experimentar Conta Demo"
+    },
+    "categories": {
+      "title": "Mercados de Opções Binárias",
+      "items": [
+        {
+          "title": "Forex",
+          "desc": "Opere os principais pares de moedas",
+          "link": "Ver Forex"
+        },
+        {
+          "title": "Índices",
+          "desc": "Índices globais de ações",
+          "link": "Ver Índices"
+        },
+        {
+          "title": "Commodities",
+          "desc": "Ouro, petróleo e mais",
+          "link": "Ver Commodities"
+        },
+        {
+          "title": "Ações",
+          "desc": "Ações individuais populares",
+          "link": "Ver Ações"
+        },
+        {
+          "title": "Cripto",
+          "desc": "BTC, ETH e mais",
+          "link": "Ver Cripto"
+        },
+        {
+          "title": "Títulos e Taxas",
+          "desc": "Mercados de renda fixa",
+          "link": "Ver Títulos"
+        }
+      ]
+    },
+    "category": {
+      "forex": {
+        "title": "Trading de Forex",
+        "subtitle": "Opere os principais pares de moedas globais com spreads apertados, liquidez profunda e acesso 24/5",
+        "count": "30 pares de moedas"
+      },
+      "indices": {
+        "title": "Trading de Índices",
+        "subtitle": "Cubra os principais índices globais de ações — tendências macroeconômicas amplas em uma única cesta",
+        "count": "30 índices"
+      },
+      "commodities": {
+        "title": "Trading de Commodities",
+        "subtitle": "Ouro, petróleo, gás natural e outros ativos reais — proteção contra a inflação",
+        "count": "30 ativos"
+      },
+      "crypto": {
+        "title": "Trading de Cripto",
+        "subtitle": "BTC, ETH e outros grandes ativos digitais — trading global 24/7",
+        "count": "30 moedas"
+      },
+      "stocks": {
+        "title": "Trading de Ações",
+        "subtitle": "Gigantes de tecnologia dos EUA e blue chips globais — capture os dividendos do crescimento corporativo",
+        "count": "30 ações"
+      },
+      "stats": {
+        "instruments": "Ativos",
+        "change24h": "Variação 24h",
+        "tradeNow": "Operar Agora"
+      }
+    },
+    "allMarkets": {
+      "title": "Todos os Mercados",
+      "search": "Buscar mercados...",
+      "sell": "Vender",
+      "buy": "Comprar",
+      "change": "Variação"
+    },
+    "explore": {
+      "title": "Explore o Trading de Opções Binárias",
+      "items": [
+        {
+          "title": "O que são Opções Binárias?",
+          "link": "Aprenda o Básico de Trading"
+        },
+        {
+          "title": "Quais Mercados Você Pode Operar?",
+          "link": "Saiba Mais Sobre Cada Mercado"
+        }
+      ]
+    },
+    "leaderboard": {
+      "preview": {
+        "title": "Ranking Semanal de Trading",
+        "participants": "Participantes",
+        "viewAll": "Ver Ranking Completo"
+      },
+      "page": {
+        "title": "Ranking Semanal de Trading",
+        "subtitle": "Uma arena semanal de trading global real — mostre sua habilidade, ganhe prêmios em dinheiro e construa seu próprio hall da fama.",
+        "cta": "Criar Conta",
+        "demoCta": "Experimentar Conta Demo",
+        "prize": "Prêmio em Dinheiro",
+        "participants": "Participantes",
+        "weekRange": "Período"
+      },
+      "tabs": {
+        "winRate": "Taxa de Acerto",
+        "profit": "Lucro",
+        "amount": "Volume"
+      },
+      "table": {
+        "user": "Usuário",
+        "trades": "Operações",
+        "winRate": "Taxa de Acerto",
+        "profit": "Lucro",
+        "amount": "Volume"
+      },
+      "empty": "Ainda sem dados de ranking",
+      "deposit": {
+        "title": "Destaques de Depósitos",
+        "subtitle": "Atualizações ao vivo de usuários reais",
+        "deposited": "depositou",
+        "unlocked": "recompensa desbloqueada"
+      },
+      "disclaimer": {
+        "title": "Aviso Legal e Conformidade",
+        "data": "Aviso sobre dados: todos os dados de trading deste ranking são baseados nos registros do sistema da plataforma e refletem apenas a atividade de trading dos usuários e resultados periódicos. Não constituem conselho de investimento nem garantia de renda.",
+        "antiCheat": "Antifraude: a plataforma proíbe estritamente qualquer forma de manipulação de operações, incluindo operações de alta frequência com posições mínimas, hedge interno entre múltiplas contas, arbitragem com fundos bônus e scripts/EAs automatizados. Infratores podem ser desqualificados, ter recompensas negadas e contas congeladas com ganhos históricos retidos.",
+        "interpretation": "A plataforma reserva o direito final de interpretar as regras do ranking e a distribuição de recompensas em caso de força maior ou anomalias do sistema."
+      },
+      "heroTag": "Arena Global de Trading Real · Toda Semana",
+      "glory": {
+        "title": "Por que entrar no palco semanal",
+        "subtitle": "Cada operação é mais que lucro ou perda — é o seu palco para mostrar ao mundo do que você é capaz",
+        "items": [
+          {
+            "title": "Compita globalmente",
+            "desc": "Opere ao lado de traders reais de todo o mundo e coloque sua estratégia à prova no verdadeiro mercado global"
+          },
+          {
+            "title": "Seu hall da fama",
+            "desc": "Entre no ranking e seja destaque em toda a plataforma como um trader estrela sob os holofotes"
+          },
+          {
+            "title": "Recompensas semanais em dinheiro",
+            "desc": "O ranking reinicia toda semana com um prêmio de $3.000 em dinheiro — habilidade e lucro valem recompensas"
+          },
+          {
+            "title": "Prova de evolução",
+            "desc": "Taxa de acerto, lucro e volume são acompanhados semanalmente, para que cada passo da sua evolução deixe sua marca"
+          }
+        ]
+      },
+      "steps": {
+        "title": "Três passos para o ranking",
+        "subtitle": "Toda semana é um novo começo — qualquer um pode chegar ao topo",
+        "items": [
+          {
+            "title": "Crie uma conta real",
+            "desc": "Cadastre-se e deposite para garantir sua vaga no ranking desta semana"
+          },
+          {
+            "title": "Opere e brilhe",
+            "desc": "Execute sua estratégia em mercados reais — taxa de acerto, lucro e volume ficam todos registrados"
+          },
+          {
+            "title": "Suba e seja recompensado",
+            "desc": "O ranking semanal é divulgado — os melhores traders dividem o prêmio em dinheiro e os holofotes"
+          }
+        ]
+      },
+      "finalCta": {
+        "title": "O ranking desta semana espera por você",
+        "subtitle": "Que tal fazer com que o próximo nome que os traders lembrem seja o seu?",
+        "button": "Cadastre-se e Compita"
+      }
+    },
+    "instrument": {
+      "chart": {
+        "title": "Gráfico de Preços",
+        "ranges": {
+          "week": "1S",
+          "month": "1M",
+          "quarter": "3M",
+          "year": "1A"
+        },
+        "periodChange": "variação do período",
+        "loading": "Carregando…"
+      },
+      "stats": {
+        "high": "Máxima 24h",
+        "low": "Mínima 24h",
+        "open": "Abertura",
+        "volume": "Volume"
+      },
+      "overview": {
+        "title": "Visão Geral do Ativo"
+      },
+      "faq": {
+        "title": "Perguntas Frequentes"
+      },
+      "company": {
+        "title": "Informações da Empresa",
+        "name": "Nome da Empresa",
+        "ceo": "CEO",
+        "isin": "Código ISIN",
+        "market": "Mercado",
+        "country": "País",
+        "listingDate": "Data de Listagem",
+        "issuePrice": "Preço de IPO",
+        "foundedYear": "Fundação",
+        "fiscalYearEnd": "Fim do Ano Fiscal",
+        "employees": "Funcionários",
+        "website": "Site"
+      },
+      "tradingHours": {
+        "title": "Horário de Trading",
+        "note": "Os horários de trading estão sujeitos ao calendário de feriados da plataforma.",
+        "allDay": "o dia todo",
+        "closedAllDay": "Fechado o dia todo",
+        "nextDay": "dia seguinte"
+      },
+      "cta": {
+        "trade": "Começar a Operar",
+        "demo": "Experimentar Conta Demo",
+        "note": "Crie uma conta para operar este ativo"
+      },
+      "ctaSection": {
+        "title": "Pronto para Operar?",
+        "desc": "Opere este ativo a qualquer momento com cotações em tempo real na JPM Trading."
+      },
+      "notFound": {
+        "title": "Ativo Não Encontrado",
+        "desc": "Este ativo pode ter sido removido ou não está disponível no momento.",
+        "back": "Voltar aos Mercados"
+      },
+      "meta": {
+        "title": "Detalhes do Ativo"
+      },
+      "coin": {
+        "title": "Informações da Moeda",
+        "marketCapRank": "Ranking de Valor de Mercado",
+        "marketCap": "Valor de Mercado",
+        "fullyDiluted": "Valor de Mercado Totalmente Diluído",
+        "circulating": "Oferta em Circulação",
+        "maxSupply": "Oferta Máxima",
+        "totalSupply": "Oferta Total",
+        "issueDate": "Data de Lançamento",
+        "ath": "Máxima Histórica",
+        "atl": "Mínima Histórica"
+      }
+    }
+  },
+  "learn": {
+    "title": "Centro de Educação em Trading",
+    "metaDescription": "Centro de educação para traders da JPM Trading: artigos sobre fundamentos de opções binárias, estratégias de trading e gestão de risco para evoluir suas habilidades de forma sistemática.",
+    "backToList": "Voltar aos Artigos",
+    "search": "Buscar artigos educacionais...",
+    "categories": {
+      "all": "📚 Todos",
+      "basics": "📊 Básico de Opções Binárias",
+      "strategies": "📈 Estratégias de Trading",
+      "risk": "🛡️ Gestão de Risco",
+      "technical": "📉 Análise Técnica",
+      "fundamental": "📰 Análise Fundamentalista",
+      "psychology": "🧠 Psicologia do Trading",
+      "platform": "💻 Guia da Plataforma",
+      "legal": "⚖️ Legal e Regulamentação",
+      "payments": "💰 Depósitos e Saques"
+    },
+    "articles": [
+      {
+        "id": "basics-1",
+        "category": "basics",
+        "title": "Guia de Opções Binárias para Iniciantes",
+        "desc": "Aprenda os conceitos básicos, a mecânica e o processo de trading de opções binárias",
+        "content": "O trading de opções binárias oferece uma forma direta de participar dos mercados financeiros com risco e retorno predeterminados. Diferente do trading tradicional, você não precisa possuir o ativo subjacente — em vez disso, basta prever se o preço subirá ou cairá dentro de um período especificado. Isso torna as opções binárias acessíveis a traders que desejam exposição de risco definida sem as complexidades de contas margem ou alavancagem.\n\nA mecânica básica envolve selecionar um ativo, escolher um prazo de expiração e decidir se o preço subirá (Call) ou cairá (Put). Se sua previsão estiver correta no vencimento, você recebe um retorno fixo que geralmente varia de 70% a 92% do seu investimento. Se estiver incorreta, você perde o valor apostado. Essa natureza de ganhar ou perder significa que a gestão de risco é essencial desde o início da sua jornada de trading.\n\nPara começar, você precisa escolher uma corretora regulamentada, concluir o registro da conta e se familiarizar com a plataforma de trading. A maioria das plataformas oferece contas demo onde você pode praticar com fundos virtuais antes de arriscar dinheiro real. Comece com investimentos pequenos e foque em aprender os padrões de mercado e o comportamento dos preços antes de aumentar sua atividade de trading.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "basics-2",
+        "category": "basics",
+        "title": "Call vs Put: Como Escolher sua Direção",
+        "desc": "Domine os métodos essenciais para determinar a direção do mercado",
+        "content": "Escolher entre opções Call e Put é a decisão fundamental que todo trader de opções binárias deve tomar. Uma opção Call vence quando o preço termina acima do nível de exercício no vencimento, enquanto uma opção Put vence quando o preço cai abaixo dele. Entender como analisar a direção do mercado é o que separa traders lucrativos dos que enfrentam dificuldades.\n\nA análise técnica oferece várias ferramentas para determinar a direção. Linhas de tendência ajudam a identificar a direção geral do mercado, enquanto níveis de suporte e resistência indicam onde os preços podem quicar ou romper. Padrões de candlestick como doji, martelo e candles de engolfo sinalizam possíveis reversões ou continuações. Combinar múltiplos indicadores aumenta sua confiança na direção escolhida.\n\nFatores fundamentais também desempenham um papel crucial. Divulgações de notícias econômicas, anúncios de bancos centrais e eventos geopolíticos podem causar movimentos súbitos no mercado. Antes de entrar em uma operação, verifique o calendário econômico e entenda o impacto potencial dos próximos eventos. A chave é desenvolver um método consistente de análise de direção e segui-lo, em vez de tomar decisões emocionais baseadas em flutuações de curto prazo.",
+        "readTime": "6 min"
+      },
+      {
+        "id": "strategies-1",
+        "category": "strategies",
+        "title": "5 Estratégias Comuns de Trading de Opções Binárias",
+        "desc": "De seguir tendências a estratégias de reversão, encontre o método ideal para você",
+        "content": "O sucesso no trading de opções binárias depende de ter uma estratégia clara. A estratégia de Seguir a Tendência é uma das mais populares, na qual os traders identificam e seguem a direção predominante do mercado. Quando um ativo consistentemente faz máximas mais altas e mínimas mais altas, os traders buscam oportunidades de Call. O oposto vale para operações de Put durante tendências de baixa. Essa estratégia funciona melhor durante movimentos de mercado fortes e sustentados.\n\nA estratégia de Reversão envolve identificar pontos onde o mercado provavelmente mudará de direção. Os traders buscam condições de sobrecompra ou sobrevenda usando indicadores como RSI ou Estocástico. Quando esses indicadores atingem níveis extremos, uma reversão se torna mais provável. Os níveis de suporte e resistência também oferecem pontos de reversão de alta probabilidade onde o preço historicamente tende a quicar.\n\nA estratégia de Trading de Notícias capitaliza a volatilidade do mercado em torno de anúncios econômicos. Os traders abrem posições pouco antes das principais divulgações, antecipando o movimento direcional que normalmente se segue. A estratégia de Range funciona melhor em mercados laterais, onde os preços oscilam entre níveis estabelecidos de suporte e resistência. Por fim, a estratégia de Scalping envolve fazer múltiplas operações rápidas ao longo do dia, capturando pequenos movimentos de preço com prazos de expiração curtos. Cada estratégia tem seu próprio perfil de risco e exige prática para ser dominada.",
+        "readTime": "7 min"
+      },
+      {
+        "id": "strategies-2",
+        "category": "strategies",
+        "title": "Como Criar um Plano de Trading",
+        "desc": "Um guia completo para desenvolver estratégias de trading de forma sistemática",
+        "content": "Um plano de trading é seu roteiro para a lucratividade consistente. Ele documenta seus objetivos, tolerância a risco, horários de trading e as estratégias que você empregará. Sem um plano por escrito, os traders tendem a tomar decisões impulsivas baseadas em emoções em vez de análise. Seu plano deve especificar quais ativos você operará, quando os operará e quanto arriscará por transação.\n\nComece definindo seus objetivos financeiros de forma realista. Você busca gerar renda extra ou construir patrimônio de longo prazo? Qual é sua meta de lucro mensal e qual é o drawdown máximo aceitável? Esses parâmetros moldam todas as outras decisões do seu plano. As regras de gestão de risco devem especificar o risco máximo por operação (normalmente 1-5% da sua conta) e limites de perda diária.\n\nSeu plano deve incluir critérios claros de entrada e saída. Especifique quais indicadores ou padrões de preço acionam uma operação e defina as condições que a encerram. Inclua regras para quando NÃO operar — como durante períodos de baixa liquidez ou quando há notícias econômicas pendentes. Revise e atualize seu plano regularmente à medida que ganha experiência e as condições de mercado evoluem.",
+        "readTime": "6 min"
+      },
+      {
+        "id": "risk-1",
+        "category": "risk",
+        "title": "Gestão de Capital: Proteja seu Capital de Trading",
+        "desc": "Aprenda os princípios essenciais de dimensionamento de posições e alocação de capital",
+        "content": "A gestão de capital é a base de um trading sustentável. Sem a proteção adequada do capital, até a melhor estratégia acabará falhando devido às inevitáveis sequências de perdas. A regra principal é nunca arriscar mais do que você pode perder. Isso significa que seu capital de trading deve ser dinheiro separado especificamente para operar, e não fundos necessários para despesas diárias ou reservas de emergência.\n\nO dimensionamento de posições determina quanto arriscar em cada operação individual. Traders profissionais normalmente arriscam entre 1% e 5% da conta em qualquer posição única. Isso garante que mesmo uma série de perdas não esgotará sua conta de forma significativa. Por exemplo, arriscar 2% por operação significa que você precisaria perder 50 operações consecutivas para reduzir sua conta pela metade — um cenário improvável com uma estratégia sólida.\n\nA alocação de capital envolve distribuir seu capital de trading entre diferentes ativos ou estratégias para reduzir a exposição geral ao risco. Evite concentrar todos os seus fundos em um único ativo ou tipo de operação. A diversificação ajuda a suavizar sua curva de capital e reduz a pressão psicológica das operações individuais. Além disso, mantenha um fundo de reserva na sua conta que você nunca opera — isso proporciona estabilidade psicológica durante períodos de drawdown.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "risk-2",
+        "category": "risk",
+        "title": "Como Definir Stop Loss e Take Profit",
+        "desc": "Gerencie com eficácia o risco e o retorno de cada operação",
+        "content": "Embora as opções binárias não usem ordens tradicionais de stop loss, já que seu risco é limitado ao valor apostado, implementar stops mentais ou da plataforma é crucial para um trading disciplinado. Um stop loss é um nível de preço predeterminado no qual você aceita que sua tese de operação estava errada e encerra a posição. Isso evita o erro comum de segurar posições perdedoras na esperança de uma reversão.\n\nOs níveis de take profit devem ser definidos com base em expectativas realistas de mercado, e não em desejo. Analise as oscilações recentes de preço e identifique zonas-alvo lógicas onde o preço provavelmente encontrará resistência ou suporte. Definir metas agressivas demais frequentemente gera frustração quando os preços revertem pouco antes de atingir seu objetivo. Considere a volatilidade típica do ativo e escolha prazos de expiração alinhados com suas metas de lucro.\n\nA relação risco-retorno guia essas decisões. Mesmo nas opções binárias, onde os retornos são fixos, você deve buscar estratégias em que sua taxa de sucesso e o percentual de retorno combinados produzam expectativa positiva. Calcule a taxa mínima de acerto necessária para empatar (para um retorno de 80%, você precisa de aproximadamente 56% de acerto). Depois desenvolva estratégias que superem esse limite de forma consistente.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "technical-1",
+        "category": "technical",
+        "title": "Básico do Gráfico de Candlestick: Lendo os Sinais do Mercado",
+        "desc": "Domine a ferramenta de análise gráfica mais usada",
+        "content": "Os gráficos de candlestick exibem a ação do preço em um formato visual que revela o sentimento do mercado e possíveis reversões. Cada candle mostra quatro pontos-chave de preço: o preço de abertura, de fechamento, a máxima e a mínima do período. O corpo do candle é preenchido ou oco, indicando se o preço subiu ou caiu naquele intervalo.\n\nPadrões de candle único fornecem sinais rápidos sobre possíveis movimentos de preço. Um Doji se forma quando os preços de abertura e fechamento são quase iguais, indicando indecisão do mercado. Um Martelo tem corpo pequeno com uma pavio inferior longo, sugerindo que os compradores empurraram os preços de volta após a pressão inicial de venda. Um padrão de Engolfo ocorre quando o corpo de um candle cobre completamente o corpo do candle anterior, sinalizando uma possível reversão de tendência.\n\nPadrões de múltiplos candles oferecem sinais mais fortes. Três soldados brancos consecutivos (três candles verdes ascendentes) indicam forte pressão de compra e possível continuação. Por outro lado, três corvos negros (três candles vermelhos descendentes) sugerem domínio dos vendedores. Os padrões estrela da manhã e estrela da tarde, compostos por três candles, frequentemente sinalizam reversões importantes na base e no topo das tendências, respectivamente.",
+        "readTime": "6 min"
+      },
+      {
+        "id": "technical-2",
+        "category": "technical",
+        "title": "Indicadores Técnicos Comuns Explicados",
+        "desc": "Aplicação prática de RSI, MACD, Bandas de Bollinger e mais",
+        "content": "Os indicadores técnicos transformam dados brutos de preço em sinais acionáveis. O Índice de Força Relativa (RSI) mede o momento em uma escala de 0 a 100. Leituras acima de 70 sugerem que um ativo está sobrecomprado e pode reverter para baixo, enquanto leituras abaixo de 30 indicam condições de sobrevenda propícias para um repique. Divergências entre o RSI e o preço frequentemente sinalizam reversões iminentes.\n\nO MACD (Convergência e Divergência de Médias Móveis) consiste na linha MACD, na linha de sinal e no histograma. Quando a linha MACD cruza acima da linha de sinal, gera um sinal de alta; o cruzamento abaixo produz um sinal de baixa. O histograma mostra a diferença entre as duas linhas, crescendo durante tendências fortes e diminuindo quando o momento enfraquece.\n\nAs Bandas de Bollinger consistem em uma banda central (normalmente média móvel de 20 períodos) com bandas superior e inferior representando desvios padrão do preço. Quando o preço toca a banda superior, o ativo pode estar sobrecomprado; tocar a banda inferior sugere sobrevenda. A largura das bandas indica a volatilidade do mercado — bandas estreitas (squeeze) frequentemente precedem movimentos significativos de preço.",
+        "readTime": "7 min"
+      },
+      {
+        "id": "fundamental-1",
+        "category": "fundamental",
+        "title": "Como os Dados Econômicos Afetam os Mercados",
+        "desc": "Impacto de dados essenciais como NFP e CPI no trading",
+        "content": "Os indicadores econômicos relatam a saúde das economias e impactam significativamente os preços de moedas e commodities. Os dados de Payroll Não Agrícola (NFP), divulgados mensalmente, mostram as variações de emprego nos Estados Unidos. Números fortes de NFP normalmente impulsionam o dólar americano, pois sugerem crescimento econômico e potencialmente juros mais altos. Dados fracos têm o efeito oposto, frequentemente levando traders a vender dólares.\n\nOs dados de inflação, em particular o Índice de Preços ao Consumidor (CPI) e o Índice de Preços ao Produtor (PPI), influenciam diretamente as decisões de política dos bancos centrais. Alta inflação pode levar a aumentos de juros para esfriar a economia, enquanto inflação baixa pode levar a cortes. Os diferenciais de juros entre países movem os fluxos de moedas e afetam as opções binárias sobre pares de moedas.\n\nOutros indicadores críticos incluem taxas de crescimento do PIB, índices de manufatura, pesquisas de confiança do consumidor e dados habitacionais. Cada um gera reações diferentes de mercado. Decisões importantes dos bancos centrais sobre juros e programas de flexibilização quantitativa frequentemente causam volatilidade significativa. Operar notícias exige decisões rápidas e envolve risco maior, por isso muitos traders preferem esperar as reações iniciais do mercado antes de abrir posições.",
+        "readTime": "6 min"
+      },
+      {
+        "id": "fundamental-2",
+        "category": "fundamental",
+        "title": "Política dos Bancos Centrais e Tendências de Mercado",
+        "desc": "Como decisões de juros e política monetária afetam diversos ativos",
+        "content": "Os bancos centrais controlam a política monetária para manter a estabilidade econômica, e suas decisões movem os mercados globalmente. O Federal Reserve (EUA), o Banco Central Europeu (BCE), o Bank of England (BOE) e o Bank of Japan (BOJ) estão entre os mais influentes. Suas declarações, atas de reuniões e decisões de juros podem causar movimentos rápidos e significativos de preço.\n\nMudanças nas taxas de juros afetam diretamente o valor das moedas. Juros mais altos atraem investimento estrangeiro em busca de melhores retornos, fortalecendo a moeda doméstica. Juros mais baixos podem enfraquecer moedas à medida que os investidores buscam retornos maiores em outros lugares. Traders de opções binárias sobre pares de moedas devem monitorar de perto as comunicações dos bancos centrais em busca de pistas sobre a futura direção da política.\n\nProgramas de flexibilização quantitativa (QE) envolvem bancos centrais comprando títulos para injetar liquidez na economia. Isso normalmente enfraquece a moeda enquanto potencialmente impulsiona índices de ações e commodities. Por outro lado, o aperto quantitativo (QT) remove liquidez e tende a fortalecer moedas. Entender essas ferramentas de política ajuda os traders a antecipar movimentos de mercado e se posicionar adequadamente antes dos grandes anúncios.",
+        "readTime": "6 min"
+      },
+      {
+        "id": "psychology-1",
+        "category": "psychology",
+        "title": "Superando as Armadilhas Emocionais no Trading",
+        "desc": "Como a ganância e o medo afetam suas decisões de trading",
+        "content": "As emoções são a inimiga do trading sistemático. O medo de ficar de fora (FOMO) faz com que os traders persigam preços depois que o movimento já ocorreu, comprando no alto e vendendo no baixo. A ganância leva os traders a alavancar demais as posições ou ignorar regras de gestão de risco em busca de lucros maiores. Ambas as emoções levam a decisões ruins e ao esgotamento da conta.\n\nO ciclo de trading de vingança é particularmente destrutivo. Após uma perda, os traders se sentem compelidos a recuperar imediatamente o dinheiro assumindo posições maiores ou mais agressivas. Isso raramente termina bem, pois o estado emocional nubla o julgamento justamente quando o pensamento claro é mais necessário. Criar e seguir um plano de trading é a melhor defesa contra o trading de vingança.\n\nConstruir disciplina emocional exige consciência e prática. Mantenha um diário de trading para identificar padrões emocionais que levam a decisões ruins. Após perdas, faça uma pausa antes de analisar o que deu errado. Comemore boas operações sem ficar confiante demais. Técnicas de preparação mental, como visualização e definição de intenção diária, podem ajudar você a entrar nas sessões de trading com a mentalidade certa.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "psychology-2",
+        "category": "psychology",
+        "title": "Métodos para Manter a Disciplina de Trading",
+        "desc": "Construindo hábitos e mentalidade de trading estáveis",
+        "content": "A disciplina de trading separa os traders consistentemente lucrativos daqueles que enfrentam dificuldades. Ela envolve seguir seu plano de trading sem exceção, mesmo quando as emoções sugerem o contrário. A base da disciplina é ter um plano bem elaborado, que você testou amplamente e no qual confia. Trading aleatório ou impulsivo é o oposto de disciplina e normalmente leva a perdas.\n\nEstabelecer rotinas cria uma estrutura que apoia o trading disciplinado. Defina horários específicos de trading e cumpra-os. A análise pré-mercado deve acontecer antes de você ver os preços, para não ser influenciado pela ação atual do mercado. Defina com antecedência quais configurações você aceitará e quais ignorará. Isso reduz a carga cognitiva durante o trading e minimiza decisões impulsivas.\n\nMecanismos de responsabilização fortalecem a disciplina. Alguns traders compartilham seu diário de trading com mentores ou colegas. Outros usam softwares para acompanhar suas métricas e alertá-los quando se desviam do plano. A revisão regular das suas estatísticas de trading ajuda a identificar quando a disciplina está enfraquecendo. Lembre-se de que disciplina é uma habilidade que melhora com a prática — quanto mais você segue suas regras, mais automático se torna o comportamento disciplinado.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "platform-1",
+        "category": "platform",
+        "title": "Como Registrar e Verificar sua Conta",
+        "desc": "Processo de abertura de conta passo a passo",
+        "content": "O registro da conta normalmente leva apenas alguns minutos. Você precisará fornecer informações pessoais básicas, incluindo nome completo, endereço de e-mail, número de telefone e país de residência. Escolha uma senha forte combinando letras, números e caracteres especiais. A maioria das plataformas envia um e-mail de verificação imediatamente após o registro — clique no link para ativar sua conta.\n\nA verificação de identidade (KYC – Conheça seu Cliente) é exigida pelas regulamentações financeiras. Você precisará enviar um documento de identidade oficial, como passaporte ou carteira de habilitação. Um comprovante de residência, como uma conta de utilidades ou extrato bancário dos últimos três meses, também pode ser necessário. Esses documentos confirmam sua identidade e ajudam a prevenir fraudes.\n\nO processo de verificação normalmente leva de 24 a 48 horas, embora algumas plataformas ofereçam verificação instantânea. Uma vez aprovado, você pode depositar na sua conta e começar a operar. Mantenha suas credenciais de login seguras e ative a autenticação de dois fatores se a plataforma oferecer. Atualize regularmente sua senha e nunca compartilhe o acesso à sua conta com outras pessoas.",
+        "readTime": "4 min"
+      },
+      {
+        "id": "platform-2",
+        "category": "platform",
+        "title": "Guia de Recursos da Plataforma de Trading",
+        "desc": "Visão geral completa de cada recurso da interface de trading",
+        "content": "A interface de trading normalmente exibe um gráfico do ativo com várias opções de timeframe, de 1 minuto a 1 mês. Os gráficos geralmente podem ser personalizados com diferentes estilos visuais, incluindo candlestick, linha e barras. A maioria das plataformas oferece sobreposições de indicadores técnicos que você pode aplicar diretamente ao gráfico para auxiliar a análise.\n\nO ticket de operação é onde você executa posições. Ele mostra o preço atual, o percentual de retorno e permite selecionar o tamanho da operação. Você geralmente pode definir múltiplos prazos de expiração de 30 segundos a várias horas. Algumas plataformas oferecem recursos de fechamento antecipado, permitindo sair de posições antes do vencimento, embora isso normalmente resulte em retorno reduzido.\n\nOs recursos de gerenciamento de conta incluem funções de depósito e saque, histórico de transações e estatísticas de desempenho. Muitas plataformas oferecem recursos educacionais, análises de mercado e calendários econômicos. Contas demo permitem praticar com fundos virtuais. Aplicativos móveis permitem operar de qualquer lugar. Reserve um tempo para explorar todos os recursos no modo demo antes de operar de verdade.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "legal-1",
+        "category": "legal",
+        "title": "Situação Legal das Opções Binárias",
+        "desc": "Panorama regulatório atual do trading de opções binárias em diversos países",
+        "content": "A regulamentação de opções binárias varia significativamente por jurisdição. Na Área Econômica Europeia, as opções binárias são regulamentadas pela Diretiva de Mercados de Instrumentos Financeiros (MiFID). A Autoridade Europeia de Valores Mobiliários e Mercados (ESMA) impôs restrições à comercialização e venda de opções binárias para clientes varejistas devido às altas taxas de perda entre traders.\n\nNos Estados Unidos, as opções binárias são legais e regulamentadas pela Commodity Futures Trading Commission (CFTC). Apenas exchanges regulamentadas como a Nadex podem oferecer opções binárias a residentes dos EUA. Muitas corretoras offshore que visavam ilegalmente traders americanos enfrentaram ações judiciais, portanto os traders devem verificar o status regulatório de sua corretora.\n\nOutras regiões têm abordagens variadas. A Austrália regula as opções binárias por meio da ASIC, com requisitos de licenciamento para corretoras. O Reino Unido possui sua própria estrutura regulatória por meio da FCA. Muitos países proibiram totalmente as opções binárias ou restringiram severamente o acesso de varejo. Sempre verifique se a corretora escolhida está devidamente licenciada para seu país de residência antes de abrir uma conta.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "legal-2",
+        "category": "legal",
+        "title": "Como Identificar uma Plataforma de Trading em Conformidade",
+        "desc": "Padrões essenciais para determinar a segurança de uma plataforma",
+        "content": "A conformidade regulatória é o principal indicador de uma corretora confiável. Reguladores respeitáveis incluem a Comissão de Valores Mobiliários do Chipre (CySEC), a Financial Conduct Authority (FCA) do Reino Unido, a Australian Securities and Investments Commission (ASIC) e a Commodity Futures Trading Commission (CFTC) dos EUA. Verifique o número de licença no site da corretora e confirme-o diretamente no site do regulador.\n\nContas segregadas garantem que os fundos dos clientes fiquem separados dos fundos operacionais da empresa. Isso protege seu dinheiro caso a corretora enfrente dificuldades financeiras. A proteção de saldo negativo evita que você perca mais do que seu depósito inicial — um recurso de segurança crucial.\n\nProcure corretoras com preços transparentes e sem taxas ocultas. Plataformas confiáveis oferecem recursos educacionais, suporte ao cliente ágil e condições justas de trading. Evite corretoras que fazem promessas irreais de lucro ou pressionam você a depositar rapidamente. Ler avaliações independentes e verificar fóruns online pode revelar sinais de alerta que corretoras regulamentadas nunca apresentariam.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "payments-1",
+        "category": "payments",
+        "title": "Métodos e Processo de Depósito",
+        "desc": "Métodos de pagamento suportados e etapas de depósito",
+        "content": "A maioria das corretoras de opções binárias oferece múltiplos métodos de depósito para atender traders no mundo todo. Cartões de crédito e débito (Visa, MasterCard, Maestro) proporcionam financiamento instantâneo e são amplamente aceitos. Transferências bancárias são confiáveis, mas mais lentas, normalmente levando de 3 a 5 dias úteis. Carteiras digitais como Skrill, Neteller e WebMoney oferecem transações rápidas com privacidade adicional.\n\nPara fazer um depósito, entre na sua conta de trading e acesse a seção de caixa ou depósito. Selecione seu método de pagamento preferido e insira o valor. Alguns métodos exigem verificação adicional ou podem ter requisitos de depósito mínimo. Fique atento a eventuais taxas de depósito cobradas pela corretora ou pelo processador de pagamentos.\n\nDepósitos em criptomoedas tornaram-se cada vez mais populares, oferecendo transações rápidas com taxas menores. Bitcoin, Ethereum e outras criptomoedas podem ser aceitas dependendo da corretora. Algumas plataformas suportam apenas criptomoedas específicas. Sempre verifique os prazos de processamento e eventuais taxas associadas antes de depositar na sua conta.",
+        "readTime": "4 min"
+      },
+      {
+        "id": "payments-2",
+        "category": "payments",
+        "title": "Processo de Saque e Prazo de Processamento",
+        "desc": "Como sacar seus fundos de forma rápida e segura",
+        "content": "Os processos de saque variam por corretora, mas normalmente seguem padrões semelhantes. Envie uma solicitação de saque pela seção de caixa da sua plataforma de trading. A maioria das corretoras exige que os saques vão para o mesmo método de pagamento usado nos depósitos — esta é uma prática padrão de combate à lavagem de dinheiro. O valor mínimo de saque geralmente fica em torno de $10 a $50.\n\nOs prazos de processamento dependem da corretora e do método de pagamento. Carteiras digitais normalmente processam saques em 24 a 48 horas após a aprovação. Cartões bancários e transferências podem levar de 3 a 7 dias úteis. Algumas corretoras oferecem saques instantâneos para titulares de contas premium. Verifique eventuais taxas de saque antes de solicitar — corretoras respeitáveis normalmente não cobram taxas de saque.\n\nConclua a verificação da sua conta antes de solicitar o primeiro saque para evitar atrasos. As corretoras podem solicitar documentação adicional para saques de valores altos. Mantenha registros de todas as transações para sua contabilidade pessoal. Comece com saques menores para garantir que o processo funcione sem problemas antes de solicitar valores maiores.",
+        "readTime": "4 min"
+      }
+    ],
+    "readMore": "Leia Mais",
+    "relatedTitle": "Artigos Relacionados",
+    "relatedArticleSubtitle": "Continue explorando o conteúdo de aprendizagem desta categoria"
+  },
+  "about": {
+    "hero": {
+      "title": "Sobre a JPM Trading",
+      "subtitle": "A JPM Trading é uma empresa de tecnologia financeira autorizada e regulamentada por órgãos competentes, focada em proporcionar aos investidores uma experiência de trading simples e conveniente. Uma plataforma de trading inovadora e diversificada, repetidamente agraciada com prêmios como Melhor Plataforma de Trading Móvel e Corretora Mais Inovadora.",
+      "description": "Pela plataforma JPM Trading, você pode investir e operar em uma gama mais ampla de mercados financeiros internacionais, cobrindo centenas de ativos populares, incluindo ações, índices, commodities e forex. Focamos em entregar velocidades de execução ultra-rápidas e desempenho confiável, complementados por atendimento ao cliente 24 horas, ajudando você a aproveitar as oportunidades de investimento e trading em tempo hábil."
+    },
+    "overview": {
+      "title": "Visão Geral da Empresa",
+      "description": "A JPM Trading é uma provedora de serviços de trading financeiro online líder global, com sede em Londres e escritórios em centros financeiros como Singapura, Dubai e Chipre. A empresa possui licenças de serviços financeiros em múltiplas jurisdições. Os fundos dos clientes são mantidos de forma independente em contas segregadas em instituições financeiras de primeira linha, como Barclays e HSBC. Com mais de 10 anos de experiência no setor, nossos serviços cobrem mais de 180 países e regiões, atendendo mais de 3.000.000 de traders ativos, com volume mensal de trading superior a bilhões de dólares americanos.",
+      "stats": [
+        {
+          "title": "10+ Anos",
+          "desc": "Experiência profunda em serviços financeiros"
+        },
+        {
+          "title": "3.000.000+",
+          "desc": "Traders ativos no mundo todo"
+        },
+        {
+          "title": "180+",
+          "desc": "Países e regiões atendidos"
+        },
+        {
+          "title": "$50B+",
+          "desc": "Volume acumulado de trading"
+        },
+        {
+          "title": "5+",
+          "desc": "Licenças regulatórias de referência"
+        },
+        {
+          "title": "24/7",
+          "desc": "Suporte ao cliente ininterrupto"
+        }
+      ]
+    },
+    "advantages": {
+      "title": "Vantagens que Você Aproveita",
+      "features": [
+        {
+          "title": "Saques Rápidos",
+          "desc": "Acesso rápido aos seus fundos, vários métodos de pagamento disponíveis"
+        },
+        {
+          "title": "Opções de Trading Flexíveis",
+          "desc": "Personalize sua experiência de trading, de 30 segundos a várias horas"
+        },
+        {
+          "title": "Uma Plataforma em que Você Pode Confiar",
+          "desc": "Desempenho confiável e estável, velocidade de execução em milissegundos"
+        },
+        {
+          "title": "Experiência de Cliente de Classe Mundial",
+          "desc": "Suporte que supera expectativas, equipe profissional online 24 horas"
+        }
+      ]
+    },
+    "awards": {
+      "title": "Reconhecimento do Setor",
+      "subtitle": "Repetidamente agraciada com prêmios do setor, reconhecida por instituições globais de referência",
+      "items": [
+        {
+          "title": "Melhor Plataforma de Trading 2024",
+          "organization": "Global Finance Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Corretora Mais Inovadora",
+          "organization": "Forex Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Melhor Plataforma de Trading Móvel",
+          "organization": "Trading Tech Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Prêmio de Excelência em Educação",
+          "organization": "Finance Education Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Melhor Atendimento ao Cliente",
+          "organization": "Client Choice Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Melhor Plataforma de Opções Binárias",
+          "organization": "Digital Trading Awards",
+          "year": "2024"
+        },
+        {
+          "title": "Corretora Mais Segura",
+          "organization": "International Finance Magazine",
+          "year": "2023"
+        },
+        {
+          "title": "Prêmio de Destaque em FinTech do Ano",
+          "organization": "FinTech Breakthrough Awards",
+          "year": "2023"
+        }
+      ]
+    },
+    "products": {
+      "title": "Nossos Produtos e Serviços",
+      "items": [
+        {
+          "title": "Trading de Opções Binárias",
+          "desc": "Cobrindo centenas de ativos globais populares, incluindo forex, índices, commodities, cripto e ações, com retorno de até 92%, expiração rápida de 30 segundos e trading fácil com um clique",
+          "link": "Começar a Operar"
+        },
+        {
+          "title": "Plataforma de Trading",
+          "desc": "Velocidade de execução em milissegundos, experiência fluida entre web e móvel, ferramentas profissionais de gráficos e cotações em tempo real, para uma experiência de trading suprema",
+          "link": "Conheça Nossa Plataforma"
+        },
+        {
+          "title": "Educação",
+          "desc": "Do básico para iniciantes a estratégias avançadas, um centro de aprendizado sistemático, tutoriais em vídeo e análises de mercado para ajudar você a melhorar continuamente suas habilidades de trading",
+          "link": "Aprenda a Operar"
+        }
+      ]
+    },
+    "philosophy": {
+      "title": "Nossa Filosofia",
+      "subtitle": "Construída sobre responsabilidade, inclusão, transparência e inovação, criando um ecossistema de trading em que você pode confiar",
+      "items": [
+        {
+          "title": "Responsabilidade",
+          "desc": "Trading envolve riscos significativos, e levamos isso muito a sério. A JPM Trading opera por meio de entidades regulamentadas por órgãos competentes em múltiplas jurisdições, mantendo os mais altos padrões de segurança, estabilidade e integridade operacional."
+        },
+        {
+          "title": "Inclusão",
+          "desc": "Priorizando facilidade de uso e inclusão para atender às diversas necessidades dos usuários. Seja aprimorando suas habilidades de trading ou executando estratégias mais complexas, fornecemos as ferramentas e o suporte de que você precisa para alcançar seus objetivos."
+        },
+        {
+          "title": "Transparência",
+          "desc": "Aderindo à regulamentação rigorosa para garantir um ambiente de trading justo e transparente. Fornecemos informações completas sobre produtos, preços, dados de execução e condições de mercado, com todas as taxas claramente listadas de antemão para que você possa tomar decisões informadas."
+        },
+        {
+          "title": "Inovação",
+          "desc": "Aprimorando continuamente a velocidade de execução, fortalecendo as capacidades de análise de dados e construindo uma plataforma de trading mais inteligente. Estamos comprometidos em liderar o setor de tecnologia financeira, proporcionando aos traders a vantagem competitiva de que precisam."
+        }
+      ]
+    },
+    "offices": {
+      "title": "Escritórios Globais",
+      "subtitle": "Cobrindo os principais centros financeiros do mundo, oferecendo serviço localizado para você",
+      "link": "Escritórios em Quatro Continentes",
+      "items": [
+        {
+          "city": "Londres",
+          "country": "Reino Unido",
+          "address": "1 Canada Square, Canary Wharf, London E14 5AB",
+          "image": "/images/offices/london.jpg"
+        },
+        {
+          "city": "Singapura",
+          "country": "Singapura",
+          "address": "8 Marina Boulevard, Marina Bay Financial Centre, Singapore 018981",
+          "image": "/images/offices/singapore.jpg"
+        },
+        {
+          "city": "Dubai",
+          "country": "Emirados Árabes Unidos",
+          "address": "Gate Village 4, DIFC, Dubai, UAE",
+          "image": "/images/offices/dubai.jpg"
+        },
+        {
+          "city": "Limassol",
+          "country": "Chipre",
+          "address": "289, 28 Oktovriou, Limassol 3035, Cyprus",
+          "image": "/images/offices/cyprus.jpg"
+        }
+      ]
+    }
+  },
+  "activity": {
+    "hero": {
+      "tag": "Várias campanhas ativas agora",
+      "title": "Mais Campanhas, Maiores Recompensas",
+      "subtitle": "Da sua primeira operação ao nível profissional, sempre haverá uma campanha para você — participe e faça cada operação valer a pena.",
+      "cta": "Participar de uma Campanha"
+    },
+    "activities": {
+      "title": "Explore Nossas Campanhas",
+      "subtitle": "Cinco campanhas exclusivas cobrindo toda a sua jornada de trading — cada uma com suas próprias recompensas.",
+      "rewardLabel": "Recompensas",
+      "howLabel": "Como participar: ",
+      "items": [
+        {
+          "tag": "Exclusivo para Novatos",
+          "title": "Plano de Partida para Iniciantes",
+          "desc": "Um programa de crescimento guiado, construído para novos traders — do primeiro depósito à primeira operação, nós cuidamos de você.",
+          "reward": "Recompensas multi-nível para novatos + kit inicial exclusivo",
+          "how": "Cadastre-se e participe do central de campanhas com um toque."
+        },
+        {
+          "tag": "Convide e Ganhe",
+          "title": "Recompensas por Convidar Amigos",
+          "desc": "Compartilhe seu link pessoal de convite — quando amigos se cadastrarem e operarem, vocês dois ganham.",
+          "reward": "Recompensas de indicação ilimitadas",
+          "how": "Gere seu link de convite no aplicativo e compartilhe com os amigos."
+        },
+        {
+          "tag": "Benefício de Trading",
+          "title": "Recompensas de Reembolso de Trading",
+          "desc": "Cada operação que você fizer rende um reembolso — quanto mais você opera, mais recebe de volta.",
+          "reward": "Renda contínua de reembolsos",
+          "how": "Opere com conta real e os reembolsos se acumulam automaticamente."
+        },
+        {
+          "tag": "Desafio Mensal",
+          "title": "Check-in Mensal de Trading",
+          "desc": "Mantenha uma sequência mensal de trading e construa o hábito — a própria consistência é recompensada.",
+          "reward": "Recompensas de check-in por sequência",
+          "how": "Participe neste mês no aplicativo e complete seus check-ins de trading."
+        },
+        {
+          "tag": "Evolua de Nível",
+          "title": "Desafio de Avanço no Trading",
+          "desc": "Um desafio baseado em habilidade para traders em evolução — prove sua vantagem e ganhe mais.",
+          "reward": "Prêmios de desafio em níveis",
+          "how": "Inscrição automática assim que você atingir o patamar de qualificação."
+        }
+      ]
+    },
+    "more": {
+      "title": "Mais Campanhas a Caminho",
+      "desc": "Novas campanhas e surpresas chegam o tempo todo — fique atento."
+    },
+    "benefits": {
+      "title": "Transforme o Tempo de Trading em Crescimento e Ganhos",
+      "subtitle": "Combine campanhas com seu trading diário — cada sessão se torna mais valiosa.",
+      "items": [
+        {
+          "title": "Ganhe recompensas enquanto opera",
+          "desc": "Reembolsos e recompensas de check-in se acumulam junto com seu trading normal — renda extra sobre seus lucros."
+        },
+        {
+          "title": "Recompensas reduzem seus custos",
+          "desc": "Kits de novato e reembolsos voltam direto para o trading, reduzindo o custo de testes e erros."
+        },
+        {
+          "title": "Hábitos impulsionam o progresso",
+          "desc": "Check-ins e desafios de avanço ajudam você a construir um ritmo constante e evoluir suas habilidades."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Participe em Três Passos",
+      "subtitle": "Sem regras complicadas — escolha uma campanha e comece agora.",
+      "items": [
+        {
+          "title": "Abra o Central de Campanhas",
+          "desc": "Encontre todas as campanhas ativas em um só lugar no aplicativo."
+        },
+        {
+          "title": "Participe com um toque",
+          "desc": "Escolha a campanha ideal para você e inscreva-se instantaneamente."
+        },
+        {
+          "title": "Opere e resgate recompensas",
+          "desc": "Complete os objetivos e as recompensas chegam automaticamente."
+        }
+      ],
+      "cta": "Começar Agora"
+    },
+    "note": "Os detalhes das campanhas estão sujeitos às páginas de campanha no aplicativo.",
+    "growth": {
+      "tag": "Um palco para iniciantes e profissionais",
+      "title": "Dos primeiros passos ao domínio, com companhia o tempo todo",
+      "subtitle": "Se você está dando os primeiros passos no trading ou é um trader experiente em busca de um salto, existe um caminho de crescimento feito para você",
+      "beginner": {
+        "badge": "Para Iniciantes",
+        "title": "Plano de Partida para Iniciantes",
+        "desc": "Projetado para quem está começando — missões passo a passo ajudam você a dar os primeiros passos no trading com confiança",
+        "points": [
+          {
+            "title": "Baixa barreira, começo fácil",
+            "desc": "Comece com tarefas simples como cadastro e primeira operação, cada passo com orientação clara"
+          },
+          {
+            "title": "Aprenda e ganhe no caminho",
+            "desc": "Ganhe recompensas ao completar tarefas, construindo experiência real em vez de tentativa e erro às cegas"
+          },
+          {
+            "title": "Construa os hábitos certos",
+            "desc": "O design progressivo das tarefas ajuda você a estabelecer um ritmo constante de trading desde o primeiro dia"
+          }
+        ]
+      },
+      "advanced": {
+        "badge": "Para Profissionais",
+        "title": "Desafio de Avanço no Trading",
+        "desc": "Feito para traders experientes — metas ambiciosas que liberam todo o seu potencial",
+        "points": [
+          {
+            "title": "Metas maiores, recompensas maiores",
+            "desc": "Desafios avançados de frequência de trading, lucro e mais — quanto mais forte você é, maior a recompensa"
+          },
+          {
+            "title": "Supere seu patamar",
+            "desc": "Metas em estágios mantêm você afiado, permitindo refinar estratégias e superar a si mesmo por meio do desafio"
+          },
+          {
+            "title": "Prova de habilidade e honra",
+            "desc": "Completar o desafio traz mais que recompensas — traz a conquista e o prestígio que pertencem aos melhores traders"
+          }
+        ]
+      }
+    }
+  },
+  "footer": {
+    "trading": {
+      "title": "Trading",
+      "links": {
+        "binaryOptions": "Trading de Opções Binárias",
+        "platform": "Plataforma de Trading",
+        "webPlatform": "Plataforma Web",
+        "mobileApp": "Aplicativo Móvel",
+        "demoTrading": "Conta Demo",
+        "fraudPrevention": "Prevenção a Fraudes",
+        "withdrawalGuide": "Guia de Saques"
+      }
+    },
+    "markets": {
+      "title": "Mercados",
+      "links": {
+        "forex": "Forex",
+        "indices": "Índices",
+        "commodities": "Commodities",
+        "crypto": "Cripto",
+        "stocks": "Ações",
+        "marketAnalysis": "Análise de Mercado",
+        "allMarkets": "Todos os Mercados"
+      }
+    },
+    "learn": {
+      "title": "Aprenda",
+      "links": {
+        "basics": "Básico de Trading",
+        "riskManagement": "Gestão de Risco",
+        "strategies": "Estratégias de Trading",
+        "technicalAnalysis": "Análise Técnica",
+        "psychology": "Psicologia do Trading",
+        "glossary": "Glossário Financeiro",
+        "demoTrading": "Conta Demo"
+      }
+    },
+    "aboutUs": {
+      "title": "Sobre Nós",
+      "links": {
+        "leadership": "Equipe de Liderança",
+        "whyUs": "Por que Escolher a Gente",
+        "security": "Como Garantimos a Segurança",
+        "history": "Nossa História",
+        "offices": "Nossos Escritórios",
+        "contact": "Fale Conosco",
+        "help": "Ajuda"
+      }
+    },
+    "bottom": {
+      "riskWarning": "O trading de opções binárias envolve riscos significativos e pode não ser adequado para todos os investidores. Você pode perder todo o capital investido.",
+      "terms": "Termos e Políticas",
+      "privacy": "Política de Privacidade",
+      "amlKyc": "Política de Antissoneação de Dinheiro (AML) e Verificação de Identidade do Cliente (KYC)",
+      "cookies": "Configurações de Cookies",
+      "contact": "Fale Conosco",
+      "email": "support@jpmtrading.com",
+      "restrictedRegionsLabel": "Regiões Restritas: ",
+      "restrictedRegions": "A JPMTrading não fornece serviços a residentes de certas jurisdições, como Afeganistão, Albânia, Estados Unidos, Bahamas, Barbados, Belarus, Bélgica, Botsuana, Burkina Faso, Burundi, Camboja, Canadá, China, Chipre, Coreia do Norte, República Democrática do Congo, República do Congo, Gana, Gibraltar, Islândia, Iraque, Jamaica, Jordânia, Mali, Mongólia, Marrocos, Moçambique, Mianmar, Nicarágua, Paquistão, Panamá, Senegal, Sudão, Síria, Tanzânia, Trinidad e Tobago, Uganda, Ucrânia, Venezuela, Iêmen, Zimbábue, Rússia, Kosovo, Sudão do Sul, Saara Ocidental e Grécia."
+    }
+  },
+  "common": {
+    "signUp": "Cadastrar-se",
+    "createAccount": "Criar Conta",
+    "learnMore": "Saiba Mais",
+    "viewMore": "Ver Mais",
+    "readMore": "Leia Mais",
+    "startTrading": "Começar a Operar",
+    "tryDemo": "Experimentar Conta Demo",
+    "sell": "Vender",
+    "buy": "Comprar",
+    "change": "Variação",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "search": "Buscar",
+    "home": "Início"
+  },
+  "search": {
+    "placeholder": "Busque por símbolo ou nome, ex.: XAUUSD, Gold",
+    "clear": "Limpar",
+    "history": "Buscas recentes",
+    "hotTitle": "Operações em Alta",
+    "noResults": "Nenhum resultado encontrado. Tente outra palavra-chave.",
+    "noQuotes": "Carregando cotações, aguarde"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "description": "A página que você procura pode ter sido movida ou removida.",
+    "back": "Voltar para a página inicial"
+  },
+  "cookie": {
+    "notice": "Utilizamos cookies para melhorar sua experiência de navegação e analisar o tráfego do site. Os cookies essenciais são necessários para o funcionamento do site; você pode gerenciar suas preferências a qualquer momento.",
+    "privacyLink": "Saiba mais na Política de Privacidade",
+    "acceptAll": "Aceitar todos",
+    "rejectAll": "Apenas essenciais",
+    "openSettings": "Configurações de cookies",
+    "modalTitle": "Configurações de cookies",
+    "save": "Salvar preferências",
+    "necessary": "Cookies essenciais",
+    "necessaryDesc": "Necessários para funções básicas como seleção de idioma, segurança e sessão. Sempre ativos.",
+    "analytics": "Cookies analíticos",
+    "analyticsDesc": "Nos ajudam a entender como os visitantes usam o site para melhorá-lo continuamente.",
+    "marketing": "Cookies de marketing",
+    "marketingDesc": "Usados para mostrar ofertas relevantes e medir a eficácia das campanhas."
+  }
+}

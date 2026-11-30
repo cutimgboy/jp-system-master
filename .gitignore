@@ -26,10 +26,11 @@ yarn-error.log*
 
 # Environment
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
+!.env.*.example
+/compose.override.yaml
+/compose.override.yml
 
 # IDE
 .idea/

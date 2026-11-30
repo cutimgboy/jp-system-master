@@ -1,4 +1,5 @@
-FROM node:22-alpine AS dependencies
+ARG NODE_IMAGE=node:22-alpine
+FROM ${NODE_IMAGE} AS dependencies
 
 WORKDIR /app
 
@@ -10,14 +11,14 @@ FROM dependencies AS builder
 COPY . .
 RUN npm run build
 
-FROM node:22-alpine AS production-dependencies
+FROM ${NODE_IMAGE} AS production-dependencies
 
 WORKDIR /app
 
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
-FROM node:22-alpine AS runner
+FROM ${NODE_IMAGE} AS runner
 
 WORKDIR /app
 
