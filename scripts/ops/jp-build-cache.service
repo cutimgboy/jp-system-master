@@ -1,0 +1,9 @@
+[Unit]
+Description=Limit disk usage of the Docker build cache
+Requisite=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker buildx prune --builder default --all --force --reserved-space 512MB --max-used-space 2GB --min-free-space 6GB
+TimeoutStartSec=5min

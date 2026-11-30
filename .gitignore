@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+/admin/test-results/
+/scripts/clean-test-data/dry-run-report.md
+/scripts/clean-test-data/execute-report.md
+
+# Production
+dist/
+build/
+/frontend/.react-router/
+
+# Runtime uploads
+/backend/uploads/
+
+# Misc
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
