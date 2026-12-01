@@ -13,6 +13,14 @@ export interface KLineData {
   close?: number;
 }
 export type ChartType = 'candle' | 'area' | 'line';
+/** 待触发条件单标记（限价=触发价水平线；定时=触发时刻垂直线） */
+export interface ConditionalMarker {
+  id: number;
+  orderType: 'limit' | 'time';
+  tradeType: 'bull' | 'bear';
+  triggerPrice?: number | null;
+  triggerTime?: string | null;
+}
 interface KLineChartProps {
   data: KLineData[];
   width?: number;
@@ -40,6 +48,8 @@ interface KLineChartProps {
   onFollowChange?: (following: boolean) => void;
   /** 最左可见数据逼近左端时触发（父组件负责防抖分页加载） */
   onNeedOlder?: () => void;
+  /** 待触发条件单标记：限价=触发价水平虚线，定时=触发时刻垂直虚线 */
+  conditionalOrders?: ConditionalMarker[];
 }
 type CanvasPoint = KLineData & {
   x: number;
@@ -71,6 +81,7 @@ type ChartRenderState = {
   getTrendColor: (isUp: boolean) => string;
   getProfitColor: (value: number) => string;
   getTradeColor: (tradeType: 'bull' | 'bear') => string;
+  conditionalOrders: ConditionalMarker[];
 };
 const MAX_CHART_SLOTS = 70;
 const FIXED_HEAD_INDEX = 42;
@@ -87,6 +98,12 @@ const DEFAULT_GREEN = '#10b981';
 const defaultTrendColor = (isUp: boolean) => isUp ? DEFAULT_RED : DEFAULT_GREEN;
 const defaultProfitColor = (value: number) => value >= 0 ? DEFAULT_RED : DEFAULT_GREEN;
 const defaultTradeColor = (tradeType: 'bull' | 'bear') => tradeType === 'bull' ? DEFAULT_RED : DEFAULT_GREEN;
+/** 秒级时间戳 → 时:分（条件单标记标签用） */
+function formatHourMinute(timestampSeconds: number) {
+  const date = new Date(timestampSeconds * 1000);
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
 function clamp(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value));
 }
@@ -241,7 +258,8 @@ export function KLineChart({
   barSeconds = 1,
   followSignal = 0,
   onFollowChange,
-  onNeedOlder
+  onNeedOlder,
+  conditionalOrders = []
 }: KLineChartProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -330,7 +348,8 @@ export function KLineChart({
     barSeconds,
     getTrendColor,
     getProfitColor,
-    getTradeColor
+    getTradeColor,
+    conditionalOrders
   });
 
   const setFollowing = (value: boolean) => {
@@ -394,9 +413,10 @@ export function KLineChart({
       barSeconds,
       getTrendColor,
       getProfitColor,
-      getTradeColor
+      getTradeColor,
+      conditionalOrders
     };
-  }, [barSeconds, canvasSize, chartType, countdownTime, currentPrice, data, entryPointSequence, entryPrice, entryTime, getProfitColor, getTradeColor, getTrendColor, isRealtime, profitLoss, showProfit, tradeType]);
+  }, [barSeconds, canvasSize, chartType, conditionalOrders, countdownTime, currentPrice, data, entryPointSequence, entryPrice, entryTime, getProfitColor, getTradeColor, getTrendColor, isRealtime, profitLoss, showProfit, tradeType]);
   // 触摸平移：水平拖动查看历史/回看最新（垂直滑动透传给页面滚动），到左端触发分页加载
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -561,7 +581,8 @@ export function KLineChart({
         barSeconds: renderBarSeconds,
         getTrendColor: renderTrendColor,
         getProfitColor: renderProfitColor,
-        getTradeColor: renderTradeColor
+        getTradeColor: renderTradeColor,
+        conditionalOrders: renderConditionalOrders
       } = renderStateRef.current;
       const canvas = canvasRef.current;
       if (!canvas || renderData.length === 0 || size.width <= 0 || size.height <= 0) {
@@ -753,6 +774,105 @@ export function KLineChart({
         ctx.shadowBlur = 0;
       }
       const fixedX = currentPoint.x;
+      // 待触发条件单标记：限价=触发价水平虚线；定时=触发时刻垂直虚线（时刻超出窗口时收进右上角标签）
+      if (renderConditionalOrders.length > 0) {
+        const markerLatestSec = latestPoint.time;
+        const markerBarSeconds = renderIsRealtime ? 1 : Math.max(1, renderBarSeconds);
+        const offscreenMarkers: Array<{
+          text: string;
+          color: string;
+        }> = [];
+        renderConditionalOrders.forEach(order => {
+          const color = renderTradeColor(order.tradeType);
+          if (order.orderType === 'limit') {
+            const price = Number(order.triggerPrice);
+            if (!Number.isFinite(price) || price <= 0) {
+              return;
+            }
+            const y = priceToY(clamp(price, priceMin, priceMax));
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.globalAlpha = 0.8;
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.moveTo(chartPadding.left, y);
+            ctx.lineTo(logicalWidth - chartPadding.right, y);
+            ctx.stroke();
+            ctx.restore();
+            const label = `${tx("限价")} ${formatPrice(price)}`;
+            ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+            const labelWidth = Math.ceil(ctx.measureText(label).width) + 14;
+            const labelX = chartPadding.left + 2;
+            const labelY = clamp(y - 19, chartPadding.top, bottomY - 20);
+            roundRect(ctx, labelX, labelY, labelWidth, 18, 6);
+            ctx.fillStyle = 'rgba(26, 26, 36, 0.92)';
+            ctx.fill();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = color;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(label, labelX + 7, labelY + 9);
+            return;
+          }
+          const triggerSeconds = order.triggerTime ? Math.floor(new Date(order.triggerTime).getTime() / 1000) : NaN;
+          if (!Number.isFinite(triggerSeconds)) {
+            return;
+          }
+          const markerX = fixedX + (triggerSeconds - markerLatestSec) / markerBarSeconds * slotWidth;
+          const label = `${tx("定时")} ${formatHourMinute(triggerSeconds)}`;
+          if (markerX < chartPadding.left + 2 || markerX > logicalWidth - chartPadding.right - 2) {
+            offscreenMarkers.push({
+              text: label,
+              color
+            });
+            return;
+          }
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.globalAlpha = 0.8;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(markerX, chartPadding.top);
+          ctx.lineTo(markerX, bottomY);
+          ctx.stroke();
+          ctx.restore();
+          ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+          const labelWidth = Math.ceil(ctx.measureText(label).width) + 12;
+          const labelX = clamp(markerX - labelWidth / 2, chartPadding.left + 2, logicalWidth - chartPadding.right - labelWidth - 2);
+          roundRect(ctx, labelX, chartPadding.top + 2, labelWidth, 18, 6);
+          ctx.fillStyle = 'rgba(26, 26, 36, 0.92)';
+          ctx.fill();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = color;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, labelX + labelWidth / 2, chartPadding.top + 11);
+        });
+        // 窗口外标记：右上角纵向排列，保证待触发信息始终可见
+        let chipTop = chartPadding.top + 2;
+        offscreenMarkers.forEach(item => {
+          ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+          const chipWidth = Math.ceil(ctx.measureText(item.text).width) + 14;
+          const chipX = logicalWidth - chartPadding.right - chipWidth - 2;
+          roundRect(ctx, chipX, chipTop, chipWidth, 18, 6);
+          ctx.fillStyle = 'rgba(26, 26, 36, 0.92)';
+          ctx.fill();
+          ctx.strokeStyle = item.color;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = item.color;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(item.text, chipX + chipWidth / 2, chipTop + 9);
+          chipTop += 22;
+        });
+      }
       // 跟随实时：虚线定位 + 小旗标 + 脉冲点；平移/历史视图：仅最新点小圆点
       if (isFollowing) {
         ctx.save();

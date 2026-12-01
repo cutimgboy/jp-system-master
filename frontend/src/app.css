@@ -14,7 +14,7 @@
 
 html,
 body {
-  @apply bg-[#09090b] text-gray-100;
+  @apply bg-gray-950 text-gray-100;
   font-family: "Inter", "IBM Plex Sans Arabic", "Noto Kufi Arabic", "Geeza Pro", "Segoe UI",
     ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";

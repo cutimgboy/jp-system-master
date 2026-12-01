@@ -116,18 +116,18 @@ function normalizeSvgText(text: string): string | null {
 // 归一化结果按原始路径缓存（blob URL 整个会话复用，避免重复拉取/解析）
 const normalizedSvgSrcCache = new Map<string, Promise<string>>();
 
-function normalizeSvgSrc(src: string): Promise<string> {
-  const cached = normalizedSvgSrcCache.get(src);
+function normalizeSvgSrc(path: string): Promise<string> {
+  const cached = normalizedSvgSrcCache.get(path);
   if (cached) return cached;
-  const task = fetch(src)
+  const task = fetch(`${API_BASE_URL}${path}`)
     .then((res) => res.text())
     .then((text) => {
       const normalized = normalizeSvgText(text);
-      if (!normalized) return src;
+      if (!normalized) return `${API_BASE_URL}${path}`;
       return URL.createObjectURL(new Blob([normalized], { type: 'image/svg+xml' }));
     })
-    .catch(() => src);
-  normalizedSvgSrcCache.set(src, task);
+    .catch(() => `${API_BASE_URL}${path}`);
+  normalizedSvgSrcCache.set(path, task);
   return task;
 }
 
@@ -159,14 +159,17 @@ export function ProductLogo({ code, name, imgClassName, letterClassName }: Produ
     loadLogoMap().then((map) => {
       const path = map.get(code) ?? '';
       if (!mounted) return;
-      const src = path ? `${API_BASE_URL}${path}` : '';
       // SVG 品种图先归一化（修复 pattern 结构渲染不一致/黑底），失败时回退原图地址
       if (path.toLowerCase().endsWith('.svg')) {
-        void normalizeSvgSrc(src).then((normalizedSrc) => {
-          if (mounted) setDbLogo(normalizedSrc);
-        });
+        normalizeSvgSrc(path)
+          .then((src) => {
+            if (mounted) setDbLogo(src);
+          })
+          .catch(() => {
+            if (mounted) setDbLogo(path);
+          });
       } else {
-        setDbLogo(src);
+        setDbLogo(path);
       }
     });
     return () => {
@@ -177,7 +180,7 @@ export function ProductLogo({ code, name, imgClassName, letterClassName }: Produ
   if (dbLogo && !dbFailed) {
     return (
       <img
-        src={dbLogo}
+        src={`${API_BASE_URL}${dbLogo}`}
         alt={name || code}
         crossOrigin="anonymous"
         className={imgClassName ?? 'h-full w-full object-cover'}

@@ -19,6 +19,8 @@ apiClient.interceptors.request.use(config => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
+  // 统一上报客户端端口：后端据此标记订单「交易平台」，不依赖各下单调用点自行传参
+  config.headers['X-Client-Platform'] = 'app';
   return config;
 }, error => {
   return Promise.reject(error);

@@ -5,11 +5,12 @@ import { track } from '../../utils/track';
 import { NavigationHeader } from './components/NavigationHeader';
 import type { Product } from './components/NavigationHeader';
 import { TradingChart, type TradingQuoteSummary, type ChartViewMode } from './components/TradingChart';
-import { TradingControls } from './components/TradingControls';
+import { TradingControls, type OrderType, type PendingConditionalOrder } from './components/TradingControls';
 import { MarketOverview } from './components/MarketOverview';
 import { CoinIntroduction } from './components/CoinIntroduction';
 import { TradingHours } from './components/TradingHours';
 import { TimeSelector } from './components/TimeSelector';
+import { TriggerTimeSelector } from './components/TriggerTimeSelector';
 import { AlertDialog } from '../../components/AlertDialog';
 import { ShareSheet } from '../../components/ShareSheet';
 import { ProductLogo } from '../../components/ProductLogo';
@@ -54,6 +55,12 @@ const markTradeGuideTriggered = () => {
     // Storage can be unavailable in restricted browser contexts.
   }
 };
+/** 定时单默认触发时刻：当前时间 + N 分钟（本地时区，datetime-local 格式） */
+const defaultTriggerAt = (minutes = 5): string => {
+  const target = new Date(Date.now() + minutes * 60000);
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${target.getFullYear()}-${pad(target.getMonth() + 1)}-${pad(target.getDate())}T${pad(target.getHours())}:${pad(target.getMinutes())}`;
+};
 interface TradingDetailProps {
   onBack: () => void;
   initialStock?: string;
@@ -73,10 +80,17 @@ export function TradingDetail({
   } = useAccount(); // 从 context 获取 accountId
   const navigate = useNavigate();
   const [showTimeSelector, setShowTimeSelector] = useState(false);
+  const [showTriggerTimeSelector, setShowTriggerTimeSelector] = useState(false);
   // 引导赠金弹窗：走完交易引导（下单成功弹窗关闭）或欢迎弹窗点击「暂时跳过」后展示
   const [showGuideBonusModal, setShowGuideBonusModal] = useState(false);
   const [selectedTime, setSelectedTime] = useState('00:30');
   const [tempSelectedTime, setTempSelectedTime] = useState('00:30');
+  // 订单类型：默认市价（保持组件紧凑），切换到限价/定时才补充对应输入
+  const [orderType, setOrderType] = useState<OrderType>('market');
+  const [triggerPrice, setTriggerPrice] = useState('');
+  const [triggerAt, setTriggerAt] = useState('');
+  // 当前品种的待触发条件单（服务端限制同一品种仅一笔）
+  const [pendingOrders, setPendingOrders] = useState<PendingConditionalOrder[]>([]);
   // 后端/订单金额一律 USD 记账，投资输入框为展示币种（持仓页所选币种）口径：换算为输入字符串
   const usdToDisplayInput = (usd: number) => String(Math.max(0, accountToDisplayAmount(usd)));
   // 用户是否手动改过投资金额：未改过时默认金额跟随后台配置/币种切换刷新
@@ -305,6 +319,41 @@ export function TradingDetail({
   // 结算闭包内读取最新交易配置
   const tradingConfigRef = useRef<TradingConfig | null>(null);
   tradingConfigRef.current = tradingConfig;
+
+  // 条件单基础值：触发价精度沿用品种小数位，限价默认跟随当前价
+  const priceDecimals = Number(tradingConfig?.decimals ?? 2);
+  const currentQuotePrice = latestPrice || selectedProduct?.price || 0;
+  const loadPendingOrders = async () => {
+    try {
+      const response = await apiClient.get('/trade/conditional-orders', {
+        params: { accountType, stockCode: selectedStock }
+      });
+      const data = extractData<PendingConditionalOrder[]>(response);
+      setPendingOrders(Array.isArray(data) ? data : []);
+    } catch {
+      // 条件单列表不可用不阻塞市价交易
+      setPendingOrders([]);
+    }
+  };
+  useEffect(() => {
+    void loadPendingOrders();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [accountType, selectedStock]);
+  // 待触发单轮询：存在委托时每 10s 刷新列表（触发/过期后自动从待触发卡与 K 线标记中移除）
+  useEffect(() => {
+    if (pendingOrders.length === 0) return;
+    const timer = window.setInterval(() => {
+      void loadPendingOrders();
+    }, 10000);
+    return () => window.clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingOrders.length, accountType, selectedStock]);
+  // 切换品种：条件单输入与类型复位为市价，避免把上一个品种的触发条件带过来
+  useEffect(() => {
+    setOrderType('market');
+    setTriggerPrice('');
+    setTriggerAt('');
+  }, [selectedStock]);
 
   // 当 initialStock 真正变化时才同步 selectedStock。
   // 注意不能用「首次跳过」ref 标记：StrictMode 下 effect 会重放，标记被消费后重放仍会执行，
@@ -766,7 +815,77 @@ export function TradingDetail({
       message: msg || tx("创建订单失败，请稍后重试")
     });
   };
+  /** 切换订单类型：首次进入限价/定时时补齐默认值，避免空输入 */
+  const handleOrderTypeChange = (type: OrderType) => {
+    setOrderType(type);
+    if (type === 'limit' && !triggerPrice.trim() && currentQuotePrice > 0) {
+      setTriggerPrice(currentQuotePrice.toFixed(priceDecimals));
+    }
+    if (type === 'time' && !triggerAt) {
+      setTriggerAt(defaultTriggerAt(5));
+    }
+  };
+  /**
+   * 条件单本地校验与提交参数（口径与 web 端 OrderPanel 一致）：
+   * 限价需方向正确且偏离 ≤20%；定时需晚于当前时间且不超过 24 小时、按分钟整分触发。
+   */
+  const resolveConditionalPayload = (direction: 'bull' | 'bear'):
+    | { error: string }
+    | { payload: Record<string, unknown> } => {
+    if (orderType === 'market') return { payload: {} };
+    if (orderType === 'limit') {
+      const price = Number(triggerPrice);
+      if (!triggerPrice.trim() || !Number.isFinite(price) || price <= 0) {
+        return { error: tx("请输入触发价") };
+      }
+      if (currentQuotePrice > 0) {
+        if (Math.abs(price - currentQuotePrice) / currentQuotePrice > 0.2) {
+          return { error: tx("触发价偏离当前价过大") };
+        }
+        if (direction === 'bull' && price < currentQuotePrice) {
+          return { error: tx("看涨触发价不能低于当前价") };
+        }
+        if (direction === 'bear' && price > currentQuotePrice) {
+          return { error: tx("看跌触发价不能高于当前价") };
+        }
+      }
+      return { payload: { orderType: 'limit', triggerPrice: price } };
+    }
+    const rawTs = Date.parse(triggerAt);
+    const minuteTs = Math.floor(rawTs / 60000) * 60000;
+    if (!Number.isFinite(rawTs) || minuteTs <= Date.now()) {
+      return { error: tx("触发时间需晚于当前时间") };
+    }
+    if (minuteTs > Date.now() + 24 * 3600 * 1000) {
+      return { error: tx("触发时间不能超过当前时间24小时") };
+    }
+    return { payload: { orderType: 'time', triggerTime: new Date(minuteTs).toISOString() } };
+  };
+  /** 撤销待触发条件单：成功后刷新列表与余额（解冻资金） */
+  const handleCancelConditional = async (orderId: number) => {
+    try {
+      await apiClient.post(`/trade/order/${orderId}/cancel`);
+      setAlertDialog({
+        isOpen: true,
+        title: tx("提示"),
+        message: tx("条件单已撤销")
+      });
+      void loadPendingOrders();
+      void refreshBalances();
+    } catch {
+      setAlertDialog({
+        isOpen: true,
+        title: tx("提示"),
+        message: tx("撤销失败，请稍后重试")
+      });
+    }
+  };
   const handleBullTrade = async () => {
+    const conditional = resolveConditionalPayload('bull');
+    if ('error' in conditional) {
+      setAlertDialog({ isOpen: true, title: tx("提示"), message: conditional.error });
+      return;
+    }
     if (tradingClosed) {
       setAlertDialog({
         isOpen: true,
@@ -872,11 +991,27 @@ export function TradingDetail({
         tradeType: 'bull',
         investmentAmount: amountUsd,
         durationSeconds: seconds,
-        // 开仓点K线时间（行情源口径）：持久化到订单，切页/刷新后据此精确恢复开仓标识
-        entryChartTime: requestedEntryPoint?.time,
+        // 条件单由服务端在触发瞬间写入 K 线时间锚点，市价单沿用客户端下单时的点
+        entryChartTime: orderType === 'market' ? requestedEntryPoint?.time : undefined,
+        ...conditional.payload,
+        // 下单端口标记：后台订单列表按「交易平台」区分 APP 端 / Web 端
+        platform: 'app',
         accountId: guideActiveRef.current && demoAccountId ? demoAccountId : accountId // 引导流程强制使用模拟账户，避免真实账户余额不足打断引导
       });
       const orderData = extractData(response);
+      // 条件单不立即开仓：提示已创建并刷新待触发列表，不进入倒计时/持仓态
+      if (orderType !== 'market') {
+        setAlertDialog({
+          isOpen: true,
+          title: tx("提示"),
+          message: orderType === 'limit'
+            ? tx("限价单已创建，价格达到触发价后自动开仓")
+            : tx("时间单已创建，到达触发时刻后自动开仓")
+        });
+        void refreshBalances();
+        void loadPendingOrders();
+        return;
+      }
       syncChartForActiveTrade();
       const entryPoint = requestedEntryPoint;
       const nextOrder = {
@@ -925,6 +1060,11 @@ export function TradingDetail({
     }
   };
   const handleBearTrade = async () => {
+    const conditional = resolveConditionalPayload('bear');
+    if ('error' in conditional) {
+      setAlertDialog({ isOpen: true, title: tx("提示"), message: conditional.error });
+      return;
+    }
     if (tradingClosed) {
       setAlertDialog({
         isOpen: true,
@@ -1030,11 +1170,27 @@ export function TradingDetail({
         tradeType: 'bear',
         investmentAmount: amountUsd,
         durationSeconds: seconds,
-        // 开仓点K线时间（行情源口径）：持久化到订单，切页/刷新后据此精确恢复开仓标识
-        entryChartTime: requestedEntryPoint?.time,
+        // 条件单由服务端在触发瞬间写入 K 线时间锚点，市价单沿用客户端下单时的点
+        entryChartTime: orderType === 'market' ? requestedEntryPoint?.time : undefined,
+        ...conditional.payload,
+        // 下单端口标记：后台订单列表按「交易平台」区分 APP 端 / Web 端
+        platform: 'app',
         accountId: guideActiveRef.current && demoAccountId ? demoAccountId : accountId // 引导流程强制使用模拟账户，避免真实账户余额不足打断引导
       });
       const orderData = extractData(response);
+      // 条件单不立即开仓：提示已创建并刷新待触发列表，不进入倒计时/持仓态
+      if (orderType !== 'market') {
+        setAlertDialog({
+          isOpen: true,
+          title: tx("提示"),
+          message: orderType === 'limit'
+            ? tx("限价单已创建，价格达到触发价后自动开仓")
+            : tx("时间单已创建，到达触发时刻后自动开仓")
+        });
+        void refreshBalances();
+        void loadPendingOrders();
+        return;
+      }
       syncChartForActiveTrade();
       const entryPoint = requestedEntryPoint;
       const nextOrder = {
@@ -1376,7 +1532,7 @@ export function TradingDetail({
       setLatestPrice(price);
       setLatestTime(time);
       setLatestPointSequence(sequence);
-    }} onQuoteUpdate={setQuoteSummary} profitLoss={accountToDisplayAmount(selectedProfitLoss)} showProfit={showCompletedProfit} />
+    }} onQuoteUpdate={setQuoteSummary} conditionalOrders={pendingOrders} profitLoss={accountToDisplayAmount(selectedProfitLoss)} showProfit={showCompletedProfit} />
 
       {/* TradingControls 的 balance/expectedProfit 契约为 USD 基准（内部 ×rate 换算展示币种），后端余额/收益即 USD 直接传入 */}
       <TradingControls selectedTime={selectedTime} investmentAmount={investmentAmount} tradeStatus={tradeStatus} countdown={countdown} balance={balance} expectedProfit={displayProfit} expectedProfitText={!tradingConfig && tradeStatus === 'idle' ? '--' : undefined} tradeDisabled={!quoteAvailable || !tradingConfig} settlementPending={settlementPending && (tradeStatus === 'bull' || tradeStatus === 'bear')} profitRate={profitRate} actualProfitLoss={actualProfitLoss} onTimeClick={() => {
@@ -1388,13 +1544,15 @@ export function TradingDetail({
       // 用户手动改过金额：默认金额不再自动覆盖
       investmentTouchedRef.current = true;
       setInvestmentAmount(value);
-    }} onBullTrade={handleBullTrade} onBearTrade={handleBearTrade} onResetTrade={handleResetTrade} guideStep={guideStep} onGuideStepChange={setGuideStep} />
+    }} onBullTrade={handleBullTrade} onBearTrade={handleBearTrade} onResetTrade={handleResetTrade} orderType={orderType} onOrderTypeChange={handleOrderTypeChange} orderTypeDisabled={guideStep >= 0} triggerPrice={triggerPrice} onTriggerPriceChange={setTriggerPrice} triggerAt={triggerAt} onOpenTriggerTimePicker={() => setShowTriggerTimeSelector(true)} currentPrice={currentQuotePrice} priceDecimals={priceDecimals} pendingOrders={pendingOrders} onCancelConditional={handleCancelConditional} guideStep={guideStep} onGuideStepChange={setGuideStep} />
 
       <MarketOverview stockCode={selectedStock} price={latestPrice || selectedProduct?.price || 0} />
       <CoinIntroduction stockCode={selectedStock} />
       <TradingHours stockCode={selectedStock} sessionGroups={tradingConfig?.tradingHours} />
 
       <TimeSelector isOpen={showTimeSelector} selectedTime={selectedTime} tempSelectedTime={tempSelectedTime} timeOptions={timeOptions} onClose={() => setShowTimeSelector(false)} onSelectTime={setTempSelectedTime} onConfirm={handleConfirmTime} />
+
+      <TriggerTimeSelector isOpen={showTriggerTimeSelector} value={triggerAt} onClose={() => setShowTriggerTimeSelector(false)} onConfirm={setTriggerAt} />
 
       <AlertDialog isOpen={alertDialog.isOpen} title={alertDialog.title} message={alertDialog.message} actionText={alertDialog.actionText} onAction={alertDialog.onAction} onClose={() => setAlertDialog({
       isOpen: false,

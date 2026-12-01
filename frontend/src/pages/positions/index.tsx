@@ -35,6 +35,8 @@ interface Position {
   expectedCloseTime: string;
   profitRate: number;
   status: string;
+  /** 订单类型：限价/定时触发的持仓用于在列表展示来源标签 */
+  orderType?: 'market' | 'limit' | 'time';
 }
 interface HistoryRecord {
   id: number;
@@ -52,9 +54,22 @@ interface HistoryRecord {
   profitRate?: number;
   openTime?: string;
   closeTime: string;
+  /** 订单类型：限价/定时触发来源 */
+  orderType?: 'market' | 'limit' | 'time';
 }
-interface BalanceSummary {
-  balance: number;
+/** 待触发条件单（GET /trade/conditional-orders，限价/定时） */
+interface PendingConditionalOrder {
+  id: number;
+  stockCode: string;
+  stockName?: string | null;
+  tradeType: 'bull' | 'bear';
+  orderType: 'limit' | 'time';
+  investmentAmount: number;
+  triggerPrice?: number | null;
+  triggerTime?: string | null;
+  createdAt?: string | null;
+}
+interface BalanceSummary {  balance: number;
   frozenBalance: number;
   availableBalance: number;
   totalProfit: number;
@@ -93,6 +108,8 @@ interface DashboardSummary {
   historyOrders: HistoryRecord[];
   /** 已结算订单总数（分页总数，historyOrders 仅返回第一页） */
   historyTotal?: number;
+  /** 当前账户待触发条件单数量（限价/定时），用于「交易中」Tab 角标 */
+  conditionalCount?: number;
   serverTime: string;
 }
 
@@ -289,6 +306,12 @@ export default function PositionsPage() {
   } = useTradeColors();
   const [activeTab, setActiveTab] = useState<PositionTab>('all');
   const [positions, setPositions] = useState<Position[]>([]);
+  // 待触发条件单：独立接口拉取（dashboard.openOrders 只含已开仓订单）
+  const [pendingOrders, setPendingOrders] = useState<PendingConditionalOrder[]>([]);
+  const [cancellingConditionalId, setCancellingConditionalId] = useState<number | null>(null);
+  const [nowTick, setNowTick] = useState(() => Date.now());
+  // 待触发条件单数量（dashboard 下发）：用于「交易中」Tab 角标
+  const [conditionalCount, setConditionalCount] = useState(0);
   const [historyRecords, setHistoryRecords] = useState<HistoryRecord[]>([]);
   // 订单分页：当前可见条数 / 已结算订单总数（后台下发）/ 加载更多请求中
   const [visibleOrderCount, setVisibleOrderCount] = useState(ORDER_PAGE_SIZE);
@@ -397,6 +420,7 @@ export default function PositionsPage() {
     // 已结算订单：与已加载的分页数据合并去重，避免 8s 轮询把「加载更多」拉到的数据截断回第一页
     setHistoryRecords(prev => mergeHistoryOrders(dashboardData.historyOrders, prev, serverPagesLoadedRef.current));
     setHistoryTotal(Number(dashboardData.historyTotal || 0));
+    setConditionalCount(Number(dashboardData.conditionalCount || 0));
     setTodayProfitLoss(Number(dashboardData.stats?.todayProfitLoss || 0));
     setTodayPnlByType({
       real: Number(dashboardData.todayPnl?.real || 0),
@@ -632,6 +656,55 @@ export default function PositionsPage() {
     setCardView(accountType);
   }, [accountType]);
 
+  /** 拉取待触发条件单（限价/定时）：独立于 dashboard，避免影响已开仓列表口径 */
+  const loadConditionalOrders = async () => {
+    try {
+      const response = await apiClient.get('/trade/conditional-orders', {
+        params: { accountType }
+      });
+      const data = extractData<PendingConditionalOrder[]>(response);
+      setPendingOrders(Array.isArray(data) ? data : []);
+    } catch {
+      // 条件单接口不可用不影响已开仓/历史订单展示
+      setPendingOrders([]);
+    }
+  };
+  useEffect(() => {
+    void loadConditionalOrders();
+    // 条件单可能被服务端触发/过期，定时刷新保证待触发区与真实状态一致
+    const timer = window.setInterval(() => {
+      void loadConditionalOrders();
+    }, 15000);
+    return () => window.clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [accountType]);
+  // 定时委托的距触发倒计时每秒刷新（仅存在定时待触发时启用）
+  useEffect(() => {
+    if (!pendingOrders.some(order => order.orderType === 'time')) return;
+    const timer = window.setInterval(() => setNowTick(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [pendingOrders]);
+  /** 撤销待触发条件单：成功后移除卡片并提示（冻结资金由服务端解冻） */
+  const handleCancelConditional = async (orderId: number) => {
+    if (cancellingConditionalId != null) return;
+    setCancellingConditionalId(orderId);
+    try {
+      await apiClient.post(`/trade/order/${orderId}/cancel`);
+      setPendingOrders(prev => prev.filter(order => order.id !== orderId));
+      setToast({
+        message: tx("条件单已撤销"),
+        type: 'success'
+      });
+    } catch {
+      setToast({
+        message: tx("撤销失败，请稍后重试"),
+        type: 'error'
+      });
+    } finally {
+      setCancellingConditionalId(null);
+    }
+  };
+
   // 「加载更多」：优先放大可见条数；本地数据不够且服务端还有更多时，按页拉取（每页 50 条）
   const loadMoreOrders = async () => {
     if (loadingMore) return;
@@ -655,7 +728,10 @@ export default function PositionsPage() {
           if (Number.isFinite(Number(payload.total))) {
             setHistoryTotal(Number(payload.total));
           }
-          const items = Array.isArray(payload.items) ? payload.items : [];
+          // 分页接口未带状态过滤：仅保留已结束订单，避免待触发/持仓中订单混入历史列表造成重复
+          const items = (Array.isArray(payload.items) ? payload.items : []).filter(
+            item => item.status !== 'trigger_pending' && item.status !== 'open'
+          );
           if (items.length > 0) {
             serverPagesLoadedRef.current = Math.max(serverPagesLoadedRef.current, nextPage);
             setHistoryRecords(prev => {
@@ -732,6 +808,32 @@ export default function PositionsPage() {
       return `+${formatUsdBasedAmount(investment * rate / 100)}`;
     }
     return formatUsdBasedAmount(-investment);
+  };
+
+  // 待触发区：仅在「全部 / 交易中」Tab 展示（待触发属于进行中的委托）
+  const showPendingSection = pendingOrders.length > 0 && (activeTab === 'all' || activeTab === 'trading');
+  const pad2 = (value: number) => String(value).padStart(2, '0');
+  /** 待触发目标：限价=≥/≤ 触发价；定时=MM-DD HH:mm（本地时区，不展示年份） */
+  const formatPendingTarget = (order: PendingConditionalOrder) => {
+    if (order.orderType === 'limit') {
+      return `${order.tradeType === 'bull' ? '≥' : '≤'} ${Number(order.triggerPrice ?? 0).toFixed(2)}`;
+    }
+    const date = order.triggerTime ? new Date(order.triggerTime) : null;
+    if (!date || Number.isNaN(date.getTime())) return '--';
+    return `${pad2(date.getMonth() + 1)}-${pad2(date.getDate())} ${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+  };
+  /** 距触发：定时=时:分倒计时；限价=距离触发价的比例（有实时价时） */
+  const formatPendingDistance = (order: PendingConditionalOrder) => {
+    if (order.orderType === 'time') {
+      const target = order.triggerTime ? new Date(order.triggerTime).getTime() : NaN;
+      if (!Number.isFinite(target)) return '--:--';
+      const diff = Math.max(0, target - nowTick);
+      return `${pad2(Math.floor(diff / 3600000))}:${pad2(Math.floor(diff % 3600000 / 60000))}`;
+    }
+    const price = Number(order.triggerPrice ?? 0);
+    const current = Number(liveQuotePrices[order.stockCode] ?? 0);
+    if (!(price > 0) || !(current > 0)) return '--';
+    return `${(Math.abs(price - current) / current * 100).toFixed(2)}%`;
   };
 
   // 过滤订单
@@ -813,6 +915,7 @@ export default function PositionsPage() {
                 <div className="hide-scroll flex gap-2.5 overflow-x-auto">
                   {positionTabs.map(tab => <button key={tab.key} onClick={() => setActiveTab(tab.key)} className={`px-4 py-1.5 rounded-[20px] text-[13px] whitespace-nowrap transition-all duration-300 font-medium shrink-0 ${activeTab === tab.key ? 'bg-[#6c48f5] text-white shadow-[0_4px_10px_rgba(108,72,245,0.3)]' : 'bg-[#1a1a24] text-[#8a8a93] hover:text-white hover:bg-[#2a2a36]'}`}>
                       {tx(tab.labelKey)}
+                      {tab.key === 'trading' && conditionalCount > 0 && <span className="ms-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#f59e0b] px-1 text-[10px] font-bold leading-none text-[#14141c]">{conditionalCount}</span>}
                     </button>)}
                 </div>
               </div>}
@@ -943,6 +1046,12 @@ export default function PositionsPage() {
             })()}
           </div>
 
+          {/* 冻结金额：持仓 + 待触发委托占用的资金，撤单/结算后自动回落 */}
+          {(viewBalance.frozenBalance || 0) > 0 && <div className="-mt-3 mb-5 flex items-center gap-1.5 text-[12px] text-[#8a8a93]">
+              <span>{tx("冻结")}</span>
+              <span className="font-mono font-bold text-white/80">{formatUsdBasedAmount(viewBalance.frozenBalance)}</span>
+            </div>}
+
           <div className="grid grid-cols-[1fr_1.35fr] gap-y-5">
             {cardView === 'demo' ? <>
               <div>
@@ -1012,12 +1121,68 @@ export default function PositionsPage() {
         <div className="hide-scroll flex gap-2.5 overflow-x-auto">
           {positionTabs.map(tab => <button key={tab.key} onClick={() => setActiveTab(tab.key)} className={`px-4 py-1.5 rounded-[20px] text-[13px] whitespace-nowrap transition-all duration-300 font-medium shrink-0 ${activeTab === tab.key ? 'bg-[#6c48f5] text-white shadow-[0_4px_10px_rgba(108,72,245,0.3)]' : 'bg-[#1a1a24] text-[#8a8a93] hover:text-white hover:bg-[#2a2a36]'}`}>
               {tx(tab.labelKey)}
+              {tab.key === 'trading' && conditionalCount > 0 && <span className="ms-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#f59e0b] px-1 text-[10px] font-bold leading-none text-[#14141c]">{conditionalCount}</span>}
             </button>)}
         </div>
       </div>
 
       {/* Orders List */}
       <div className="flex flex-col gap-3 px-6 py-2 pb-[132px]">
+          {/* 待触发委托（限价/定时）：卡片样式与已开仓订单一致，支持直接撤单 */}
+          {showPendingSection && <div className="flex flex-col gap-3">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-[13px] font-medium text-[#8a8a93]">{tx("待触发委托")}</span>
+                <span className="font-mono text-[12px] text-[#8a8a93]">{pendingOrders.length}</span>
+              </div>
+              {pendingOrders.map(order => {
+              const tradeTone = getTradeTone(order.tradeType);
+              const isLimit = order.orderType === 'limit';
+              return <div key={order.id} onClick={() => navigate(`/positions/order/${order.id}`)} className="bg-[#14141c] rounded-[20px] p-4 flex flex-col gap-3 border-[0.5px] border-white/5 shadow-sm hover:border-white/10 transition-colors cursor-pointer">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-[28px] h-[28px] rounded-full flex items-center justify-center shrink-0 shadow-[0_4px_8px_rgba(0,0,0,0.2)] overflow-hidden bg-white">
+                          <ProductLogo code={order.stockCode} letterClassName="text-[11px]" />
+                        </div>
+                        <span className="text-[15px] font-semibold text-white/90 tracking-tight truncate">
+                          {getLocalizedProductName(getFallbackProductInfo(order.stockCode), order.stockCode)}
+                        </span>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-[#f59e0b]/15 px-2 py-0.5 text-[11px] font-bold text-[#f59e0b]">{tx("待触发")}</span>
+                    </div>
+                    <div className="flex items-end justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="text-[11px] text-[#8a8a93]">{isLimit ? tx("触发价") : tx("触发时刻")}</div>
+                        <div className="mt-0.5 font-mono text-[16px] font-bold text-white truncate">{formatPendingTarget(order)}</div>
+                      </div>
+                      <div className="shrink-0 text-end">
+                        <div className="text-[11px] text-[#8a8a93]">{isLimit ? tx("距触发价") : tx("距触发")}</div>
+                        <div className={`mt-0.5 font-mono text-[13px] font-bold ${tradeTone === 'red' ? 'text-[#ef4444]' : 'text-[#10b981]'}`}>{formatPendingDistance(order)}</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between border-t border-white/5 pt-3">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className={`text-[11px] px-2 py-0.5 rounded-[6px] font-bold tracking-wider whitespace-nowrap shrink-0 ${tradeTone === 'red' ? 'bg-[#ef4444]/15 text-[#ef4444] border border-[#ef4444]/20' : 'bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/20'}`}>
+                          {order.tradeType === 'bull' ? tx("看涨") : tx("看跌")}
+                        </span>
+                        <span className="text-[11px] text-[#8a8a93]">{isLimit ? tx("限价单") : tx("定时单")}</span>
+                        <span className="text-white/90 font-mono text-[13px] font-medium truncate">{formatUsdBasedAmount(order.investmentAmount)}</span>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={cancellingConditionalId === order.id}
+                        onClick={event => {
+                          event.stopPropagation();
+                          void handleCancelConditional(order.id);
+                        }}
+                        className="shrink-0 h-[30px] rounded-[10px] border border-[#ef4444]/60 px-3 text-[12px] font-bold text-[#ef4444] transition-transform active:scale-95 disabled:opacity-60"
+                      >
+                        {cancellingConditionalId === order.id ? tx("加载中...") : tx("撤单")}
+                      </button>
+                    </div>
+                  </div>;
+            })}
+            </div>}
+
           <AnimatePresence mode="popLayout">
             {loading ? <div className="text-center py-12 text-[#8a8a93]">{tx("加载中...")}</div> : filteredOrders.length === 0 ? <div className="py-20 flex flex-col items-center justify-center text-[#8a8a93]">
                 <History size={48} strokeWidth={1} className="mb-4 opacity-20" />
@@ -1040,12 +1205,16 @@ export default function PositionsPage() {
             duration: 0.2
           }} className="bg-[#14141c] rounded-[20px] p-4 flex flex-col gap-4 border-[0.5px] border-white/5 shadow-sm hover:border-white/10 transition-colors cursor-pointer" onClick={() => isTrading ? navigate(`/trading?stock=${order.stockCode}&orderId=${order.id}`) : navigate(`/positions/order/${order.id}`)}>
                     <div className="flex justify-between items-center">
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex min-w-0 items-center gap-2.5">
                         <div className="w-[28px] h-[28px] rounded-full flex items-center justify-center shrink-0 shadow-[0_4px_8px_rgba(0,0,0,0.2)] overflow-hidden bg-white">
                           <ProductLogo code={order.stockCode} letterClassName="text-[11px]" />
                         </div>
-                        <span className="text-[15px] font-semibold text-white/90 tracking-tight">
+                        <span className="truncate text-[15px] font-semibold text-white/90 tracking-tight">
                             {getLocalizedProductName(getFallbackProductInfo(order.stockCode), order.stockCode)}
+                        </span>
+                        {/* 方向标签放在品种名称后，右侧留给盈亏/倒计时 */}
+                        <span className={`text-[11px] px-2 py-0.5 rounded-[6px] font-bold tracking-wider whitespace-nowrap shrink-0 ${tradeTone === 'red' ? 'bg-[#ef4444]/15 text-[#ef4444] border border-[#ef4444]/20' : 'bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/20'}`}>
+                          {order.tradeType === 'bull' ? tx("看涨") : tx("看跌")}
                         </span>
                       </div>
 
@@ -1096,8 +1265,9 @@ export default function PositionsPage() {
                         <span className="text-white/90 font-mono text-[14px] font-medium">
                           {formatUsdBasedAmount(order.investmentAmount)}
                         </span>
-                        <span className={`text-[11px] px-2 py-0.5 rounded-[6px] font-bold tracking-wider whitespace-nowrap shrink-0 ${tradeTone === 'red' ? 'bg-[#ef4444]/15 text-[#ef4444] border border-[#ef4444]/20' : 'bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/20'}`}>
-                          {order.tradeType === 'bull' ? tx("看涨") : tx("看跌")}
+                        {/* 订单类型标签：市价 / 限价 / 时间（条件单来源用琥珀色强调） */}
+                        <span className={`text-[11px] px-2 py-0.5 rounded-[6px] font-bold tracking-wider whitespace-nowrap shrink-0 border ${order.orderType === 'limit' || order.orderType === 'time' ? 'bg-[#f59e0b]/15 text-[#f59e0b] border-[#f59e0b]/20' : 'bg-white/[0.06] text-white/60 border-white/10'}`}>
+                          {order.orderType === 'limit' ? tx("限价") : order.orderType === 'time' ? tx("时间") : tx("市价")}
                         </span>
                       </div>
                     </div>

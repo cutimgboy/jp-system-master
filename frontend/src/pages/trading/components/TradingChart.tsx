@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Share2, Settings2, ChevronRight } from 'lucide-react';
 import { devWarnOnce } from '../../../utils/devLog';
-import { KLineChart, type KLineData, type ChartType } from './KLineChart';
+import { KLineChart, type KLineData, type ChartType, type ConditionalMarker } from './KLineChart';
 import { CandlePreview, TrendPreview, CheckBadge, resolvePreviewColors } from './ChartSettingsPreview';
 import { API_BASE_URL, apiClient, extractData } from '../../../utils/api';
 import { useTradeColors } from '../../../contexts/TradeColorContext';
@@ -49,6 +49,8 @@ interface TradingChartProps {
   viewMode?: ChartViewMode;
   /** 当前图表类型（受控：实时视图不支持蜡烛图） */
   chartType?: ChartType;
+  /** 待触发条件单标记：限价=触发价水平线，定时=触发时刻垂直线 */
+  conditionalOrders?: ConditionalMarker[];
   onViewModeChange?: (mode: ChartViewMode) => void;
   onChartTypeChange?: (type: ChartType) => void;
 }
@@ -77,6 +79,7 @@ export function TradingChart({
   paused,
   viewMode: viewModeProp = 'rt',
   chartType: chartTypeProp = 'area',
+  conditionalOrders = [],
   onViewModeChange,
   onChartTypeChange
 }: TradingChartProps) {
@@ -590,7 +593,7 @@ export function TradingChart({
 
       {/* Chart：行情不可用时如实显示占位，不使用模拟行情 */}
       <div className="absolute inset-0 pt-[84px] pb-[92px] flex items-center justify-center">
-        {hasQuote || historyData && historyData.length > 0 ? <KLineChart data={activeData} currentPrice={currentPrice} countdownTime={countdown} entryPrice={entryPrice} entryTime={entryTime} entryPointSequence={entryPointSequence} tradeType={tradeType} profitLoss={profitLoss} showProfit={showProfit} chartType={effectiveChartType} isRealtime={viewModeProp === 'rt'} barSeconds={activeConfig?.barSeconds ?? 1} followSignal={followSignal} onFollowChange={setFollowing} onNeedOlder={handleNeedOlder} getTrendColor={isUp => getToneColor(getTrendTone(isUp))} getProfitColor={value => getToneColor(getProfitTone(value))} getTradeColor={type => getToneColor(getTradeTone(type))} /> : <div className="flex flex-col items-center gap-2 text-[#8a8a93]">
+        {hasQuote || historyData && historyData.length > 0 ? <KLineChart data={activeData} currentPrice={currentPrice} countdownTime={countdown} entryPrice={entryPrice} entryTime={entryTime} entryPointSequence={entryPointSequence} tradeType={tradeType} profitLoss={profitLoss} showProfit={showProfit} chartType={effectiveChartType} isRealtime={viewModeProp === 'rt'} barSeconds={activeConfig?.barSeconds ?? 1} followSignal={followSignal} onFollowChange={setFollowing} onNeedOlder={handleNeedOlder} conditionalOrders={conditionalOrders} getTrendColor={isUp => getToneColor(getTrendTone(isUp))} getProfitColor={value => getToneColor(getProfitTone(value))} getTradeColor={type => getToneColor(getTradeTone(type))} /> : <div className="flex flex-col items-center gap-2 text-[#8a8a93]">
             <svg className="h-8 w-8 opacity-40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 3v18h18" />
               <path d="m7 14 4-4 4 3 5-6" />
@@ -618,8 +621,8 @@ export function TradingChart({
           五个色块 flex 均分剩余宽度（flex-1 + truncate），长语言标签（如越南语）下
           也不会超出容器宽度；设置按钮固定尺寸 shrink-0 */}
       <div className="absolute bottom-[52px] start-0 end-0 z-10 flex items-center gap-1 overflow-hidden px-4 pb-1">
-        {VIEW_MODES.map(mode => <button key={mode.key} onClick={() => handleViewModeChange(mode.key)} className={`h-[26px] min-w-0 flex-1 truncate rounded-full px-2 text-center text-[12px] leading-none transition-colors ${viewModeProp === mode.key ? 'bg-[#6c48f5] font-semibold text-white shadow-[0_2px_8px_rgba(108,72,245,0.4)]' : 'bg-white/[0.06] font-normal text-white/40 hover:bg-white/[0.1] hover:text-white/60 active:bg-white/[0.12]'}`}>
-            {tx(mode.label)}
+        {VIEW_MODES.map(mode => <button key={mode.key} onClick={() => handleViewModeChange(mode.key)} className={`h-[26px] min-w-0 flex-1 truncate rounded-full px-2 text-center text-[11px] leading-none transition-colors ${viewModeProp === mode.key ? 'bg-[#6c48f5] font-semibold text-white shadow-[0_2px_8px_rgba(108,72,245,0.4)]' : 'bg-white/[0.06] font-normal text-white/40 hover:bg-white/[0.1] hover:text-white/60 active:bg-white/[0.12]'}`}>
+            <span className="block truncate text-[11px]">{tx(mode.label)}</span>
           </button>)}
         <button aria-label={tx("图表设置")} onClick={() => setShowSettings(true)} className="ms-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.08] text-white/80 shadow-[0_2px_10px_rgba(0,0,0,0.4)] transition hover:bg-white/15 hover:text-white active:scale-95">
           <Settings2 size={14} />
