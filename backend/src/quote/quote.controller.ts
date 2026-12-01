@@ -125,6 +125,16 @@ export class QuoteController {
   }
 
   /**
+   * 行情页情绪指数：全部品种近 30 分钟买卖占比
+   * 数据来自 tick 链路的分钟滚动分桶（纯内存），不查询数据库
+   */
+  @Get('sentiment')
+  @ApiOperation({ summary: '获取全部品种的买卖盘情绪（看涨/看跌比例）' })
+  async getAllQuoteSentiment() {
+    return this.quoteService.getAllQuoteSentiment();
+  }
+
+  /**
    * 买卖盘情绪（APP 看涨/看跌比例条数据源）
    * 基于今日成交记录按交易方向聚合委托量：
    * 买一占比 = 买方向委托量 / (买方向委托量 + 卖方向委托量)
@@ -342,6 +352,20 @@ export class QuoteController {
     } catch (error) {
       throw new HttpException('测试价格计算失败', HttpStatus.INTERNAL_SERVER_ERROR);
     }
+  }
+
+  /**
+   * SSE 多品种行情推送（行情列表 / 自选页）
+   * 一次连接推送所有品种的 tick（1 秒节流批量下发），替代前端轮询全量快照
+   */
+  @Sse('stream/quotes/all')
+  @ApiOperation({ summary: 'SSE 多品种行情推送' })
+  @ApiResponse({
+    status: 200,
+    description: '成功建立 SSE 连接',
+  })
+  streamAllQuotes(): Observable<MessageEvent> {
+    return this.quoteService.streamAllQuotes();
   }
 
   /**

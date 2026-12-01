@@ -53,6 +53,17 @@ export class AccountOpenController {
       msg: '保存成功',
     };
   }
+
+  /** 当前用户登录日志（设置页-登录日志） */
+  @Get('login-logs')
+  async myLoginLogs(@CurrentUser() user, @Query('limit') limit?: string) {
+    const records = await this.accountOpenService.listLoginLogs(user.id, limit ? Number(limit) : undefined);
+    return {
+      data: records,
+      code: 0,
+      msg: '请求成功',
+    };
+  }
 }
 
 @Controller('admin/users')

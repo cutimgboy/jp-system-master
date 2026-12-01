@@ -9,7 +9,7 @@ import { formatAccountAmount } from '../../utils/currency';
 import { getFallbackProductInfo, getLocalizedProductName } from '../trading/productInfo';
 interface FundRecord {
   id: number;
-  type: 'deposit' | 'deposit_makeup' | 'adjust' | 'withdraw' | 'profit' | 'loss' | 'activity';
+  type: 'deposit' | 'deposit_makeup' | 'adjust' | 'withdraw' | 'profit' | 'loss' | 'activity' | 'conditional';
   amount: number;
   status: number;
   time: string;
@@ -94,11 +94,13 @@ export const activityRemarkText = (flow: Pick<AdminFundFlow, 'flowType' | 'remar
 // 资金流水接口记录（GET /account/fund-flows，人工调账/入金补录/活动奖励）
 export interface AdminFundFlow {
   id: number;
-  flowType: 'adjust' | 'deposit_makeup' | 'invite_reward' | 'rebate';
+  flowType: 'adjust' | 'deposit_makeup' | 'invite_reward' | 'rebate' | 'conditional_freeze';
   direction: 'in' | 'out';
   amount: number;
   flowNo?: string;
   balanceAfter?: number;
+  /** 流水状态：frozen=冻结中（条件单占用未释放），unfrozen=已解冻，success=已完成 */
+  status?: string;
   reasonKey?: string | null;
   remark?: string | null;
   createTime: string;
@@ -229,6 +231,25 @@ export function FundRecords() {
         } catch (error) {
           devWarnOnce(tx("获取资金记录失败:"), error);
         }
+        // 条件单冻结/解冻：限价/定时单创建即占用可用余额（未形成持仓），撤单/过期/失败后解冻；
+        // 后端单条流水口径（status 由 frozen 迁移为 unfrozen），归入「交易」分类展示
+        try {
+          const conditionalFlows = await fetchAdminFundFlows('conditional_freeze');
+          allRecords.push(...conditionalFlows.map(flow => {
+            const isFrozen = (flow.status || 'frozen') === 'frozen';
+            const amount = Math.abs(Number(flow.amount || 0));
+            return {
+              id: flow.id,
+              type: 'conditional' as const,
+              amount: isFrozen ? -amount : amount,
+              status: isFrozen ? 0 : 1,
+              time: flow.createTime,
+              description: isFrozen ? tx("条件单冻结") : tx("条件单解冻")
+            };
+          }));
+        } catch (error) {
+          devWarnOnce(tx("获取资金记录失败:"), error);
+        }
         try {
           // 交易资金记录仅展示真实账户订单：/trade/orders 默认返回模拟账户，须显式指定 accountType=real
           const tradeResponse = await apiClient.get('/trade/orders', {
@@ -278,9 +299,16 @@ export function FundRecords() {
     if (activeTab === 'withdraw') return record.type === 'withdraw';
     // 活动分类：邀请奖励 / 交易返佣等活动所得资金
     if (activeTab === 'activity') return record.type === 'activity';
-    return record.type === 'profit' || record.type === 'loss';
+    // 交易分类：已结算盈亏 + 条件单冻结/解冻
+    return record.type === 'profit' || record.type === 'loss' || record.type === 'conditional';
   });
   const getStatusDisplay = (record: FundRecord) => {
+    // 条件单冻结占用中 / 已解冻（撤单、过期、触发失败后自动退回可用余额）
+    if (record.type === 'conditional') {
+      return record.status === 0
+        ? <span className="flex items-center gap-1 text-[#f59e0b]"><Clock size={12} />{tx("冻结中")}</span>
+        : <span className="flex items-center gap-1 text-[#10b981]"><CheckCircle2 size={12} />{tx("已解冻")}</span>;
+    }
     if (record.type === 'profit' || record.type === 'loss') {
       return <span className="flex items-center gap-1 text-[#8a8a93]"><CheckCircle2 size={12} />{tx("已结算")}</span>;
     }
@@ -359,19 +387,21 @@ export function FundRecords() {
             || (record.type === 'adjust' ? record.amount >= 0 : false);
           const Icon = record.type === 'adjust' ? ArrowLeftRight
             : record.type === 'activity' ? Gift
+            : record.type === 'conditional' ? Clock
             : record.type === 'deposit' || record.type === 'deposit_makeup' ? Download
             : record.type === 'withdraw' ? Upload : isPositive ? TrendingUp : TrendingDown;
           const iconClass = record.type === 'adjust'
             ? 'bg-[#6c48f5]/10 text-[#6c48f5]'
             : record.type === 'activity'
               ? 'bg-[#f59e0b]/10 text-[#f59e0b]'
+              : record.type === 'conditional' ? 'bg-[#f59e0b]/10 text-[#f59e0b]'
               : record.type === 'deposit' || record.type === 'deposit_makeup' ? 'bg-[#10b981]/10 text-[#10b981]' : record.type === 'withdraw' ? 'bg-[#ef4444]/10 text-[#ef4444]' : isPositive ? 'bg-[#10b981]/10 text-[#10b981]' : 'bg-[#ef4444]/10 text-[#ef4444]';
           const amountText = isTrade
             ? formatAccountAmount(record.profitLoss || 0, { signed: true })
-            : record.type === 'adjust' || record.type === 'activity'
+            : record.type === 'adjust' || record.type === 'activity' || record.type === 'conditional'
               ? formatAccountAmount(record.amount, { signed: true })
               : formatAccountAmount(isPositive ? record.amount : -record.amount, { signed: true });
-          const amountClass = isTrade ? Number(record.profitLoss || 0) >= 0 ? 'text-[#10b981]' : 'text-[#ef4444]' : record.type === 'adjust' || record.type === 'activity' ? record.amount >= 0 ? 'text-[#10b981]' : 'text-[#ef4444]' : isPositive ? 'text-[#10b981]' : 'text-white';
+          const amountClass = isTrade ? Number(record.profitLoss || 0) >= 0 ? 'text-[#10b981]' : 'text-[#ef4444]' : record.type === 'adjust' || record.type === 'activity' || record.type === 'conditional' ? record.amount >= 0 ? 'text-[#10b981]' : 'text-[#ef4444]' : isPositive ? 'text-[#10b981]' : 'text-white';
           return <motion.button key={`${record.type}-${record.id}`} type="button" layout initial={{
             opacity: 0,
             y: 10

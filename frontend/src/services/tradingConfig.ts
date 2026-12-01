@@ -29,6 +29,8 @@ export interface TradingConfig {
   defaultInvestment?: Record<string, number>; // 各币种默认投资金额（键为币种代码，来自后台品种交易配置-默认金额）
   riskLimit: number; // 风控限额（USD），0 表示不限
   decimals: number; // 行情小数位
+  /** 限价条件单有效期（小时，默认 24，最多 168）：用于限价下单提示「有效期至」 */
+  limitExpireHours?: number;
   quoteSource?: string; // 报价源
   quoteStale?: boolean; // 行情是否延迟
   tradingOpen: boolean; // 是否处于可交易状态（时段 + 节假日综合判断）

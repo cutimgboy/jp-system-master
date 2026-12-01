@@ -384,6 +384,216 @@ export class MigrationService implements OnModuleInit {
           ],
           description: '交易订单表新增 entry_chart_time（开仓点K线时间锚点，用于切页/刷新后精确恢复开仓标识）与 result_acknowledged_at（结算结果确认时间，用于「重新交易」点击后刷新不回滚）',
         },
+        // 020: 行情权威状态表 + 订单结算状态（S0 止血：结算不再使用过期展示价）
+        {
+          name: '020-market-tick-state',
+          sqls: [
+            `
+              CREATE TABLE IF NOT EXISTS tick_state (
+                symbol VARCHAR(32) NOT NULL COMMENT '行情代码（products.code）',
+                price DECIMAL(20,8) NULL COMMENT '最近有效价格',
+                price_raw VARCHAR(32) NULL COMMENT '原始价格字符串',
+                ts BIGINT NOT NULL DEFAULT 0 COMMENT '行情源时间戳（毫秒）',
+                recv_ts BIGINT NOT NULL DEFAULT 0 COMMENT '本机接收时间戳（毫秒）',
+                seq BIGINT NOT NULL DEFAULT 0 COMMENT '行情源序列号',
+                epoch INT NOT NULL DEFAULT 0 COMMENT '采集任期（fencing）',
+                state VARCHAR(16) NOT NULL DEFAULT 'stale' COMMENT 'live/stale/halted',
+                stale_reason VARCHAR(32) NULL COMMENT '打标原因',
+                stale_since BIGINT NULL COMMENT '转为 stale 的时刻（毫秒）',
+                expected_ivl INT NOT NULL DEFAULT 1000 COMMENT '预期 tick 间隔（毫秒）',
+                updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '更新时间',
+                PRIMARY KEY (symbol),
+                KEY idx_tick_state_state (state),
+                KEY idx_tick_state_recv (recv_ts)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='行情权威状态（结算取价唯一来源）'
+            `,
+            `
+              CREATE TABLE IF NOT EXISTS tick_state_log (
+                id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+                symbol VARCHAR(32) NOT NULL COMMENT '行情代码',
+                from_state VARCHAR(16) NOT NULL COMMENT '变更前状态',
+                to_state VARCHAR(16) NOT NULL COMMENT '变更后状态',
+                reason VARCHAR(32) NULL COMMENT '变更原因',
+                ts BIGINT NOT NULL DEFAULT 0 COMMENT '行情源时间戳（毫秒）',
+                recv_ts BIGINT NOT NULL DEFAULT 0 COMMENT '本机接收时间戳（毫秒）',
+                epoch INT NOT NULL DEFAULT 0 COMMENT '采集任期',
+                created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间',
+                PRIMARY KEY (id),
+                KEY idx_tick_state_log_symbol_time (symbol, created_at)
+              ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='行情状态变更日志'
+            `,
+            `SET @has_settle_status = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND COLUMN_NAME = 'settle_status')`,
+            `SET @ddl = IF(@has_settle_status = 0, 'ALTER TABLE trade_orders ADD COLUMN settle_status VARCHAR(16) NOT NULL DEFAULT ''pending'' COMMENT ''结算状态：pending/settled/stale_pending/manual''', 'SELECT ''settle_status 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has_settle_reason = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND COLUMN_NAME = 'settle_reason')`,
+            `SET @ddl = IF(@has_settle_reason = 0, 'ALTER TABLE trade_orders ADD COLUMN settle_reason VARCHAR(32) NULL COMMENT ''结算被拒原因''', 'SELECT ''settle_reason 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has_settle_price_raw = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND COLUMN_NAME = 'settle_price_raw')`,
+            `SET @ddl = IF(@has_settle_price_raw = 0, 'ALTER TABLE trade_orders ADD COLUMN settle_price_raw VARCHAR(32) NULL COMMENT ''结算取价原始字符串''', 'SELECT ''settle_price_raw 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has_settle_epoch = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND COLUMN_NAME = 'settle_epoch')`,
+            `SET @ddl = IF(@has_settle_epoch = 0, 'ALTER TABLE trade_orders ADD COLUMN settle_epoch INT NULL COMMENT ''结算时行情采集任期''', 'SELECT ''settle_epoch 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has_settle_idx = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND INDEX_NAME = 'idx_trade_orders_settle_status')`,
+            `SET @ddl = IF(@has_settle_idx = 0, 'ALTER TABLE trade_orders ADD KEY idx_trade_orders_settle_status (settle_status)', 'SELECT ''idx_trade_orders_settle_status 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+          ],
+          description: 'S0：新增 tick_state（行情权威状态）与 tick_state_log（状态跃迁日志），并为 trade_orders 增加 settle_status/settle_reason/settle_price_raw/settle_epoch 及结算状态索引',
+        },
+        {
+          name: '021-push-jump-page-web',
+          sqls: [
+            `SET @has = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'push_templates' AND COLUMN_NAME = 'jump_page_web')`,
+            `SET @ddl = IF(@has = 0, 'ALTER TABLE push_templates ADD COLUMN jump_page_web VARCHAR(64) NULL COMMENT ''Web 端跳转路由（空=按 APP 跳转页自动映射）'' AFTER jump_page', 'SELECT ''push_templates.jump_page_web 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'user_messages' AND COLUMN_NAME = 'jump_page_web')`,
+            `SET @ddl = IF(@has = 0, 'ALTER TABLE user_messages ADD COLUMN jump_page_web VARCHAR(64) NULL COMMENT ''Web 端跳转路由快照（空=按 APP 跳转页自动映射）'' AFTER jump_page', 'SELECT ''user_messages.jump_page_web 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            // 存量模板按 APP 跳转页回填 Web 端默认跳转（与 notification-jump.ts APP_TO_WEB_JUMP 保持一致）
+            `
+              UPDATE push_templates SET jump_page_web = CASE jump_page
+                WHEN 'home' THEN '/'
+                WHEN 'market' THEN '/markets'
+                WHEN 'trade' THEN '/trade'
+                WHEN 'orders' THEN '/trade'
+                WHEN 'assets' THEN '/funds'
+                WHEN 'deposit' THEN '/funds'
+                WHEN 'withdraw' THEN '/funds'
+                WHEN 'invite' THEN '/campaigns?tab=invite'
+                WHEN 'newbie' THEN '/campaigns?tab=newbie'
+                WHEN 'challenge' THEN '/campaigns?tab=challenge'
+                WHEN 'checkin' THEN '/campaigns?tab=checkin'
+                WHEN 'rebate' THEN '/campaigns?tab=rebate'
+                WHEN 'kyc' THEN '/account-open'
+                WHEN 'profile/security' THEN '/settings'
+                ELSE NULL
+              END
+              WHERE jump_page_web IS NULL
+            `,
+          ],
+          description: '推送模板与站内信增加 Web 端跳转路由（jump_page_web），并按 APP 跳转页回填存量模板默认值',
+        },
+        // 022: 条件单（限价/定时）：trade_orders 扩展订单类型、触发价/触发时刻、有效期、触发/撤单/失败留痕 + 查询索引
+        {
+          name: '022-trade-order-conditional',
+          sqls: [
+            // status 枚举扩容（MODIFY 幂等：重复执行结果一致）
+            `ALTER TABLE trade_orders MODIFY COLUMN status ENUM('pending','trigger_pending','open','closed','cancelled','expired','failed') NOT NULL DEFAULT 'pending' COMMENT '订单状态'`,
+            // 新增字段（先查 INFORMATION_SCHEMA，避免列已存在时启动报错）
+            `SET @has_order_type = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND COLUMN_NAME = 'order_type')`,
+            `SET @ddl = IF(@has_order_type = 0, 'ALTER TABLE trade_orders ADD COLUMN order_type ENUM(''market'',''limit'',''time'') NOT NULL DEFAULT ''market'' COMMENT ''订单类型：市价/限价/时间'' AFTER trade_type', 'SELECT ''order_type 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has_trigger_price = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND COLUMN_NAME = 'trigger_price')`,
+            `SET @ddl = IF(@has_trigger_price = 0, 'ALTER TABLE trade_orders ADD COLUMN trigger_price DECIMAL(18,6) NULL COMMENT ''限价触发价'' AFTER order_type', 'SELECT ''trigger_price 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has_trigger_time = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND COLUMN_NAME = 'trigger_time')`,
+            `SET @ddl = IF(@has_trigger_time = 0, 'ALTER TABLE trade_orders ADD COLUMN trigger_time DATETIME NULL COMMENT ''时间单触发时刻（分钟级，秒位固定为 00）'' AFTER trigger_price', 'SELECT ''trigger_time 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has_expire_at = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND COLUMN_NAME = 'expire_at')`,
+            `SET @ddl = IF(@has_expire_at = 0, 'ALTER TABLE trade_orders ADD COLUMN expire_at DATETIME NULL COMMENT ''条件单有效期截止'' AFTER trigger_time', 'SELECT ''expire_at 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has_triggered_at = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND COLUMN_NAME = 'triggered_at')`,
+            `SET @ddl = IF(@has_triggered_at = 0, 'ALTER TABLE trade_orders ADD COLUMN triggered_at DATETIME NULL COMMENT ''实际触发时间'' AFTER expire_at', 'SELECT ''triggered_at 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has_cancel_reason = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND COLUMN_NAME = 'cancel_reason')`,
+            `SET @ddl = IF(@has_cancel_reason = 0, 'ALTER TABLE trade_orders ADD COLUMN cancel_reason VARCHAR(32) NULL COMMENT ''撤单原因：user/expired/admin/risk''', 'SELECT ''cancel_reason 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has_cancelled_at = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND COLUMN_NAME = 'cancelled_at')`,
+            `SET @ddl = IF(@has_cancelled_at = 0, 'ALTER TABLE trade_orders ADD COLUMN cancelled_at DATETIME NULL COMMENT ''撤单/过期时间''', 'SELECT ''cancelled_at 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has_fail_reason = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND COLUMN_NAME = 'fail_reason')`,
+            `SET @ddl = IF(@has_fail_reason = 0, 'ALTER TABLE trade_orders ADD COLUMN fail_reason VARCHAR(64) NULL COMMENT ''触发失败原因枚举''', 'SELECT ''fail_reason 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            // 查询索引（条件单扫描/过期扫描/用户列表）
+            `SET @has_cond_time_idx = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND INDEX_NAME = 'idx_order_cond_time')`,
+            `SET @ddl = IF(@has_cond_time_idx = 0, 'ALTER TABLE trade_orders ADD KEY idx_order_cond_time (status, order_type, trigger_time)', 'SELECT ''idx_order_cond_time 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has_cond_price_idx = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND INDEX_NAME = 'idx_order_cond_price')`,
+            `SET @ddl = IF(@has_cond_price_idx = 0, 'ALTER TABLE trade_orders ADD KEY idx_order_cond_price (stock_code, status, order_type)', 'SELECT ''idx_order_cond_price 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has_cond_user_idx = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND INDEX_NAME = 'idx_order_cond_user')`,
+            `SET @ddl = IF(@has_cond_user_idx = 0, 'ALTER TABLE trade_orders ADD KEY idx_order_cond_user (user_id, account_type, order_type, status)', 'SELECT ''idx_order_cond_user 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            `SET @has_expire_idx = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND INDEX_NAME = 'idx_order_expire')`,
+            `SET @ddl = IF(@has_expire_idx = 0, 'ALTER TABLE trade_orders ADD KEY idx_order_expire (status, expire_at)', 'SELECT ''idx_order_expire 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            // 存量订单类型回填（缺省 market，保证旧单行为不变）
+            `UPDATE trade_orders SET order_type = 'market' WHERE order_type IS NULL`,
+          ],
+          description: '条件单（限价/定时）：trade_orders 扩展 order_type/trigger_price/trigger_time/expire_at/triggered_at/cancel_reason/cancelled_at/fail_reason，status 枚举扩容，新增条件单扫描/过期/用户查询索引',
+        },
+        // 023: 开户国家配置新增「本币投资金额步长」（下单页投资金额 +/- 按钮步长，本币口径，0=自动）
+        {
+          name: '023-country-config-investment-step',
+          sqls: [
+            `SET @has_investment_step = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'registration_country_config' AND COLUMN_NAME = 'investment_step')`,
+            `SET @ddl = IF(@has_investment_step = 0, 'ALTER TABLE registration_country_config ADD COLUMN investment_step DECIMAL(18,2) NOT NULL DEFAULT 0 COMMENT ''本币投资金额步长（下单页投资金额 +/- 按钮步长，本币口径，0=自动）'' AFTER display_decimals', 'SELECT ''investment_step 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+          ],
+          description: '开户国家配置新增本币投资金额步长列 investment_step（下单页投资金额 +/- 步进，0=自动）',
+        },
+        // 024: 交易订单新增「下单交易平台」列（APP 端 / Web 端），存量订单默认 app
+        {
+          name: '024-trade-order-platform',
+          sqls: [
+            `SET @has_platform = (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'trade_orders' AND COLUMN_NAME = 'platform')`,
+            `SET @ddl = IF(@has_platform = 0, 'ALTER TABLE trade_orders ADD COLUMN platform VARCHAR(16) NOT NULL DEFAULT ''app'' COMMENT ''下单交易平台：app=APP 端，web=Web 端'' AFTER account_type', 'SELECT ''trade_orders.platform 已存在，跳过''')`,
+            `PREPARE stmt FROM @ddl`,
+            `EXECUTE stmt`,
+            `DEALLOCATE PREPARE stmt`,
+            // 存量订单均为 Web 端上线前的历史单，统一回填 app（避免后台展示为空）
+            `UPDATE trade_orders SET platform = 'app' WHERE platform IS NULL OR platform = ''`,
+          ],
+          description: '交易订单新增下单交易平台列 platform（app/web），用于后台订单列表展示「交易平台」；存量订单回填 app',
+        },
+        // 025: 交易平台列默认值改为 unknown：客户端未上报端口时不再静默归类为 APP 端
+        {
+          name: '025-trade-order-platform-default-unknown',
+          sqls: [
+            `ALTER TABLE trade_orders MODIFY COLUMN platform VARCHAR(16) NOT NULL DEFAULT 'unknown' COMMENT '下单交易平台：app=APP 端，web=Web 端，unknown=未识别'`,
+          ],
+          description: 'trade_orders.platform 默认值由 app 改为 unknown，避免未上报端口的订单被误标为 APP 端',
+        },
       ];
 
       // 执行未执行的迁移

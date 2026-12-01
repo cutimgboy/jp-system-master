@@ -1,13 +1,18 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, DataTable, InfoTip, Modal, StatCard, StatusBadge } from '../../components/AdminUI';
 import { InfoField, SectionCard } from './shared';
 import { apiClient, extractData } from '../../utils/api';
 import {
+  formatApiTime,
   formatOrderLocalApprox,
   formatUsdAmount,
   mapApiOrder,
+  orderCancelReasonText,
   orderResultText,
   orderStatusText,
+  orderPlatformText,
+  orderTriggerText,
+  orderTypeText,
   type MockOrder,
   type MockUser,
 } from '../../mock/userManagement';
@@ -21,9 +26,12 @@ const resultTone: Record<MockOrder['result'], 'yellow' | 'green' | 'red' | 'slat
 
 const statusTone: Record<MockOrder['status'], 'yellow' | 'slate' | 'red'> = {
   pending: 'yellow',
+  trigger_pending: 'yellow',
   open: 'yellow',
   closed: 'slate',
   cancelled: 'red',
+  expired: 'slate',
+  failed: 'red',
 };
 
 export function OrdersTab({ user }: { user: MockUser }) {
@@ -31,7 +39,10 @@ export function OrdersTab({ user }: { user: MockUser }) {
   const [loading, setLoading] = useState(true);
   const [accountTab, setAccountTab] = useState<'real' | 'demo'>('real');
   const [resultFilter, setResultFilter] = useState<'all' | MockOrder['result']>('all');
+  const [typeFilter, setTypeFilter] = useState<'all' | 'market' | 'limit' | 'time'>('all');
   const [detail, setDetail] = useState<MockOrder | null>(null);
+  // 首次加载后若当前账户 Tab 无订单、另一账户有订单，自动切到有数据的一侧（避免误以为无订单）
+  const autoSwitchRef = useRef(true);
 
   useEffect(() => {
     void fetchOrders();
@@ -46,14 +57,29 @@ export function OrdersTab({ user }: { user: MockUser }) {
   const fetchOrders = async (silent: boolean = false) => {
     if (!silent) setLoading(true);
     try {
-      // 目标接口：GET /admin/orders?userId=xxx（复用全平台订单接口，userId 由后端过滤）
-      const response = await apiClient.get('/admin/orders', {
-        params: { userId: user.id, limit: 100 },
-      });
-      const payload = extractData<{ orders?: MockOrder[] }>(response);
-      const list = Array.isArray(payload?.orders) ? payload.orders : Array.isArray(payload) ? payload : [];
+      // 历史订单 + 待触发条件单分两次拉取：单次最多 100 条，用户订单量大时待触发单会被挤出
+      const [historyRes, pendingRes] = await Promise.all([
+        apiClient.get('/admin/orders', { params: { userId: user.id, limit: 100 } }),
+        apiClient.get('/admin/orders', { params: { userId: user.id, status: 'trigger_pending', limit: 100 } }),
+      ]);
+      const history = extractData<{ orders?: MockOrder[] }>(historyRes);
+      const pending = extractData<{ orders?: MockOrder[] }>(pendingRes);
+      const merged = new Map<number, MockOrder>();
+      (Array.isArray(history?.orders) ? history.orders : Array.isArray(history) ? history : []).forEach((item) =>
+        merged.set(Number(item.id), item),
+      );
+      (Array.isArray(pending?.orders) ? pending.orders : []).forEach((item) => merged.set(Number(item.id), item));
+      const list = Array.from(merged.values());
       // 有真实数据时映射展示；接口可用但无订单时不回退演示数据（避免误展示他人订单）
-      setOrders(list.length ? list.map((item: Record<string, any>) => mapApiOrder(item)) : []);
+      const mapped = list.length ? list.map((item: Record<string, any>) => mapApiOrder(item)) : [];
+      setOrders(mapped);
+      if (autoSwitchRef.current && mapped.length > 0) {
+        autoSwitchRef.current = false;
+        const hasReal = mapped.some((item) => item.accountType === 'real');
+        const hasDemo = mapped.some((item) => item.accountType === 'demo');
+        if (!hasReal && hasDemo) setAccountTab('demo');
+        else if (!hasDemo && hasReal) setAccountTab('real');
+      }
     } catch {
       // 接口异常时展示空态，绝不回退静态演示数据（避免误展示他人订单）
       if (!silent) setOrders([]);
@@ -61,6 +87,34 @@ export function OrdersTab({ user }: { user: MockUser }) {
       if (!silent) setLoading(false);
     }
   };
+
+  const [cancellingId, setCancellingId] = useState<number | null>(null);
+  /** 后台撤销待触发条件单（仅 trigger_pending，写 cancel_reason='admin'） */
+  const handleAdminCancel = async (order: MockOrder) => {
+    if (!window.confirm('确认撤销该待触发条件单吗？撤销后将全额解冻冻结资金。')) return;
+    setCancellingId(order.id);
+    try {
+      await apiClient.post(`/admin/orders/${order.id}/cancel`);
+      setDetail(null);
+      await fetchOrders(true);
+    } catch {
+      window.alert('撤单失败，请稍后重试');
+    } finally {
+      setCancellingId(null);
+    }
+  };
+
+  /** 各账户 Tab 的订单数量（条件单也会计入，便于发现模拟账户下的待触发单） */
+  const accountCounts = useMemo(() => {
+    return orders.reduce(
+      (acc, order) => {
+        if (order.accountType === 'real') acc.real += 1;
+        else acc.demo += 1;
+        return acc;
+      },
+      { real: 0, demo: 0 },
+    );
+  }, [orders]);
 
   const tabOrders = useMemo(
     () => orders.filter((order) => order.accountType === accountTab),
@@ -71,9 +125,10 @@ export function OrdersTab({ user }: { user: MockUser }) {
     () =>
       tabOrders.filter((order) => {
         if (resultFilter !== 'all' && order.result !== resultFilter) return false;
+        if (typeFilter !== 'all' && (order.orderType ?? 'market') !== typeFilter) return false;
         return true;
       }),
-    [tabOrders, resultFilter],
+    [tabOrders, resultFilter, typeFilter],
   );
 
   // 按当前账户 Tab 统计：盈利/亏损额度按结算结果汇总
@@ -130,6 +185,7 @@ export function OrdersTab({ user }: { user: MockUser }) {
             }`}
           >
             {tab.label}
+            <span className="ml-1 text-xs opacity-80">({tab.key === 'real' ? accountCounts.real : accountCounts.demo})</span>
           </button>
         ))}
       </div>
@@ -166,6 +222,16 @@ export function OrdersTab({ user }: { user: MockUser }) {
           <div className="flex flex-wrap items-center gap-2">
             <select
               className="h-9 rounded-md border border-slate-300 bg-white px-2 text-sm"
+              value={typeFilter}
+              onChange={(event) => setTypeFilter(event.target.value as typeof typeFilter)}
+            >
+              <option value="all">全部类型</option>
+              <option value="market">市价</option>
+              <option value="limit">限价</option>
+              <option value="time">时间</option>
+            </select>
+            <select
+              className="h-9 rounded-md border border-slate-300 bg-white px-2 text-sm"
               value={resultFilter}
               onChange={(event) => setResultFilter(event.target.value as 'all' | MockOrder['result'])}
             >
@@ -186,6 +252,15 @@ export function OrdersTab({ user }: { user: MockUser }) {
           columns={[
             { key: 'id', title: '订单号', frozen: 'left', render: (order) => <span className="font-mono">{order.orderNo ?? `T${order.id}`}</span> },
             {
+              key: 'platform',
+              title: '交易平台',
+              render: (order) => (
+                <StatusBadge tone={order.platform === 'web' ? 'blue' : order.platform === 'app' ? 'cyan' : 'slate'}>
+                  {orderPlatformText(order)}
+                </StatusBadge>
+              ),
+            },
+            {
               key: 'stock',
               title: '标的',
               render: (order) => (
@@ -202,6 +277,16 @@ export function OrdersTab({ user }: { user: MockUser }) {
                 <StatusBadge tone={order.tradeType === 'bull' ? 'red' : 'cyan'}>
                   {order.tradeType === 'bull' ? '看涨' : '看跌'}
                 </StatusBadge>
+              ),
+            },
+            {
+              key: 'orderType',
+              title: '类型 / 触发条件',
+              render: (order) => (
+                <div className="text-xs">
+                  <div className="font-medium text-slate-800">{orderTypeText[order.orderType ?? 'market']}</div>
+                  <div className="text-slate-500">{orderTriggerText(order)}</div>
+                </div>
               ),
             },
             { key: 'amount', title: '本金（USD）', render: amountCell },
@@ -328,9 +413,20 @@ export function OrdersTab({ user }: { user: MockUser }) {
               title: '操作',
               frozen: 'right',
               render: (order) => (
-                <Button className="h-8 px-2 text-xs" onClick={() => setDetail(order)}>
-                  详情
-                </Button>
+                <div className="flex items-center gap-1.5">
+                  <Button className="h-8 px-2 text-xs" onClick={() => setDetail(order)}>
+                    详情
+                  </Button>
+                  {order.status === 'trigger_pending' ? (
+                    <Button
+                      className="h-8 px-2 text-xs"
+                      disabled={cancellingId === order.id}
+                      onClick={() => void handleAdminCancel(order)}
+                    >
+                      {cancellingId === order.id ? '撤销中…' : '撤单'}
+                    </Button>
+                  ) : null}
+                </div>
               ),
             },
           ]}
@@ -342,6 +438,17 @@ export function OrdersTab({ user }: { user: MockUser }) {
           <div className="divide-y divide-slate-100">
             <InfoField label="标的" value={`${detail.stockCode} · ${detail.stockName}`} />
             <InfoField label="方向 / 盈利率" value={`${detail.tradeType === 'bull' ? '看涨' : '看跌'} · ${detail.profitRate}%`} />
+            <InfoField label="订单类型" value={orderTypeText[detail.orderType ?? 'market']} />
+            <InfoField label="交易平台" value={orderPlatformText(detail)} />
+            <InfoField label="触发条件" value={orderTriggerText(detail)} />
+            <InfoField label="触发时间" value={detail.triggeredAt ? formatApiTime(detail.triggeredAt) : '—'} />
+            {detail.cancelledAt ? (
+              <InfoField
+                label="撤单/过期"
+                value={`${formatApiTime(detail.cancelledAt)} · ${orderCancelReasonText(detail)}`}
+              />
+            ) : null}
+            {detail.failReason ? <InfoField label="失败原因" value={detail.failReason} /> : null}
             <InfoField label="本金（USD）" value={formatUsdAmount(detail.investmentAmount)} />
             <InfoField label={`本金（${detail.displayCurrency || '本币'}参考）`} value={formatOrderLocalApprox(detail.investmentAmount, detail) || '-'} />
             <InfoField label="出资拆分" value={`真实 ${detail.realCashPortion.toLocaleString()} + 赠金 ${detail.bonusPortion.toLocaleString()}`} />
@@ -372,6 +479,13 @@ export function OrdersTab({ user }: { user: MockUser }) {
               tone={detail.manualSettled ? 'warning' : undefined}
             />
           </div>
+          {detail.status === 'trigger_pending' ? (
+            <div className="mt-4 flex justify-end">
+              <Button disabled={cancellingId === detail.id} onClick={() => void handleAdminCancel(detail)}>
+                {cancellingId === detail.id ? '撤销中…' : '撤销该条件单'}
+              </Button>
+            </div>
+          ) : null}
         </Modal>
       )}
     </div>

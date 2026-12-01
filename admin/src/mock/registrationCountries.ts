@@ -25,6 +25,8 @@ export interface RegistrationCountry {
   switchableCurrencies: string[];
   /** 本币金额显示小数位 */
   displayDecimals: number;
+  /** 本币投资金额步长（下单页投资金额 +/- 按钮步长，本币口径，0=自动） */
+  investmentStep: number;
   /** 入金最低额度（USD 计价，0=不限） */
   minDepositUsd: number;
   /** 出金最低额度（USD 计价，0=不限） */
@@ -63,6 +65,7 @@ export const normalizeCountry = (row: any): RegistrationCountry => ({
   requireNationalityMatch: !!row.requireNationalityMatch,
   identityReviewAuto: !!row.identityReviewAuto,
   addressReviewAuto: !!row.addressReviewAuto,
+  investmentStep: Number(row.investmentStep ?? 0),
   minDepositUsd: Number(row.minDepositUsd ?? 0),
   minWithdrawUsd: Number(row.minWithdrawUsd ?? 0),
   switchableCurrencies: Array.isArray(row.switchableCurrencies) ? row.switchableCurrencies : ['USD', 'USDT'],
@@ -93,6 +96,7 @@ export const toCountryPayload = (item: RegistrationCountry) => ({
   defaultDisplayCurrency: item.defaultDisplayCurrency,
   switchableCurrencies: item.switchableCurrencies,
   displayDecimals: item.displayDecimals,
+  investmentStep: item.investmentStep,
   minDepositUsd: item.minDepositUsd,
   minWithdrawUsd: item.minWithdrawUsd,
   requireNationalityMatch: item.requireNationalityMatch ? 1 : 0,
@@ -213,6 +217,8 @@ export const mockRegistrationCountries: RegistrationCountry[] = COUNTRY_SEED.map
     defaultDisplayCurrency: 'USD',
     switchableCurrencies: currencyCode === 'USD' ? ['USD', 'USDT'] : ['USD', 'USDT', currencyCode],
     displayDecimals,
+    // 演示默认 0（自动）：下单页按默认投资额的 10% 推导步长
+    investmentStep: 0,
     minDepositUsd: countryCode === 'MY' ? 20 : 10,
     minWithdrawUsd: countryCode === 'MY' ? 100 : 50,
     requireNationalityMatch: ['JP', 'IN', 'CN', 'US'].includes(countryCode),

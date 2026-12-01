@@ -461,6 +461,35 @@ export class AccountService {
   }
 
   /**
+   * 按订单出资拆分解冻（条件单撤单/过期/触发失败）：
+   * 真实出资部分退回 frozenBalance、赠金出资部分退回 bonusFrozen（不动余额与 bonusUnlocked），
+   * 下限保护避免并发重复解冻把账面扣成负数。
+   */
+  async unfreezeForOrder(
+    userId: number,
+    realPortion: number,
+    bonusPortion: number,
+    accountType: AccountType = AccountType.DEMO,
+  ): Promise<void> {
+    const real = Math.max(0, Number(realPortion) || 0);
+    const bonus = Math.max(0, Number(bonusPortion) || 0);
+    if (real <= 0 && bonus <= 0) return;
+
+    await this.dataSource.transaction(async (manager) => {
+      const account = await manager.findOne(UserAccountEntity, {
+        where: { userId, accountType },
+        lock: { mode: 'pessimistic_write' },
+      });
+      if (!account) {
+        throw new NotFoundException('账户不存在');
+      }
+      account.frozenBalance = Math.max(0, Number(account.frozenBalance) - real);
+      account.bonusFrozen = Math.max(0, Number(account.bonusFrozen) - bonus);
+      await manager.save(account);
+    });
+  }
+
+  /**
    * 结算盈利（平仓盈利时）
    * @param userId 用户ID
    * @param realPortion 真实余额出资本金（解冻）

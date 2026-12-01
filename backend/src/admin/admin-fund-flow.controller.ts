@@ -83,6 +83,8 @@ export class AdminFundFlowController {
       rebate: [FundFlowType.REBATE],
       activity_reward: [FundFlowType.BONUS, FundFlowType.INVITE_REWARD],
       adjust: [FundFlowType.ADJUST],
+      // 条件单冻结/解冻（限价/定时创建即占用资金，非现金流出）
+      conditional: [FundFlowType.CONDITIONAL_FREEZE],
     };
     if (type in groups) return groups[type];
     if (Object.values(FundFlowType).includes(type as FundFlowType)) return [type];
@@ -243,7 +245,9 @@ export class AdminFundFlowController {
           "COALESCE(SUM(CASE WHEN f.direction='out' AND f.status!='frozen' THEN f.amount ELSE 0 END),0)",
           'outSum',
         )
-        .addSelect("COALESCE(SUM(CASE WHEN f.status='frozen' THEN 1 ELSE 0 END),0)", 'pendingCnt');
+        .addSelect("COALESCE(SUM(CASE WHEN f.status='frozen' THEN 1 ELSE 0 END),0)", 'pendingCnt')
+        // 条件单冻结不是现金流出（资金占用，余额不变），不计入汇总，避免流入/流出合计失真
+        .andWhere('f.flowType != :nonCashFlowType', { nonCashFlowType: FundFlowType.CONDITIONAL_FREEZE });
       if (uid && !isNaN(uid)) sumQb.andWhere('f.userId = :uid', { uid });
       if (types && types.length > 0) sumQb.andWhere('f.flowType IN (:...types)', { types });
       if (accountType === 'real' || accountType === 'demo') {

@@ -2,7 +2,8 @@ import { Controller, Get, Query, Param } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ProductService } from '../services/product.service';
-import { QuoteService, QuoteSnapshot } from '../../quote/quote.service';
+import { MockQuoteService } from '../../quote/services/mock-quote.service';
+import { RedisService } from '../../redis/redis.service';
 import { ProductEntity } from '../entities/product.entity';
 import { TradingSettingsEntity } from '../entities/trading-settings.entity';
 import { HotTradeConfigEntity } from '../entities/hot-trade-config.entity';
@@ -21,42 +22,12 @@ function formatDateOnly(value?: Date | string | null): string | null {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-function toProductQuote(product: ProductEntity, quote: QuoteSnapshot) {
-  const price = Number(quote.realtime_price);
-  const open = Number(quote.open ?? price);
-  const change = price - open;
-  const tickTime = Number(quote.tick_time);
-  const timestamp = Number.isFinite(tickTime)
-    ? (tickTime < 1e12 ? tickTime * 1000 : tickTime)
-    : Date.parse(quote.tick_time);
-
-  return {
-    code: product.code,
-    tradeCode: product.tradeCode,
-    name: product.nameEn,
-    nameCn: product.nameCn,
-    nameVn: product.nameVn,
-    type: product.type,
-    descriptionCn: product.descriptionCn,
-    descriptionVn: product.descriptionVn,
-    price,
-    bidPrice: Number(quote.sale_price),
-    askPrice: Number(quote.buy_price),
-    change,
-    changePercent: open ? (change / open) * 100 : 0,
-    open,
-    high: Number(quote.high ?? price),
-    low: Number(quote.low ?? price),
-    volume: quote.volume,
-    timestamp: Number.isFinite(timestamp) ? timestamp : Date.parse(quote.updated_at),
-  };
-}
-
 @Controller('api/products')
 export class ProductController {
   constructor(
     private readonly productService: ProductService,
-    private readonly quoteService: QuoteService,
+    private readonly mockQuoteService: MockQuoteService,
+    private readonly redisService: RedisService,
     @InjectRepository(TradingSettingsEntity)
     private readonly tradingSettingsRepository: Repository<TradingSettingsEntity>,
     @InjectRepository(HotTradeConfigEntity)
@@ -111,27 +82,141 @@ export class ProductController {
   }
 
   /**
+   * 批量获取品种当前交易状态（Web/APP 行情「交易中」分类使用）
+   * GET /api/products/trading-status
+   * 口径与 /api/products/:code/trading-config 的 tradingOpen 一致：按 GMT+8 交易时段判断；
+   * 节假日休市由调用方结合 GET /api/market/holidays 共同过滤。
+   */
+  @Get('trading-status')
+  async getTradingStatus() {
+    const products = await this.productService.findAllBrief();
+    const settings = await this.tradingSettingsRepository.find();
+    const settingByCode = new Map(settings.map((item) => [item.code, item]));
+    const data = products.map((product) => {
+      const setting = settingByCode.get(product.code);
+      let storedHoursJson: string | null = null;
+      try {
+        const parsed = JSON.parse(setting?.extraConfig || '');
+        const value = (parsed as Record<string, unknown>)?.tradingHours;
+        storedHoursJson = typeof value === 'string' ? value : null;
+      } catch {
+        storedHoursJson = null;
+      }
+      const tradingWeek = parseTradingWeek(storedHoursJson) ?? defaultTradingHours(product.type);
+      const tradingOpen = Boolean(setting) && isTradingWeekOpen(tradingWeek);
+      return { code: product.code, tradingOpen, closeReason: tradingOpen ? null : 'session' };
+    });
+    return {
+      code: 0,
+      msg: '请求成功',
+      data,
+    };
+  }
+
+  /**
    * 获取产品实时行情
    * GET /api/products/quotes
    * Query: type (可选) - 产品类型
    * Query: codes (可选) - 产品代码列表，逗号分隔
+   *
+   * 行情统一取后台「品种行情数据」的实时报价缓存（Redis stock:quote:*），
+   * 与后台行情管理页同源；缓存缺失的品种才回退到模拟行情，避免两处价格不一致。
    */
   @Get('quotes')
   async getQuotes(
     @Query('type') type?: string,
     @Query('codes') codes?: string,
+    @Query('compact') compact?: string,
   ) {
-    const codeList = codes ? codes.split(',').map((code) => code.trim()).filter(Boolean) : undefined;
-    const products = await this.productService.findAll(codeList ? undefined : type, codeList);
-    const quotes = await this.quoteService.getLatestQuotes(products.map((product) => product.code));
+    const products = await this.productService.findAllBrief(type);
+    const codeList = codes
+      ? codes.split(',').map((code) => code.trim()).filter(Boolean)
+      : null;
+    const targets = codeList
+      ? products.filter((product) => codeList.includes(product.code) || codeList.includes(product.tradeCode))
+      : products;
+
+    const realQuotes = targets.length
+      ? await this.redisService.getBatchStockQuotes(targets.map((product) => product.code))
+      : [];
+    const realByCode = new Map(realQuotes.map((quote) => [quote.code, quote]));
+
+    // 无实时报价的品种回退模拟行情（按 tradeCode 查询）
+    const missing = targets.filter((product) => !realByCode.has(product.code));
+    const mockQuotes = missing.length
+      ? await this.mockQuoteService.getRealtimeQuotes(missing.map((product) => product.tradeCode))
+      : [];
+    const mockByCode = new Map(mockQuotes.map((quote) => [quote.code, quote]));
+
+    const quotes = targets
+      .map((product) => {
+        const real = realByCode.get(product.code);
+        if (real) return this.buildQuoteFromCache(product, real);
+        return mockByCode.get(product.code) ?? null;
+      })
+      .filter(Boolean);
+
+    const list = quotes as Array<Record<string, any>>;
+    // compact=1：行情快照不下发品种简介（单条约 1~2KB），Web 轮询用；APP 不带此参数，行为不变
+    const data =
+      compact === '1'
+        ? list.map(({ descriptionCn, descriptionVn, ...rest }) => rest)
+        : list;
 
     return {
       code: 0,
       msg: '请求成功',
-      data: products.flatMap((product) => {
-        const quote = quotes.get(product.code);
-        return quote ? [toProductQuote(product, quote)] : [];
-      }),
+      data,
+    };
+  }
+
+  /** 用后台实时报价缓存组装行情 DTO（基准价口径与后台行情管理页一致） */
+  private buildQuoteFromCache(product: ProductEntity, quote: any) {
+    const round2 = (value: number) => Number(value.toFixed(2));
+    const price = Number(quote.realtime_price ?? quote.buy_price ?? quote.sale_price ?? 0);
+    const basePrice = Number(product.basePrice) > 0 ? Number(product.basePrice) : price;
+    const change = price - basePrice;
+    const changePercent = basePrice > 0 ? (change / basePrice) * 100 : 0;
+    const updatedMs =
+      Number(quote.tick_time) ||
+      (quote.updated_at ? new Date(quote.updated_at).getTime() : 0) ||
+      Date.now();
+
+    return {
+      code: product.code,
+      tradeCode: product.tradeCode,
+      name: product.nameEn,
+      nameCn: product.nameCn,
+      nameVn: product.nameVn,
+      type: product.type,
+      descriptionCn: product.descriptionCn,
+      descriptionVn: product.descriptionVn,
+      price: round2(price),
+      bidPrice: round2(Number(quote.sale_price ?? price)),
+      askPrice: round2(Number(quote.buy_price ?? price)),
+      change: round2(change),
+      changePercent: round2(changePercent),
+      high: round2(Number(quote.high_price ?? Math.max(price, basePrice))),
+      low: round2(Number(quote.low_price ?? Math.min(price, basePrice))),
+      open: round2(Number(quote.open_price ?? basePrice)),
+      volume: Number(quote.volume ?? 0),
+      timestamp: updatedMs,
+      source: 'real' as const,
+    };
+  }
+
+  /**
+   * 品种 Logo 映射（轻量）
+   * GET /api/products/logos
+   * 仅返回 code + logo，供 Web/APP 列表头像使用；替代拉取全量品种（含 faqs/多语言简介，约 7MB）
+   */
+  @Get('logos')
+  async getLogos() {
+    const list = await this.productService.findLogos();
+    return {
+      code: 0,
+      msg: '请求成功',
+      data: list,
     };
   }
 
@@ -148,7 +233,7 @@ export class ProductController {
     });
     const codes = configs.map((config) => config.code);
     const products = codes.length
-      ? await this.productService.findAll()
+      ? await this.productService.findAllBrief()
       : [];
     const productByCode = new Map(products.map((product) => [product.code, product]));
 
@@ -175,11 +260,8 @@ export class ProductController {
    * GET /api/products/:code/quote
    */
   @Get(':code/quote')
-  async getQuote(@Param('code') code: string) {
-    const symbol = code.trim();
-    const product = symbol
-      ? (await this.productService.findByCode(symbol)) ?? (await this.productService.findByTradeCode(symbol))
-      : null;
+  async getQuote(@Query('code') code: string) {
+    const product = await this.productService.findByCode(code);
     if (!product) {
       return {
         code: 404,
@@ -188,12 +270,11 @@ export class ProductController {
       };
     }
 
-    const quotes = await this.quoteService.getLatestQuotes([product.code]);
-    const quote = quotes.get(product.code);
+    const quote = await this.mockQuoteService.getRealtimeQuote(product.tradeCode);
     return {
       code: 0,
       msg: '请求成功',
-      data: quote ? toProductQuote(product, quote) : null,
+      data: quote,
     };
   }
 
@@ -357,6 +438,13 @@ export class ProductController {
       rate: tier.ratePercent,
     }));
 
+    // 限价条件单有效期（小时）：默认 24h，后台 extra_config.limitExpireHours 可配（1 ~ 168h）
+    const limitExpireHoursRaw = Number(extraConfig['limitExpireHours']);
+    const limitExpireHours =
+      Number.isFinite(limitExpireHoursRaw) && limitExpireHoursRaw > 0
+        ? Math.min(24 * 7, Math.max(1, limitExpireHoursRaw))
+        : 24;
+
     return {
       code: 0,
       msg: '请求成功',
@@ -366,6 +454,7 @@ export class ProductController {
         enabled: Boolean(product.isActive) && Boolean(setting),
         payoutRate,
         payoutTiers,
+        limitExpireHours,
         expiryOptions,
         defaultDuration: Number(setting?.defaultDuration ?? 30),
         minAmount: Number(setting?.minInvestment ?? 1),
@@ -379,6 +468,8 @@ export class ProductController {
         tradingHours: tradingHoursGroups,
         tradingHoursText: product.tradingHours || setting?.tradingHours || '',
         defaultInvestment: parseDefaultInvestment(extraConfig),
+        // 品种行情价格步长（触发价输入框 +/- 步进；0 = 前端按行情小数位自动推导）
+        priceStep: Number(extraConfig['priceStep']) > 0 ? Number(extraConfig['priceStep']) : 0,
       },
     };
   }

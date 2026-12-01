@@ -73,6 +73,31 @@ const JUMP_PAGE_LABEL_MAP: Record<string, string> = Object.fromEntries(
   JUMP_PAGE_OPTIONS.map((item) => [item.value, item.label]),
 );
 
+/** Web 端跳转页面选项（与后端 notification-jump.ts WEB_JUMP_ROUTES、web/src/App.tsx 路由一致） */
+export const WEB_JUMP_PAGE_OPTIONS: Array<{ value: string; label: string }> = [
+  { value: '', label: '按 APP 跳转页自动映射' },
+  { value: 'none', label: '不跳转（仅查看消息）' },
+  { value: '/', label: 'Web 首页' },
+  { value: '/markets', label: '行情列表' },
+  { value: '/trade', label: '交易页（可配 jumpParams.code 定位品种）' },
+  { value: '/funds', label: '资金账户（充值/提现/资金流水）' },
+  { value: '/campaigns', label: '活动中心' },
+  { value: '/campaigns?tab=newbie', label: '活动中心 · 新手任务' },
+  { value: '/campaigns?tab=challenge', label: '活动中心 · 交易挑战' },
+  { value: '/campaigns?tab=checkin', label: '活动中心 · 每日签到' },
+  { value: '/campaigns?tab=invite', label: '活动中心 · 邀请好友' },
+  { value: '/campaigns?tab=rebate', label: '活动中心 · 返佣明细' },
+  { value: '/leaderboard', label: '排行榜' },
+  { value: '/support', label: '在线客服' },
+  { value: '/me', label: '我的账户' },
+  { value: '/account-open', label: '开户' },
+  { value: '/settings', label: '设置' },
+];
+
+const WEB_JUMP_PAGE_LABEL_MAP: Record<string, string> = Object.fromEntries(
+  WEB_JUMP_PAGE_OPTIONS.filter((item) => item.value && item.value !== 'none').map((item) => [item.value, item.label]),
+);
+
 interface PushTemplate {
   id: number;
   templateCode: string;
@@ -86,6 +111,8 @@ interface PushTemplate {
   titlePreview?: Record<string, string> | null;
   jumpPage: string;
   jumpPageLabel?: string;
+  jumpPageWeb?: string | null;
+  jumpPageWebLabel?: string | null;
   jumpParams?: Record<string, unknown> | null;
   variables: Array<{ key: string; desc: string }>;
   channelSwitch: { push?: boolean; inbox?: boolean } | null;
@@ -320,8 +347,19 @@ export function PushTemplateManagement() {
             title: '跳转页面',
             render: (row) => (
               <div>
-                <span className="text-xs text-slate-700">{row.jumpPageLabel || JUMP_PAGE_LABEL_MAP[row.jumpPage] || row.jumpPage || 'home'}</span>
+                <span className="text-xs text-slate-700">APP：{row.jumpPageLabel || JUMP_PAGE_LABEL_MAP[row.jumpPage] || row.jumpPage || 'home'}</span>
                 <p className="font-mono text-xs text-slate-400">{row.jumpPage || 'home'}</p>
+                <span className="text-xs text-slate-700">
+                  Web：
+                  {row.jumpPageWeb
+                    ? row.jumpPageWeb === 'none'
+                      ? '不跳转'
+                      : row.jumpPageWebLabel || WEB_JUMP_PAGE_LABEL_MAP[row.jumpPageWeb] || row.jumpPageWeb
+                    : '按 APP 自动映射'}
+                </span>
+                {row.jumpPageWeb && row.jumpPageWeb !== 'none' && (
+                  <p className="font-mono text-xs text-slate-400">{row.jumpPageWeb}</p>
+                )}
                 {row.jumpParams && Object.keys(row.jumpParams).length > 0 && (
                   <p className="font-mono text-xs text-slate-400">{JSON.stringify(row.jumpParams)}</p>
                 )}
@@ -463,6 +501,7 @@ function CreateTemplateModal({
     Object.fromEntries(SUPPORTED_LANGS.map((l) => [l, ''])),
   );
   const [jumpPage, setJumpPage] = useState('home');
+  const [jumpPageWeb, setJumpPageWeb] = useState('');
   const [tradeCode, setTradeCode] = useState('');
   const [variables, setVariables] = useState('');
   const [freqPerDay, setFreqPerDay] = useState('0');
@@ -495,8 +534,8 @@ function CreateTemplateModal({
       }
       parsedVariables.push({ key: text.slice(0, sepIndex).trim(), desc: text.slice(sepIndex + 1).trim() });
     }
-    if (jumpPage === 'trade' && !tradeCode.trim()) {
-      setError('跳转页面为交易下单页时，必须填写品种代码（例如 BTC、ETH、SOL、DOGE）');
+    if ((jumpPage === 'trade' || jumpPageWeb === '/trade') && !tradeCode.trim()) {
+      setError('跳转页面为交易下单页（APP 或 Web）时，必须填写品种代码（例如 BTC、ETH、SOL、DOGE）');
       return;
     }
     const freq = Number(freqPerDay);
@@ -514,7 +553,8 @@ function CreateTemplateModal({
         titleI18n,
         bodyI18n,
         jumpPage,
-        jumpParams: jumpPage === 'trade' ? { code: tradeCode.trim().toUpperCase() } : undefined,
+        jumpPageWeb,
+        jumpParams: jumpPage === 'trade' || jumpPageWeb === '/trade' ? { code: tradeCode.trim().toUpperCase() } : undefined,
         variables: parsedVariables,
         freqPerDay: freq,
         channelSwitch: channel,
@@ -563,19 +603,34 @@ function CreateTemplateModal({
                 </option>
               ))}
             </select>
-            {jumpPage === 'trade' && (
-              <div className="mt-2">
-                <label className="mb-1 block text-xs text-slate-500">跳转品种代码（消息点击后定位到该品种下单页）</label>
-                <input
-                  className={`${fieldClass} w-full min-w-0 font-mono uppercase`}
-                  value={tradeCode}
-                  onChange={(e) => setTradeCode(e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase())}
-                  placeholder="例如：BTC / ETH / SOL / DOGE"
-                />
-              </div>
-            )}
+          </div>
+          <div className="min-w-0">
+            <label className="mb-1 block text-xs text-slate-500">跳转页面（Web 端消息点击跳转）</label>
+            <select
+              className={`${fieldClass} w-full min-w-0 bg-white`}
+              value={jumpPageWeb}
+              onChange={(e) => setJumpPageWeb(e.target.value)}
+            >
+              {WEB_JUMP_PAGE_OPTIONS.map((item) => (
+                <option key={item.value || 'auto'} value={item.value}>
+                  {item.value ? `${item.value} — ${item.label}` : item.label}
+                </option>
+              ))}
+            </select>
+            <p className="mt-1 text-xs text-slate-400">Web 与 APP 页面不一致，需单独配置；留空则按 APP 跳转页自动映射</p>
           </div>
         </div>
+        {(jumpPage === 'trade' || jumpPageWeb === '/trade') && (
+          <div>
+            <label className="mb-1 block text-xs text-slate-500">跳转品种代码（消息点击后定位到该品种下单页）</label>
+            <input
+              className={`${fieldClass} w-full min-w-0 font-mono uppercase`}
+              value={tradeCode}
+              onChange={(e) => setTradeCode(e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase())}
+              placeholder="例如：BTC / ETH / SOL / DOGE"
+            />
+          </div>
+        )}
 
         {/* 多语言 Tab */}
         <div>
@@ -670,6 +725,9 @@ function EditTemplateModal({
   }));
   const [freqPerDay, setFreqPerDay] = useState(String(template.freqPerDay));
   const [channel, setChannel] = useState({ push: template.channelSwitch?.push !== false, inbox: template.channelSwitch?.inbox !== false });
+  const [jumpPage, setJumpPage] = useState(template.jumpPage || 'home');
+  const [jumpPageWeb, setJumpPageWeb] = useState(template.jumpPageWeb ?? '');
+  const [tradeCode, setTradeCode] = useState(String((template.jumpParams as { code?: string } | null | undefined)?.code ?? ''));
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -688,6 +746,10 @@ function EditTemplateModal({
       setError('每日频控须为 0 ~ 100 的整数（0 = 不限）');
       return;
     }
+    if ((jumpPage === 'trade' || jumpPageWeb === '/trade') && !tradeCode.trim()) {
+      setError('跳转页面为交易下单页（APP 或 Web）时，必须填写品种代码（例如 BTC、ETH）');
+      return;
+    }
     setSaving(true);
     try {
       const response = await apiClient.put(`/admin/notifications/templates/${template.templateCode}`, {
@@ -695,6 +757,10 @@ function EditTemplateModal({
         bodyI18n,
         freqPerDay: freq,
         channelSwitch: channel,
+        jumpPage,
+        jumpPageWeb,
+        jumpParams:
+          jumpPage === 'trade' || jumpPageWeb === '/trade' ? { code: tradeCode.trim().toUpperCase() } : undefined,
       });
       const saved = extractData<PushTemplate>(response);
       if (saved) onSaved(saved);
@@ -722,8 +788,46 @@ function EditTemplateModal({
       <div className="space-y-4 text-sm text-slate-600">
         <div className="grid gap-x-6 text-xs text-slate-500 md:grid-cols-2">
           <InfoField label="模板编码" value={<span className="font-mono">{template.templateCode}</span>} />
-          <InfoField label="跳转页面" value={<span className="font-mono">{template.jumpPage || 'home'}</span>} />
         </div>
+
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className="min-w-0">
+            <label className="mb-1 block text-xs text-slate-500">跳转页面（APP）</label>
+            <select className={`${fieldClass} w-full min-w-0 bg-white`} value={jumpPage} onChange={(e) => setJumpPage(e.target.value)}>
+              {JUMP_PAGE_OPTIONS.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item.value} — {item.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="min-w-0">
+            <label className="mb-1 block text-xs text-slate-500">跳转页面（Web）</label>
+            <select
+              className={`${fieldClass} w-full min-w-0 bg-white`}
+              value={jumpPageWeb}
+              onChange={(e) => setJumpPageWeb(e.target.value)}
+            >
+              {WEB_JUMP_PAGE_OPTIONS.map((item) => (
+                <option key={item.value || 'auto'} value={item.value}>
+                  {item.value ? `${item.value} — ${item.label}` : item.label}
+                </option>
+              ))}
+            </select>
+            <p className="mt-1 text-xs text-slate-400">留空则按 APP 跳转页自动映射；保存后仅对新发送消息生效</p>
+          </div>
+        </div>
+        {(jumpPage === 'trade' || jumpPageWeb === '/trade') && (
+          <div>
+            <label className="mb-1 block text-xs text-slate-500">跳转品种代码</label>
+            <input
+              className={`${fieldClass} w-full min-w-0 font-mono uppercase`}
+              value={tradeCode}
+              onChange={(e) => setTradeCode(e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase())}
+              placeholder="例如：BTC / ETH"
+            />
+          </div>
+        )}
 
         {template.variables.length > 0 && (
           <div className="rounded-md bg-amber-50 px-3 py-2">
@@ -1520,8 +1624,18 @@ export function PushBroadcastManagement() {
                       <StatusBadge tone={selectedTemplate.isEnabled ? 'green' : 'slate'}>{selectedTemplate.isEnabled ? '启用' : '停用'}</StatusBadge>
                     </div>
                     <p className="mt-1.5 text-slate-500">
-                      跳转页面：{selectedTemplate.jumpPageLabel || JUMP_PAGE_LABEL_MAP[selectedTemplate.jumpPage] || selectedTemplate.jumpPage || 'home'}
+                      APP 跳转：{selectedTemplate.jumpPageLabel || JUMP_PAGE_LABEL_MAP[selectedTemplate.jumpPage] || selectedTemplate.jumpPage || 'home'}
                       <span className="ml-2 font-mono text-slate-400">{selectedTemplate.jumpPage || 'home'}</span>
+                      <span className="ml-3">
+                        Web 跳转：
+                        {selectedTemplate.jumpPageWeb
+                          ? selectedTemplate.jumpPageWeb === 'none'
+                            ? '不跳转'
+                            : selectedTemplate.jumpPageWebLabel ||
+                              WEB_JUMP_PAGE_LABEL_MAP[selectedTemplate.jumpPageWeb] ||
+                              selectedTemplate.jumpPageWeb
+                          : '按 APP 自动映射'}
+                      </span>
                       <span className="ml-3">变量：{selectedTemplate.variables.length === 0 ? '无' : selectedTemplate.variables.map((item) => `{{${item.key}}}`).join(' ')}</span>
                     </p>
                   </div>

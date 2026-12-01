@@ -655,6 +655,8 @@ export interface InstrumentTradingConfig {
   maxInvestment: number;
   defaultDurationSeconds: number; // 默认倒计时时长（秒，须在 durationOptions 内）
   priceDecimals: number; // 行情小数位
+  /** 品种行情价格步长（触发价输入框 +/- 按钮步进；0 或缺省 = 按行情小数位自动推导） */
+  priceStep?: number;
   quoteSource: string;
   staleAlert: boolean; // 报价失效告警
   quoteStaleSeconds: number; // 行情失效判定阈值（秒），超时前端显示断联提示

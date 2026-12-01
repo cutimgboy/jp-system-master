@@ -33,6 +33,19 @@ interface OrderDetail {
   status?: string;
   /** 结算赔率（%），来自后台交易配置，随订单下发 */
   profitRate?: number;
+  /** 订单类型：市价 / 限价 / 定时（后台 order_type） */
+  orderType?: 'market' | 'limit' | 'time';
+  /** 限价单触发价 */
+  triggerPrice?: number | null;
+  /** 定时单触发时刻 */
+  triggerTime?: string | null;
+  /** 条件单实际触发时间 */
+  triggeredAt?: string | null;
+  expireAt?: string | null;
+  cancelReason?: string | null;
+  cancelledAt?: string | null;
+  failReason?: string | null;
+  createdAt?: string | null;
 }
 const ORDER_PREFIX = 'TRD';
 const ORDER_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -61,7 +74,7 @@ function formatPrice(value: number) {
 }
 function getOrderDisplayNo(order: OrderDetail) {
   const letters = (order.stockCode || 'TRD').replace(/[^a-z]/gi, '').toUpperCase().padEnd(3, 'X').slice(0, 3);
-  const openedAt = new Date(order.openTime || '').getTime();
+  const openedAt = new Date(order.openTime || order.createdAt || '').getTime();
   const timeSeed = Number.isFinite(openedAt) ? Math.floor(openedAt / 1000) : 0;
   const stockSeed = letters.split('').reduce((sum, char, index) => sum + char.charCodeAt(0) * (index + 17), 0);
   let mixed = (Number(order.id || 0) * 2654435761 ^ timeSeed ^ stockSeed) >>> 0;
@@ -155,6 +168,7 @@ export default function OrderDetail() {
   const [order, setOrder] = useState<OrderDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [showShare, setShowShare] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [toast, setToast] = useState<{
     message: string;
     type: 'success' | 'error' | 'warning';
@@ -196,6 +210,26 @@ export default function OrderDetail() {
       setLoading(false);
     }
   };
+  /** 撤销待触发条件单：成功后重新拉取详情（状态变为已取消，冻结资金由服务端解冻） */
+  const handleCancelConditional = async () => {
+    if (cancelling) return;
+    setCancelling(true);
+    try {
+      await apiClient.post(`/trade/order/${orderId}/cancel`);
+      setToast({
+        message: tx("条件单已撤销"),
+        type: 'success'
+      });
+      await fetchOrderDetail();
+    } catch {
+      setToast({
+        message: tx("撤销失败，请稍后重试"),
+        type: 'error'
+      });
+    } finally {
+      setCancelling(false);
+    }
+  };
   const handleTradeAgain = () => {
     if (order) {
       navigate(`/trading?stock=${order.stockCode}`);
@@ -223,6 +257,30 @@ export default function OrderDetail() {
   // 订单号与后台保持一致：优先用后端真实 order_no，历史数据缺失时回退本地展示号
   const orderNo = order.orderNo || getOrderDisplayNo(order);
   const isOpenOrder = order.status === 'open';
+  // 待触发条件单：资金已冻结但未开仓，不能展示结算/盈亏口径
+  const isPendingOrder = order.status === 'trigger_pending';
+  // 非「交易中/待触发」的订单沿用原有结算区展示（含已取消/已过期/触发失败）
+  const isClosedOrder = !isPendingOrder && !isOpenOrder;
+  const isConditionalOrder = order.orderType === 'limit' || order.orderType === 'time';
+  // 订单类型与触发条件：与后台 order_type / trigger_price / trigger_time 对齐
+  const orderTypeText = order.orderType === 'limit' ? tx("限价单") : order.orderType === 'time' ? tx("定时单") : tx("市价单");
+  const triggerConditionText = order.orderType === 'limit'
+    ? `${order.tradeType === 'bull' ? '≥' : '≤'} ${formatPrice(Number(order.triggerPrice ?? 0))}`
+    : order.orderType === 'time' && order.triggerTime
+      ? formatDateTime(order.triggerTime)
+      : '--';
+  // 顶部状态：待触发 / 交易中 / 已结算 / 已取消 / 已过期 / 触发失败
+  const statusPillText = isPendingOrder
+    ? tx("待触发")
+    : isCancelledOrder
+      ? tx("已取消")
+      : order.status === 'expired'
+        ? tx("已过期")
+        : order.status === 'failed'
+          ? tx("触发失败")
+          : isOpenOrder
+            ? tx("交易中")
+            : tx("已结算");
   // 已结算订单的结果：已取消优先；优先用服务端 result 字段，缺失时按盈亏推导
   const resolvedResult: 'cancelled' | 'win' | 'loss' | 'draw' = isCancelledOrder
     ? 'cancelled'
@@ -246,8 +304,8 @@ export default function OrderDetail() {
   const isUsdDisplay = displayCurrency.code === 'USD';
   const localInvestmentText = isUsdDisplay ? null : `≈ ${formatLocalAmount(order.investmentAmount, displayCurrency)} ${displayCurrency.code}`;
   const localPnlText = isUsdDisplay ? null : `≈ ${formatSignedLocal(displayProfitLoss, displayCurrency)} ${displayCurrency.code}`;
-  // 晒单展示范围（方案 v2.1）：除已取消订单外均开放分享，卡片内容随订单盈亏结果自适应
-  const canShareOrder = !isCancelledOrder;
+  // 晒单展示范围（方案 v2.1）：待触发委托与已取消订单不开放分享
+  const canShareOrder = !isCancelledOrder && !isPendingOrder;
   // 分享图文件名：卡片主题 + 订单号（后台真实单号优先）
   const shareFileName = `${tx('JPMTrading-晒单分享')}-${orderNo.replace(/[^a-z0-9-]/gi, '')}`;
   // 分享卡核心视觉区随盈亏场景自适应：盈利高光 / 亏损坦然 / 平局退本 / 交易中预告
@@ -281,16 +339,23 @@ export default function OrderDetail() {
       </div>
 
       <div className="flex-1 overflow-y-auto pb-[100px]">
-        {/* Top PnL Area */}
+        {/* Top PnL Area：待触发委托展示委托金额与待触发状态，不展示结算盈亏 */}
         <div className="flex flex-col items-center border-b border-white/5 bg-gradient-to-b from-[#14141c] to-transparent px-6 pb-6 pt-8">
-          <div className="mb-2 text-[13px] text-[#8a8a93]">{tx("盈亏结算 (USD)")}</div>
-          <div className={`mb-2 font-mono text-[40px] font-bold tracking-tight ${pnlTextClass} ${pnlGlowClass}`}>
-            {formatSignedNumber(displayProfitLoss)}
-          </div>
-          {!isUsdDisplay && <div className="mb-2 font-mono text-[14px] text-[#8a8a93]">≈ {formatSignedLocal(displayProfitLoss, displayCurrency)} {displayCurrency.code}</div>}
+          {isPendingOrder ? <>
+            <div className="mb-2 text-[13px] text-[#8a8a93]">{tx("委托金额")} (USD)</div>
+            <div className="mb-2 font-mono text-[40px] font-bold tracking-tight text-white">
+              {formatUsd(order.investmentAmount)}
+            </div>
+          </> : <>
+            <div className="mb-2 text-[13px] text-[#8a8a93]">{tx("盈亏结算 (USD)")}</div>
+            <div className={`mb-2 font-mono text-[40px] font-bold tracking-tight ${pnlTextClass} ${pnlGlowClass}`}>
+              {formatSignedNumber(displayProfitLoss)}
+            </div>
+            {!isUsdDisplay && <div className="mb-2 font-mono text-[14px] text-[#8a8a93]">≈ {formatSignedLocal(displayProfitLoss, displayCurrency)} {displayCurrency.code}</div>}
+          </>}
           <div className="flex items-center gap-2 rounded-full border border-white/5 bg-[#1a1a24] px-3 py-1">
-            <span className={`h-2 w-2 rounded-full ${isOpenOrder ? 'bg-[#f59e0b] animate-pulse' : 'bg-[#8a8a93]'}`} />
-            <span className="text-[12px] text-[#8a8a93]">{isCancelledOrder ? tx("已取消") : isOpenOrder ? tx("交易中") : tx("已结算")}</span>
+            <span className={`h-2 w-2 rounded-full ${isOpenOrder || isPendingOrder ? 'bg-[#f59e0b] animate-pulse' : 'bg-[#8a8a93]'}`} />
+            <span className="text-[12px] text-[#8a8a93]">{statusPillText}</span>
           </div>
         </div>
 
@@ -325,15 +390,23 @@ export default function OrderDetail() {
             <div className="space-y-4">
               <DetailRow label={tx("投资金额")} value={`${formatUsd(order.investmentAmount)} USD`} />
               {localInvestmentText && <DetailRow label={`${tx("投资金额")}（${displayCurrency.code}）`} value={localInvestmentText} />}
-              <DetailRow label={tx("开仓价格")} value={formatPrice(order.openPrice)} />
-              <DetailRow label={tx("结算价格")} value={formatPrice(order.closePrice)} />
-              <DetailRow label={tx("收益率")} value={`${formatSignedRate(profitRate)}%`} valueClassName={`font-mono ${pnlTextClass}`} />
-              {/* 交易中订单：按后台结算规则展示预期收益（本金 × 订单赔率%） */}
-              {isOpenOrder && !isCancelledOrder && <DetailRow label={tx("预期收益")} value={`+${formatUsd(Number(order.investmentAmount || 0) * profitRate / 100)}`} valueClassName="font-mono text-[#10b981]" />}
+              {isConditionalOrder && <DetailRow label={tx("订单类型")} value={orderTypeText} />}
+              {isConditionalOrder && <DetailRow label={tx("触发条件")} value={triggerConditionText} valueClassName="font-mono text-white" />}
+              {isPendingOrder && order.orderType === 'time' && <DetailRow label={tx("触发时刻")} value={formatDateTime(order.triggerTime || undefined)} valueClassName="font-mono text-white/90" />}
+              {order.triggeredAt && <DetailRow label={tx("触发时间")} value={formatDateTime(order.triggeredAt)} valueClassName="font-mono text-white/90" />}
+              {!isPendingOrder && <>
+                <DetailRow label={tx("开仓价格")} value={formatPrice(order.openPrice)} />
+                <DetailRow label={tx("结算价格")} value={formatPrice(order.closePrice)} />
+                <DetailRow label={tx("收益率")} value={`${formatSignedRate(profitRate)}%`} valueClassName={`font-mono ${pnlTextClass}`} />
+                {/* 交易中订单：按后台结算规则展示预期收益（本金 × 订单赔率%） */}
+                {isOpenOrder && !isCancelledOrder && <DetailRow label={tx("预期收益")} value={`+${formatUsd(Number(order.investmentAmount || 0) * profitRate / 100)}`} valueClassName="font-mono text-[#10b981]" />}
+              </>}
+              {/* 待触发委托：展示触发后的持仓时长（资金已冻结，触发即开仓） */}
+              {isPendingOrder && <DetailRow label={tx("持仓时长")} value={getDurationLabel(order)} />}
             </div>
 
             {/* 已结算订单补充数据：结果 / 盈亏 / 持仓时长 */}
-            {!isOpenOrder && <div className="space-y-4 border-t border-white/5 pt-4">
+            {isClosedOrder && <div className="space-y-4 border-t border-white/5 pt-4">
               <DetailRow label={tx("订单结果")} value={resultText} valueClassName={`font-mono font-bold ${resultTextClass}`} />
               <DetailRow label={tx("盈亏金额")} value={`${formatSignedNumber(displayProfitLoss)} USD`} valueClassName={`font-mono font-bold ${pnlTextClass}`} />
               {localPnlText && <DetailRow label={`${tx("盈亏金额")}（${displayCurrency.code}）`} value={localPnlText} valueClassName={`font-mono ${pnlTextClass}`} />}
@@ -341,9 +414,9 @@ export default function OrderDetail() {
             </div>}
 
             <div className="space-y-4 border-t border-white/5 pt-4">
-              <DetailRow label={tx("开仓时间")} value={formatDateTime(order.openTime)} valueClassName="font-mono text-white/90" />
-              <DetailRow label={tx("到期时间")} value={formatDateTime(order.expectedCloseTime || order.closeTime)} valueClassName="font-mono text-white/90" />
-              {!isOpenOrder && <DetailRow label={tx("结算时间")} value={formatDateTime(order.closeTime)} valueClassName="font-mono text-white/90" />}
+              {!isPendingOrder && <DetailRow label={tx("开仓时间")} value={formatDateTime(order.openTime)} valueClassName="font-mono text-white/90" />}
+              {!isPendingOrder && <DetailRow label={tx("到期时间")} value={formatDateTime(order.expectedCloseTime || order.closeTime)} valueClassName="font-mono text-white/90" />}
+              {isClosedOrder && <DetailRow label={tx("结算时间")} value={formatDateTime(order.closeTime)} valueClassName="font-mono text-white/90" />}
               <DetailRow label={tx("账户类型")} value={accountTypeText} />
             </div>
           </motion.div>
@@ -358,10 +431,24 @@ export default function OrderDetail() {
       {/* Bottom Action Bar */}
       <div className="absolute bottom-0 start-0 end-0 z-20 border-t border-white/5 bg-gradient-to-t from-[#09090b] via-[#09090b]/95 to-transparent p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
         <div className="flex items-center gap-3">
-          <button onClick={handleTradeAgain} className="flex h-[52px] flex-1 items-center justify-center rounded-full border border-white/5 bg-[#1a1a24] font-medium text-white transition-all active:scale-95">{tx("再来一笔")}</button>
-          {/* 晒单除已取消订单外均开放，卡片随盈亏结果自适应（方案 v2.1 场景 2） */}
-          {canShareOrder && <button onClick={() => { setShowShare(true); reportInteraction('profit_order_share', orderNo); }} className="flex h-[52px] flex-1 items-center justify-center rounded-full bg-[#6c48f5] font-medium text-white shadow-[0_4px_16px_rgba(108,72,245,0.4)] transition-all active:scale-95">
-            <Share size={18} className="me-2" />{tx("分享交易")}</button>}
+          {isPendingOrder ? <>
+            <button
+              type="button"
+              disabled={cancelling}
+              onClick={() => {
+                void handleCancelConditional();
+              }}
+              className="flex h-[52px] flex-1 items-center justify-center rounded-full border border-[#ef4444]/60 bg-[#ef4444]/10 font-medium text-[#ef4444] transition-all active:scale-95 disabled:opacity-60"
+            >
+              {cancelling ? tx("加载中...") : tx("撤销委托")}
+            </button>
+            <button onClick={handleTradeAgain} className="flex h-[52px] flex-1 items-center justify-center rounded-full bg-[#6c48f5] font-medium text-white shadow-[0_4px_16px_rgba(108,72,245,0.4)] transition-all active:scale-95">{tx("再来一笔")}</button>
+          </> : <>
+            <button onClick={handleTradeAgain} className="flex h-[52px] flex-1 items-center justify-center rounded-full border border-white/5 bg-[#1a1a24] font-medium text-white transition-all active:scale-95">{tx("再来一笔")}</button>
+            {/* 晒单除已取消订单外均开放，卡片随盈亏结果自适应（方案 v2.1 场景 2） */}
+            {canShareOrder && <button onClick={() => { setShowShare(true); reportInteraction('profit_order_share', orderNo); }} className="flex h-[52px] flex-1 items-center justify-center rounded-full bg-[#6c48f5] font-medium text-white shadow-[0_4px_16px_rgba(108,72,245,0.4)] transition-all active:scale-95">
+              <Share size={18} className="me-2" />{tx("分享交易")}</button>}
+          </>}
         </div>
       </div>
 

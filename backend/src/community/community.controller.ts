@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Put, Delete, Body, Param, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Body, Param, Query, Header, UseGuards } from '@nestjs/common';
 import { LeaderboardService } from './services/leaderboard.service';
 import { CommunitySettingsService } from './services/community-settings.service';
 import { WeeklyLeaderboardService } from './services/weekly-leaderboard.service';
@@ -26,13 +26,24 @@ export class CommunityController {
   }
 
   /**
-   * 获取本周交易榜单（公开接口，前端 App「社区-本周交易榜」专用）：
-   * 返回周榜单数组（week × 三榜单 winrate/profit/amount × 日终快照），
-   * 结构与 admin/src/mock/leaderboards.ts 约定同构，供前端按 startDate 定位当前周、按日期取最近一份快照。
+   * 获取本周交易榜单（公开接口，前端 App/Web「本周交易榜」专用）：
+   * - 默认返回全部周数据（周 × 三榜单 winrate/profit/amount × 日终快照），供需要周期切换的客户端使用；
+   * - ?latest=1 只返回最近一天的三榜单快照（约 60KB），供榜单首屏使用。
+   * 结果在服务端缓存 60 秒，浏览器端再缓存 30 秒。
    */
   @Get('weekly-board')
-  async getWeeklyBoard() {
-    return await this.weeklyLeaderboardService.getWeekLeaderboards();
+  @Header('Cache-Control', 'public, max-age=30')
+  async getWeeklyBoard(
+    @Query('latest') latest?: string,
+    @Query('limit') limit?: string,
+    @Query('userId') userId?: string,
+  ) {
+    return await this.weeklyLeaderboardService.getWeekLeaderboards({
+      latest: latest === '1',
+      // 首页卡片只需前 N 名：limit 截断每榜条目，userId 保证「我的排名」仍在结果里
+      limit: Number(limit) > 0 ? Math.floor(Number(limit)) : 0,
+      userId: Number(userId) > 0 ? Math.floor(Number(userId)) : 0,
+    });
   }
 
   /**

@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Get, UseGuards, Req, Res } from '@nestjs/common';
+import { Controller, Post, Body, Get, UseGuards, Req, Res, HttpException, HttpStatus } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { AuthGuard } from '@nestjs/passport';
@@ -21,6 +21,12 @@ import { AdminLoginDto } from './dto/admin-login.dto';
 import { Public } from './decorators/public.decorator';
 import { ConfigService } from '@nestjs/config';
 import { normalizeArabicDigits } from '../common/normalize-digits';
+import { RedisService } from '../redis/redis.service';
+
+/** 同账号验证码发送冷却（秒） */
+const CODE_SEND_COOLDOWN_SECONDS = 60;
+/** 同 IP 每小时验证码发送上限 */
+const CODE_SEND_IP_HOURLY_LIMIT = 20;
 
 @ApiTags('认证')
 @Controller('auth')
@@ -30,9 +36,38 @@ export class AuthController {
     private readonly smsService: SmsService,
     private readonly emailService: EmailService,
     private readonly configService: ConfigService,
+    private readonly redisService: RedisService,
     @InjectRepository(UserLoginLogEntity)
     private readonly loginLogRepository: Repository<UserLoginLogEntity>,
   ) {}
+
+  /**
+   * 验证码发送防刷：同账号 60 秒冷却 + 同 IP 每小时 20 次上限。
+   * 在发送逻辑之前执行，避免被脚本批量刷短信/邮件。
+   */
+  private async assertCodeSendRateLimit(scope: 'sms' | 'email', account: string, req: { ip?: string }) {
+    const ip = String(req?.ip || 'unknown');
+    const ipKey = `auth:code:ip:${scope}:${ip}`;
+    const ipCount = await this.redisService.incr(ipKey);
+    if (ipCount === 1) {
+      await this.redisService.expire(ipKey, 3600);
+    }
+    if (ipCount > CODE_SEND_IP_HOURLY_LIMIT) {
+      throw new HttpException(
+        { code: 'CODE_SEND_IP_LIMITED', message: '验证码请求过于频繁，请稍后再试' },
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    }
+
+    const accountKey = `auth:code:cooldown:${scope}:${account.slice(0, 60)}`;
+    const allowed = await this.redisService.setNx(accountKey, '1', CODE_SEND_COOLDOWN_SECONDS);
+    if (!allowed) {
+      throw new HttpException(
+        { code: 'CODE_SEND_TOO_FREQUENT', message: '验证码已发送，请 60 秒后再试' },
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    }
+  }
 
   /** 记录登录日志（安全页展示用），失败不阻塞登录主流程 */
   private async recordLoginLog(
@@ -71,9 +106,11 @@ export class AuthController {
   @Post('send-sms')
   @ApiOperation({ summary: '发送短信验证码' })
   @ApiResponse({ status: 200, description: '发送成功' })
-  async sendSms(@Body() sendSmsDto: SendSmsDto) {
+  async sendSms(@Body() sendSmsDto: SendSmsDto, @Req() req) {
+    const phone = normalizeArabicDigits(sendSmsDto.phone);
+    await this.assertCodeSendRateLimit('sms', phone, req);
     // 阿文数字（٠-٩）归一化兜底（方案 §3.1）
-    const code = await this.smsService.sendSms(normalizeArabicDigits(sendSmsDto.phone), sendSmsDto.scene);
+    const code = await this.smsService.sendSms(phone, sendSmsDto.scene);
     return {
       message: '验证码已发送',
       data: this.shouldExposeVerificationCode() ? { code } : null,
@@ -184,7 +221,9 @@ export class AuthController {
   @Post('send-email')
   @ApiOperation({ summary: '发送邮箱验证码' })
   @ApiResponse({ status: 200, description: '发送成功' })
-  async sendEmail(@Body() sendEmailDto: SendEmailDto) {
+  async sendEmail(@Body() sendEmailDto: SendEmailDto, @Req() req) {
+    const email = String(sendEmailDto.email || '').trim().toLowerCase();
+    await this.assertCodeSendRateLimit('email', email, req);
     const code = await this.emailService.sendEmail(sendEmailDto.email, sendEmailDto.scene);
     return {
       message: '验证码已发送',

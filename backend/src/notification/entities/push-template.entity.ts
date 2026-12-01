@@ -39,6 +39,9 @@ export class PushTemplateEntity {
   @Column({ type: 'varchar', length: 50, name: 'jump_page', comment: 'APP 跳转页' })
   jumpPage: string;
 
+  @Column({ type: 'varchar', length: 64, nullable: true, name: 'jump_page_web', comment: 'Web 端跳转路由（空=按 APP 跳转页自动映射）' })
+  jumpPageWeb: string | null;
+
   @Column({ type: 'varchar', length: 500, nullable: true, name: 'jump_params', comment: '跳转固定参数 JSON' })
   jumpParams: string | null;
 

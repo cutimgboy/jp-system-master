@@ -5,6 +5,20 @@ import { useTranslation } from 'react-i18next';
 import { tx } from "../../../i18n/text";
 import { getCurrentDisplayCurrency, DISPLAY_CURRENCY_CHANGE_EVENT } from '../../../utils/currencies';
 import { formatCurrencyFull, formatCurrencyCompact } from '../../../utils/currencyDisplay';
+/** 订单类型：市价 / 限价 / 定时（与后台 order_type 枚举一致） */
+export type OrderType = 'market' | 'limit' | 'time';
+
+/** 待触发条件单（/trade/conditional-orders 返回的精简结构） */
+export interface PendingConditionalOrder {
+  id: number;
+  tradeType: 'bull' | 'bear';
+  orderType: 'limit' | 'time';
+  investmentAmount: number;
+  triggerPrice: number | null;
+  triggerTime: string | null;
+  expireAt: string | null;
+}
+
 interface TradingControlsProps {
   selectedTime: string;
   investmentAmount: string;
@@ -25,6 +39,19 @@ interface TradingControlsProps {
   onBullTrade: () => void;
   onBearTrade: () => void;
   onResetTrade: () => void;
+  orderType: OrderType;
+  onOrderTypeChange: (type: OrderType) => void;
+  /** 新手引导期间锁定为市价，避免条件单打断引导流程 */
+  orderTypeDisabled?: boolean;
+  triggerPrice: string;
+  onTriggerPriceChange: (value: string) => void;
+  triggerAt: string;
+  /** 打开移动端触发时刻选择器（只展示 月-日 时:分） */
+  onOpenTriggerTimePicker: () => void;
+  currentPrice: number;
+  priceDecimals: number;
+  pendingOrders?: PendingConditionalOrder[];
+  onCancelConditional?: (id: number) => void;
   guideStep?: number;
   onGuideStepChange?: (step: number) => void;
 }
@@ -44,6 +71,17 @@ export function TradingControls({
   onBullTrade,
   onBearTrade,
   onResetTrade,
+  orderType,
+  onOrderTypeChange,
+  orderTypeDisabled = false,
+  triggerPrice,
+  onTriggerPriceChange,
+  triggerAt,
+  onOpenTriggerTimePicker,
+  currentPrice,
+  priceDecimals,
+  pendingOrders = [],
+  onCancelConditional,
   settlementPending = false,
   guideStep = -1,
   onGuideStepChange
@@ -139,8 +177,121 @@ export function TradingControls({
     const totalSeconds = minutes * 60 + seconds;
     return `${totalSeconds}s`;
   };
+  // 条件单展示值：限价偏离、距触发时长（分钟级）
+  const parsedTrigger = Number(triggerPrice);
+  const triggerDeviation =
+    currentPrice > 0 && Number.isFinite(parsedTrigger) && parsedTrigger > 0
+      ? Math.abs(parsedTrigger - currentPrice) / currentPrice
+      : null;
+  const triggerAtMs = triggerAt ? new Date(triggerAt).getTime() : NaN;
+  const triggerDistance = (() => {
+    if (!Number.isFinite(triggerAtMs)) return '--:--';
+    const diff = Math.max(0, triggerAtMs - Date.now());
+    const hours = Math.floor(diff / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+  })();
+  const orderTypeOptions: Array<{ key: OrderType; label: string }> = [
+    { key: 'market', label: tx("市价") },
+    { key: 'limit', label: tx("限价") },
+    { key: 'time', label: tx("定时") },
+  ];
+  // 待触发条件单：存在时用委托卡片替换整个下单区（时间/投资/方向按钮），避免两套操作同时出现
+  const hasPending = tradeStatus === 'idle' && pendingOrders.length > 0;
+  // 定时委托的距触发倒计时每秒刷新（仅存在定时待触发时启用，避免无意义重渲染）
+  const [nowTick, setNowTick] = useState(() => Date.now());
+  useEffect(() => {
+    if (!pendingOrders.some(order => order.orderType === 'time')) return;
+    const timer = window.setInterval(() => setNowTick(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [pendingOrders]);
+  /** 待触发卡展示值：定时=距触发的时:分，限价=距离触发价的比例 */
+  const pendingDistance = (order: PendingConditionalOrder) => {
+    if (order.orderType === 'time') {
+      const target = order.triggerTime ? new Date(order.triggerTime).getTime() : NaN;
+      if (!Number.isFinite(target)) return '--:--';
+      const diff = Math.max(0, target - nowTick);
+      const hours = Math.floor(diff / 3600000);
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+    }
+    const price = Number(order.triggerPrice ?? 0);
+    if (!(price > 0) || currentPrice <= 0) return '--';
+    return `${((Math.abs(price - currentPrice) / currentPrice) * 100).toFixed(2)}%`;
+  };
+  // 触发时刻展示：只展示 月-日 时:分（不展示年份）
+  const triggerAtDate = Number.isFinite(triggerAtMs) ? new Date(triggerAtMs) : null;
+  const triggerAtLabel = triggerAtDate
+    ? `${String(triggerAtDate.getMonth() + 1).padStart(2, '0')}-${String(triggerAtDate.getDate()).padStart(2, '0')} ${String(triggerAtDate.getHours()).padStart(2, '0')}:${String(triggerAtDate.getMinutes()).padStart(2, '0')}`
+    : '--:--';
+  const showOrderTypeSwitch = tradeStatus === 'idle' && !hasPending && guideStep < 0;
   return <div className={`fixed bottom-[92px] w-full px-4 ${[1, 2, 3].includes(guideStep) ? 'z-[60]' : 'z-40'}`}>
       <div className="bg-[#14141c]/95 backdrop-blur-xl rounded-[24px] p-4 border border-white/10 shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
+        {hasPending ? <div className="space-y-2">
+            {pendingOrders.map(order => {
+              const bull = order.tradeType === 'bull';
+              const tone = bull ? bullTone : bearTone;
+              const isLimit = order.orderType === 'limit';
+              const target = order.triggerTime ? new Date(order.triggerTime) : null;
+              const targetLabel = isLimit
+                ? `${bull ? '≥' : '≤'} ${Number(order.triggerPrice ?? 0).toFixed(priceDecimals)}`
+                : target && !Number.isNaN(target.getTime())
+                  ? `${String(target.getMonth() + 1).padStart(2, '0')}-${String(target.getDate()).padStart(2, '0')} ${String(target.getHours()).padStart(2, '0')}:${String(target.getMinutes()).padStart(2, '0')}`
+                  : '--';
+              return <div key={order.id} className="rounded-[18px] border border-white/10 bg-[#1a1a24] p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${getToneBgClass(tone)}`}>
+                        <svg className="h-4 w-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                          {bull ? <>
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                          </> : <>
+                            <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline>
+                            <polyline points="17 18 23 18 23 12"></polyline>
+                          </>}
+                        </svg>
+                      </div>
+                      <div className="min-w-0">
+                        <div className="truncate text-[15px] font-bold text-white">
+                          {bull ? tx("看涨") : tx("看跌")} · {isLimit ? tx("限价单") : tx("定时单")}
+                        </div>
+                        <div className="mt-0.5 text-[11px] text-[#8a8a93]">{tx("触发条件")}</div>
+                      </div>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-[#f59e0b]/15 px-2 py-0.5 text-[11px] text-[#f59e0b]">{tx("待触发")}</span>
+                  </div>
+                  <div className="mt-3 flex items-end justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="text-[11px] text-[#8a8a93]">{isLimit ? tx("触发价") : tx("触发时刻")}</div>
+                      <div className="mt-0.5 truncate font-mono text-[18px] font-bold text-white">{targetLabel}</div>
+                    </div>
+                    <div className="shrink-0 text-end">
+                      <div className="text-[11px] text-[#8a8a93]">{isLimit ? tx("距触发价") : tx("距触发")}</div>
+                      <div className={`mt-0.5 font-mono text-[13px] font-bold ${getToneTextClass(tone)}`}>{pendingDistance(order)}</div>
+                    </div>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-3">
+                    <span className="text-[11px] text-[#8a8a93]">
+                      {tx("委托金额")}
+                      <span className="ms-1 font-mono text-[12px] font-bold text-white">{formatCurrencyFull(order.investmentAmount * currency.rate, currency)}</span>
+                    </span>
+                    <button type="button" onClick={() => onCancelConditional?.(order.id)} className="h-[32px] rounded-[10px] border border-[#ef4444]/60 px-3 text-[12px] font-bold text-[#ef4444] transition-transform active:scale-95">
+                      {tx("撤单")}
+                    </button>
+                  </div>
+                </div>;
+            })}
+          </div> : <>
+        {/* 订单类型切换：默认市价，保持组件紧凑；切到限价/定时才补充对应输入 */}
+        {showOrderTypeSwitch && <div className="flex gap-1 mb-2.5 rounded-[10px] bg-[#1a1a24] p-[3px] border border-white/5">
+            {orderTypeOptions.map(option => {
+            const active = orderType === option.key;
+            return <button key={option.key} type="button" disabled={orderTypeDisabled} onClick={() => onOrderTypeChange(option.key)} className={`flex-1 h-[28px] rounded-[8px] text-[12px] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${active ? 'bg-[#6c48f5] text-white' : 'text-[#8a8a93]'}`}>
+                  <span className="text-[12px] leading-none">{option.label}</span>
+                </button>;
+          })}
+          </div>}
         {/* Inputs */}
         <div className="flex gap-3 mb-3 relative">
           {guideStep === 1 && <GuideBubble className="start-0 w-[52%]" onClick={() => onGuideStepChange?.(1)}>{tx("点击可设置到期时间")}<span className="block text-[12px] font-normal text-white/60">{tx("到期时间决定：多久之后来判断输赢")}</span>
@@ -181,6 +332,37 @@ export function TradingControls({
             </div>
           </div>
         </div>
+
+        {/* 限价：触发价 + 当前价/偏离；仅在切换为限价时占用空间 */}
+        {tradeStatus === 'idle' && orderType === 'limit' && <div className="mb-3">
+            <div className="flex items-center justify-between bg-[#1a1a24] rounded-[16px] h-[48px] px-4 border border-white/5">
+              <span className="text-[13px] whitespace-nowrap text-[#8a8a93]">{tx("触发价")}</span>
+              <input type="text" dir="ltr" inputMode="decimal" value={triggerPrice} onChange={e => {
+              const next = e.target.value.replace(/[^0-9.]/g, '');
+              const dot = next.indexOf('.');
+              onTriggerPriceChange(dot >= 0 ? `${next.slice(0, dot + 1)}${next.slice(dot + 1).replace(/\./g, '').slice(0, 6)}` : next);
+            }} className="bg-transparent text-end font-bold text-[16px] w-[140px] outline-none font-mono text-white" placeholder={currentPrice > 0 ? currentPrice.toFixed(priceDecimals) : '0.00'} />
+            </div>
+            <div className="mt-1.5 flex items-center px-1 text-[11px] text-[#8a8a93]">
+              {triggerDeviation != null && <span className={`font-mono ${triggerDeviation > 0.2 ? 'text-[#ef4444]' : ''}`}>{tx("偏离")} {(triggerDeviation * 100).toFixed(2)}%</span>}
+            </div>
+          </div>}
+
+        {/* 定时：触发时刻（移动端弹层选择，只展示 月-日 时:分，不展示年份） */}
+        {tradeStatus === 'idle' && orderType === 'time' && <div className="mb-3">
+            <button type="button" onClick={onOpenTriggerTimePicker} className="flex w-full h-[48px] items-center justify-between rounded-[16px] bg-[#1a1a24] px-4 border border-white/5 transition-colors active:border-[#6c48f5]/50">
+              <span className="text-[13px] whitespace-nowrap text-[#8a8a93]">{tx("触发时间")}</span>
+              <span className="flex items-center gap-1.5 shrink-0">
+                <span className="font-mono text-[15px] font-bold text-white">{triggerAtLabel}</span>
+                <svg className="h-4 w-4 text-[#8a8a93] rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div className="mt-1.5 flex items-center justify-between px-1 text-[11px] text-[#8a8a93]">
+              <span className="font-mono">{tx("距触发")} {triggerDistance}</span>
+            </div>
+          </div>}
 
         {tradeStatus === 'idle' ?
       // Buy/Sell Buttons - Default State
@@ -245,6 +427,7 @@ export function TradingControls({
               </div>
             </div>
           </div>}
+        </>}
 
         {/* Footer Info：优先单行同一高度展示（数值放不下先缩写），缩写后仍放不下才上下排序；投资收益靠左、账户资金靠右 */}
         <div ref={footerRef} className={`relative flex items-start px-1 overflow-hidden whitespace-nowrap justify-between ${guideStep > 0 ? 'opacity-40 pointer-events-none' : ''}`}>

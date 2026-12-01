@@ -53,6 +53,11 @@ export class CreateCountryConfigDto {
   @IsOptional()
   @IsNumber()
   @Min(0)
+  investmentStep?: number;
+
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
   minDepositUsd?: number;
 
   @IsOptional()
@@ -166,6 +171,11 @@ export class UpdateCountryConfigDto {
   @Min(0)
   @Max(8)
   displayDecimals?: number;
+
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  investmentStep?: number;
 
   @IsOptional()
   @IsNumber()

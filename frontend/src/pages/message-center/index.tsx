@@ -41,6 +41,11 @@ function jumpRouteOf(message: Message): string | null {
       return '/withdraw';
     case 'orders':
       return '/positions';
+    case 'order': {
+      // 条件单撤单/过期/触发失败：直达对应订单详情（后端 jumpParams 携带 orderId）
+      const orderId = Number(params.orderId);
+      return Number.isFinite(orderId) && orderId > 0 ? `/positions/order/${orderId}` : '/positions';
+    }
     case 'invite':
       return '/invite';
     case 'rebate':

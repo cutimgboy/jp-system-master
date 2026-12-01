@@ -127,16 +127,18 @@ export class AuthService {
   private static readonly USER_SESSION_TTL_SECONDS = 60;
 
   async adminLogin(username: string, password: string) {
+    // 用户名归一化：创建账号时已 trim，登录侧同样 trim，避免首尾空格导致「用户名或密码错误」
+    const normalizedUsername = String(username ?? '').trim();
     // Redis 分布式锁定态：多实例部署下锁定计数共享，绕过单实例内存限制的暴力破解路径
-    const lockKey = `login:lock:${username}`;
-    const failKey = `login:fail:${username}`;
+    const lockKey = `login:lock:${normalizedUsername}`;
+    const failKey = `login:fail:${normalizedUsername}`;
     const lockedTtl = await this.redis.ttl(lockKey);
     if (lockedTtl > 0) {
       throw new UnauthorizedException(
         `密码连续错误过多，账号已临时锁定，请约 ${Math.max(Math.ceil(lockedTtl / 60), 1)} 分钟后再试`,
       );
     }
-    const account = await this.adminAccountRepository.findOne({ where: { username } });
+    const account = await this.adminAccountRepository.findOne({ where: { username: normalizedUsername } });
     if (!account) {
       throw new UnauthorizedException('用户名或密码错误');
     }

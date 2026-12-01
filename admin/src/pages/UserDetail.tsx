@@ -21,7 +21,7 @@ import { OrdersTab } from './user-management/OrdersTab';
 import { InviteTab } from './user-management/InviteTab';
 import { SecurityTab } from './user-management/SecurityTab';
 import { AuditTab } from './user-management/AuditTab';
-import { JUMP_PAGE_OPTIONS } from './NotificationPush';
+import { JUMP_PAGE_OPTIONS, WEB_JUMP_PAGE_OPTIONS } from './NotificationPush';
 import {
   formatLocalApprox,
   formatUsdPrimary,
@@ -174,6 +174,7 @@ export function UserDetail() {
   const [mailTitle, setMailTitle] = useState('');
   const [mailContent, setMailContent] = useState('');
   const [mailJumpPage, setMailJumpPage] = useState('home');
+  const [mailJumpPageWeb, setMailJumpPageWeb] = useState('');
   const [mailCode, setMailCode] = useState('');
   const [mailSending, setMailSending] = useState(false);
   const [mailError, setMailError] = useState('');
@@ -378,7 +379,7 @@ export function UserDetail() {
       return;
     }
     // 跳转交易下单页必须配置定位品种
-    if (mailJumpPage === 'trade' && !/^[A-Z0-9]{2,20}$/.test(mailCode.trim())) {
+    if ((mailJumpPage === 'trade' || mailJumpPageWeb === '/trade') && !/^[A-Z0-9]{2,20}$/.test(mailCode.trim())) {
       setMailError('跳转品种代码须为 2~20 位字母/数字（如 BTC、ETH）');
       return;
     }
@@ -389,7 +390,9 @@ export function UserDetail() {
         title: mailTitle.trim(),
         content: mailContent.trim(),
         jumpPage: mailJumpPage,
-        jumpParams: mailJumpPage === 'trade' ? { code: mailCode.trim() } : undefined,
+        jumpPageWeb: mailJumpPageWeb,
+        jumpParams:
+          mailJumpPage === 'trade' || mailJumpPageWeb === '/trade' ? { code: mailCode.trim() } : undefined,
       });
       setMailOpen(false);
       setToast({ message: `站内信已发送至 ${user.nickname}（UID ${user.id}），APP 消息中心可查看`, type: 'success' });
@@ -781,7 +784,7 @@ export function UserDetail() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-slate-500">跳转页面</label>
+              <label className="mb-1 block text-xs text-slate-500">跳转页面（APP）</label>
               <select
                 className={`${fieldClass} w-full min-w-0`}
                 value={mailJumpPage}
@@ -794,7 +797,21 @@ export function UserDetail() {
                 ))}
               </select>
             </div>
-            {mailJumpPage === 'trade' && (
+            <div>
+              <label className="mb-1 block text-xs text-slate-500">跳转页面（Web）</label>
+              <select
+                className={`${fieldClass} w-full min-w-0`}
+                value={mailJumpPageWeb}
+                onChange={(event) => setMailJumpPageWeb(event.target.value)}
+              >
+                {WEB_JUMP_PAGE_OPTIONS.map((item) => (
+                  <option key={item.value || 'auto'} value={item.value}>
+                    {item.value ? `${item.value} — ${item.label}` : item.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            {(mailJumpPage === 'trade' || mailJumpPageWeb === '/trade') && (
               <div>
                 <label className="mb-1 block text-xs text-slate-500">
                   跳转品种代码（必填，用户点击消息直达该品种下单页）

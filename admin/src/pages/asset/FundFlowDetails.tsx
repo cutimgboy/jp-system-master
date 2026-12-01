@@ -30,6 +30,7 @@ const bizTypeFilters: Array<{ label: string; value: FundBizType | 'all' }> = [
   { label: '返佣', value: 'rebate' },
   { label: '活动奖励', value: 'activity_reward' },
   { label: '人工调账', value: 'adjust' },
+  { label: '条件单冻结', value: 'conditional_freeze' },
 ];
 
 const bizTypeGroups: Partial<Record<FundBizType, FundBizType | 'all'>> = {
@@ -48,6 +49,7 @@ const bizTypeGroups: Partial<Record<FundBizType, FundBizType | 'all'>> = {
   bonus: 'activity_reward',
   invite_reward: 'activity_reward',
   adjust: 'adjust',
+  conditional_freeze: 'conditional_freeze',
 };
 
 /**
@@ -85,6 +87,9 @@ const withinTimeRange = (time: string, range: TimeRange): boolean => {
   const base = new Date(`${TODAY}T23:59:59`).getTime();
   return base - t <= days * 86400000;
 };
+
+/** 非现金流水：条件单冻结只是资金占用（余额不变），不参与余额勾稽与流入/流出合计 */
+const isNonCashFlow = (flow: MockFundFlow): boolean => flow.bizType === 'conditional_freeze';
 
 /** 余额一致性校验：变动前余额 ± 金额 是否等于变动后余额 */
 const balanceConsistent = (flow: MockFundFlow): boolean =>
@@ -181,8 +186,8 @@ export function FundFlowDetails() {
     // 平台账户统一 USD 单币种记账，直接按 USD 汇总
     return {
       count: tabFlows.length,
-      inAmount: ok.filter((flow) => flow.direction === 'in').reduce((s, flow) => s + flow.amount, 0),
-      outAmount: ok.filter((flow) => flow.direction === 'out').reduce((s, flow) => s + flow.amount, 0),
+      inAmount: ok.filter((flow) => flow.direction === 'in' && !isNonCashFlow(flow)).reduce((s, flow) => s + flow.amount, 0),
+      outAmount: ok.filter((flow) => flow.direction === 'out' && !isNonCashFlow(flow)).reduce((s, flow) => s + flow.amount, 0),
       pending: tabFlows.filter((flow) => flow.status === 0).length,
     };
   }, [flows, accountTab]);
@@ -223,9 +228,15 @@ export function FundFlowDetails() {
   // 筛选后汇总条：收入 / 支出 / 净额（仅成功流水，USD 口径）
   const filterSummary = useMemo(() => {
     const ok = filtered.filter((flow) => flow.status === 1);
-    const inAmount = ok.filter((flow) => flow.direction === 'in').reduce((s, flow) => s + flow.amount, 0);
-    const outAmount = ok.filter((flow) => flow.direction === 'out').reduce((s, flow) => s + flow.amount, 0);
-    return { inAmount, outAmount, net: inAmount - outAmount, inconsistent: filtered.filter((flow) => !balanceConsistent(flow)).length };
+    const cash = ok.filter((flow) => !isNonCashFlow(flow));
+    const inAmount = cash.filter((flow) => flow.direction === 'in').reduce((s, flow) => s + flow.amount, 0);
+    const outAmount = cash.filter((flow) => flow.direction === 'out').reduce((s, flow) => s + flow.amount, 0);
+    return {
+      inAmount,
+      outAmount,
+      net: inAmount - outAmount,
+      inconsistent: filtered.filter((flow) => !isNonCashFlow(flow) && !balanceConsistent(flow)).length,
+    };
   }, [filtered]);
 
   const hasFilter = typeFilter !== 'all' || operatorFilter !== 'all' || timeRange !== 'all' || keyword.trim() !== '';
@@ -304,7 +315,7 @@ export function FundFlowDetails() {
             render: (flow) => (
               <span className="inline-flex items-center gap-1">
                 <span className="font-mono">{flow.flowNo ?? `F${flow.id}`}</span>
-                {!balanceConsistent(flow) && (
+                {!isNonCashFlow(flow) && !balanceConsistent(flow) && (
                   <span title="余额校验不一致：变动前余额 ± 金额 ≠ 变动后余额">
                     <TriangleAlert className="h-3.5 w-3.5 text-amber-500" />
                   </span>
@@ -378,9 +389,16 @@ export function FundFlowDetails() {
           {
             key: 'status',
             title: '状态',
-            render: (flow) => (
-              <StatusBadge tone={statusMeta[flow.status].tone}>{statusMeta[flow.status].text}</StatusBadge>
-            ),
+            render: (flow) => {
+              // 条件单冻结：0=冻结中（资金占用），1=已解冻（撤单/过期/失败），备注区分是否已触发
+              const meta =
+                isNonCashFlow(flow)
+                  ? flow.status === 0
+                    ? { text: '冻结中', tone: 'yellow' as const }
+                    : { text: '已解冻', tone: 'green' as const }
+                  : statusMeta[flow.status];
+              return <StatusBadge tone={meta.tone}>{meta.text}</StatusBadge>;
+            },
           },
           { key: 'time', title: '时间', render: (flow) => flow.createTime },
           {
@@ -451,8 +469,14 @@ export function FundFlowDetails() {
             <InfoField label="变动后余额" value={formatUsdPrimary(detail.balanceAfter)} />
             <InfoField
               label="余额校验"
-              value={balanceConsistent(detail) ? '一致' : '不一致（变动前 ± 金额 ≠ 变动后）'}
-              tone={balanceConsistent(detail) ? undefined : 'danger'}
+              value={
+                isNonCashFlow(detail)
+                  ? '非现金流水（资金占用，余额不变）'
+                  : balanceConsistent(detail)
+                    ? '一致'
+                    : '不一致（变动前 ± 金额 ≠ 变动后）'
+              }
+              tone={isNonCashFlow(detail) || balanceConsistent(detail) ? undefined : 'danger'}
             />
             <InfoField label="关联对象" value={`${detail.refType.toUpperCase()}-${detail.refId}`} />
             {/* 入金展示 Visa 收单网关流水，出金展示 OCT 原路退回流水 */}

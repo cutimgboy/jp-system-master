@@ -277,6 +277,7 @@ export class CountryConfigService implements OnModuleInit {
       defaultDisplayCurrency: dto.defaultDisplayCurrency ?? 'USD',
       switchableCurrencies: dto.switchableCurrencies ?? ['USD', 'USDT'],
       displayDecimals: dto.displayDecimals ?? 2,
+      investmentStep: dto.investmentStep ?? 0,
       minDepositUsd: dto.minDepositUsd ?? 0,
       minWithdrawUsd: dto.minWithdrawUsd ?? 0,
       requireNationalityMatch: dto.requireNationalityMatch ?? 0,

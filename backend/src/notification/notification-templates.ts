@@ -262,6 +262,83 @@ export const PUSH_TEMPLATE_SEEDS: PushTemplateSeedDef[] = [
     },
   },
 
+  // ── 条件单（限价 / 定时）：撤单 / 过期 / 触发失败 → 直达订单详情 ──
+  {
+    templateCode: 'trade_conditional_cancelled',
+    sceneGroup: 'trade',
+    nameCn: '条件单已撤销',
+    nameVi: 'Đã hủy lệnh điều kiện',
+    jumpPage: 'order',
+    messageType: 'info',
+    freqPerDay: 20,
+    variables: [
+      { key: 'symbol', desc: '品种代码' },
+      { key: 'amount', desc: '冻结金额（已按账户币种格式化）' },
+    ],
+    titleI18n: {
+      'zh-CN': '条件单已撤销',
+      vi: 'Đã hủy lệnh điều kiện',
+      en: 'Conditional order cancelled',
+      ar: 'تم إلغاء الأمر المشروط',
+    },
+    bodyI18n: {
+      'zh-CN': '{{symbol}} 条件单已撤销，冻结的 {{amount}} 已解冻。',
+      vi: 'Lệnh điều kiện {{symbol}} đã bị hủy, {{amount}} đã được mở phong tỏa.',
+      en: 'Your {{symbol}} conditional order was cancelled and {{amount}} has been unfrozen.',
+      ar: 'تم إلغاء الأمر المشروط {{symbol}}، وتم فك تجميد {{amount}}.',
+    },
+  },
+  {
+    templateCode: 'trade_conditional_expired',
+    sceneGroup: 'trade',
+    nameCn: '条件单已过期',
+    nameVi: 'Lệnh điều kiện đã hết hạn',
+    jumpPage: 'order',
+    messageType: 'warning',
+    freqPerDay: 20,
+    variables: [
+      { key: 'symbol', desc: '品种代码' },
+      { key: 'amount', desc: '冻结金额（已按账户币种格式化）' },
+    ],
+    titleI18n: {
+      'zh-CN': '条件单已过期',
+      vi: 'Lệnh điều kiện đã hết hạn',
+      en: 'Conditional order expired',
+      ar: 'انتهت صلاحية الأمر المشروط',
+    },
+    bodyI18n: {
+      'zh-CN': '{{symbol}} 条件单未触发已过期，冻结的 {{amount}} 已解冻，可重新设置触发条件。',
+      vi: 'Lệnh điều kiện {{symbol}} đã hết hạn mà chưa kích hoạt, {{amount}} đã được mở phong tỏa. Bạn có thể đặt lại điều kiện.',
+      en: 'Your {{symbol}} conditional order expired without triggering. {{amount}} has been unfrozen and you can set a new trigger.',
+      ar: 'انتهت صلاحية الأمر المشروط {{symbol}} دون تفعيل، وتم فك تجميد {{amount}}. يمكنك ضبط شرط جديد.',
+    },
+  },
+  {
+    templateCode: 'trade_conditional_failed',
+    sceneGroup: 'trade',
+    nameCn: '条件单触发失败',
+    nameVi: 'Lệnh điều kiện kích hoạt thất bại',
+    jumpPage: 'order',
+    messageType: 'warning',
+    freqPerDay: 20,
+    variables: [
+      { key: 'symbol', desc: '品种代码' },
+      { key: 'amount', desc: '冻结金额（已按账户币种格式化）' },
+    ],
+    titleI18n: {
+      'zh-CN': '条件单触发失败',
+      vi: 'Kích hoạt lệnh điều kiện thất bại',
+      en: 'Conditional order failed',
+      ar: 'فشل تفعيل الأمر المشروط',
+    },
+    bodyI18n: {
+      'zh-CN': '{{symbol}} 条件单触发失败，冻结的 {{amount}} 已解冻。',
+      vi: 'Kích hoạt lệnh điều kiện {{symbol}} thất bại, {{amount}} đã được mở phong tỏa.',
+      en: 'Your {{symbol}} conditional order failed to trigger. {{amount}} has been unfrozen.',
+      ar: 'فشل تفعيل الأمر المشروط {{symbol}}، وتم فك تجميد {{amount}}.',
+    },
+  },
+
   // ── 新手启航计划 ──
   {
     templateCode: 'newbie_weekly_remainder',

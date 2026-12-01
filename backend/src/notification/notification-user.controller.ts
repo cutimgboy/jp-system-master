@@ -51,6 +51,7 @@ export class NotificationUserController {
             content: localized.content,
             type: item.type,
             jumpPage: item.jumpPage,
+            jumpPageWeb: item.jumpPageWeb,
             jumpParams: item.jumpParams ? this.safeParse(item.jumpParams) : null,
             isRead: Boolean(item.isRead),
             createTime: item.createTime,

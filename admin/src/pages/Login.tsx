@@ -10,10 +10,7 @@ export function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const requestedPath = new URLSearchParams(location.search).get('redirect');
-  const redirectPath = requestedPath && !/^\/login\/?(?:[?#]|$)/i.test(requestedPath)
-    ? requestedPath
-    : '/';
+  const redirectPath = new URLSearchParams(location.search).get('redirect') || '/';
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,6 +20,7 @@ export function Login() {
     try {
       // RBAC 员工账户登录：POST /auth/admin-login → { access_token, userInfo }
       const response = await apiClient.post('/auth/admin-login', {
+        // 与账号创建侧保持一致，避免首尾空格造成登录失败
         username: username.trim(),
         password,
       });
@@ -40,6 +38,7 @@ export function Login() {
       // 跳转到后台首页
       navigate(redirectPath, { replace: true });
     } catch (err: any) {
+      console.error('登录失败:', err);
       setError(
         extractMessage(err.response?.data, '登录失败，请检查用户名和密码'),
       );

@@ -25,6 +25,8 @@ import { Observable, Subject } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 import { StaffAlertService } from '../alert/alert.service';
 import { AlertConfigService } from '../alert/alert-config.service';
+import { TickStateService } from '../market/state/tick-state.service';
+import { QuotePartitionService } from './services/quote-partition.service';
 
 interface KlineAggregationBuffer {
   code: string;
@@ -39,21 +41,6 @@ interface KlineAggregationBuffer {
   trade_count: number;
   first_tick_time: Date;
   last_tick_time: Date;
-}
-
-export interface QuoteSnapshot {
-  code: string;
-  realtime_price: number;
-  buy_price: number;
-  sale_price: number;
-  bidSpread: number;
-  askSpread: number;
-  volume: number;
-  tick_time: string;
-  updated_at: string;
-  open?: number;
-  high?: number;
-  low?: number;
 }
 
 /**
@@ -126,7 +113,24 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
   // 产品列表缓存
   private productsCache: ProductEntity[] = [];
   private tradingSettingsCache: Map<string, TradingSettingsEntity> = new Map();
-  private latestQuoteCache = new Map<string, QuoteSnapshot>();
+  private latestQuoteCache: Map<string, any> = new Map();
+
+  /**
+   * 行情页情绪指数：近 30 分钟买卖方向成交量滚动分桶（code -> 分钟桶 -> 买卖量）。
+   * 在 tick 写入链路上顺带累计，避免对 stock_ticks 做大范围聚合查询
+   * （30 分钟全表方向聚合实测 18s+，会拖垮 DB，见 2026-11-10 复盘）。
+   */
+  private readonly sentimentBuckets: Map<
+    string,
+    Map<number, { buyVolume: number; sellVolume: number }>
+  > = new Map();
+  /** 情绪快照预聚合定时器（每 30s） */
+  private sentimentSnapshotTimer: NodeJS.Timeout | null = null;
+  private sentimentSnapshotRefreshing = false;
+  /** 情绪快照刷新间隔与 Redis TTL（秒）：TTL 留出 4 倍冗余，避免偶发失败直接失效 */
+  private static readonly SENTIMENT_SNAPSHOT_REFRESH_MS = 30_000;
+  private static readonly SENTIMENT_SNAPSHOT_TTL_SEC = 120;
+  private readonly sentimentWindowMs = 30 * 60 * 1000;
 
   private maskSecret(secret: string | undefined): string {
     if (!secret) {
@@ -207,6 +211,8 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
     private productRepository: Repository<ProductEntity>,
     private readonly staffAlert: StaffAlertService,
     private readonly alertConfig: AlertConfigService,
+    private readonly tickState: TickStateService,
+    private readonly partitionService: QuotePartitionService,
   ) {
     this.logMockQuoteTicks =
       this.configService.get('LOG_MOCK_QUOTE_TICKS', 'false') === 'true';
@@ -411,6 +417,8 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
     await this.loadTradingSettingsCache();
     this.startDbFlushWorker();
     this.startQuoteHistoryCleanupWorker();
+    // 情绪快照预聚合：每 30s 把内存分钟桶写入 Redis，单品种情绪接口只读缓存
+    this.startSentimentSnapshotWorker();
 
     // 检查是否启用模拟模式
     const mockMode =
@@ -436,6 +444,7 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
     this.stopMockDataGeneration();
     this.stopDbFlushWorker();
     this.stopQuoteHistoryCleanupWorker();
+    this.stopSentimentSnapshotWorker();
     if (this.allQuotesRefreshTimer) {
       clearTimeout(this.allQuotesRefreshTimer);
       this.allQuotesRefreshTimer = null;
@@ -659,6 +668,9 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
       clearInterval(this.heartbeatTimer);
       this.heartbeatTimer = null;
     }
+
+    // S0：断链立即全量打标 stale，结算停止取价（不等重连、不等看门狗）
+    void this.tickState.markStaleAll('ws_down');
 
     // 自动重连
     this.scheduleReconnect();
@@ -885,6 +897,17 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
     try {
       const code = await this.resolveQuoteCode(tickData.code);
       const newPrice = parseFloat(tickData.price);
+
+      // S0：写入行情权威状态（结算取价唯一来源），与展示缓存解耦；
+      // 展示链路允许旧价，结算链路只认这里（live + 3s 内接收）。
+      if (Number.isFinite(newPrice) && newPrice > 0) {
+        this.tickState.onValidTick(code, {
+          ts: this.parseTickTime(tickData.tick_time).getTime(),
+          priceRaw: tickData.price,
+          seq: Number(tickData.seq) || 0,
+        });
+      }
+
       const cachedQuote = await this.getCachedQuote(code);
       const cachedPrice =
         typeof cachedQuote?.realtime_price === 'number'
@@ -1000,48 +1023,21 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
    * 获取内存中最新的行情快照（供行情推送策略引擎同步读取，不做回源）。
    * 字段含 realtime_price/buy_price/sale_price/bidSpread/askSpread 等。
    */
-  getLatestQuote(code: string): QuoteSnapshot | null {
+  getLatestQuote(code: string): any | null {
     return this.latestQuoteCache.get(code) ?? null;
-  }
-
-  async getLatestQuotes(codes: string[]): Promise<Map<string, QuoteSnapshot>> {
-    const quotes = new Map<string, QuoteSnapshot>();
-    const missing: string[] = [];
-    for (const code of codes) {
-      const quote = this.latestQuoteCache.get(code);
-      if (quote) quotes.set(code, quote);
-      else missing.push(code);
-    }
-
-    if (missing.length > 0) {
-      const cachedQuotes: QuoteSnapshot[] = await this.redisService.getBatchStockQuotes(missing);
-      for (const quote of cachedQuotes) {
-        quotes.set(quote.code, this.latestQuoteCache.get(quote.code) ?? quote);
-      }
-    }
-
-    return quotes;
   }
 
   private async cacheQuoteData(
     code: string,
-    quoteData: QuoteSnapshot,
+    quoteData: any,
     spreadData: { bidSpread: number; askSpread: number },
   ): Promise<void> {
-    const previous = this.latestQuoteCache.get(code);
-    const sameDay = previous?.updated_at?.slice(0, 10) === quoteData.updated_at.slice(0, 10);
-    const price = quoteData.realtime_price;
-    const snapshot = { ...quoteData, open: price, high: price, low: price };
-    if (previous && sameDay) {
-      snapshot.open = previous.open ?? previous.realtime_price;
-      snapshot.high = Math.max(previous.high ?? previous.realtime_price, price);
-      snapshot.low = Math.min(previous.low ?? previous.realtime_price, price);
-    }
+    this.latestQuoteCache.set(code, quoteData);
 
     await this.redisService.batchSet([
       {
         key: `stock:quote:${code}`,
-        value: JSON.stringify(snapshot),
+        value: JSON.stringify(quoteData),
         ttl: 60,
       },
       {
@@ -1055,8 +1051,6 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
         ttl: 300,
       },
     ]);
-
-    this.latestQuoteCache.set(code, snapshot);
   }
 
   /**
@@ -1071,6 +1065,13 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
     const tickTime = this.parseTickTime(tickData.tick_time);
     const volume = parseInt(tickData.volume) || 0;
     const turnover = parseFloat(tickData.turnover) || 0;
+
+    this.accumulateSentiment(
+      tickData.code,
+      tickTime,
+      tickData.trade_direction,
+      volume,
+    );
 
     if (this.writeRawTicks) {
       this.stockTickBuffer.push({
@@ -1398,23 +1399,34 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
         );
       }
 
-      // raw tick 保留窗口支持小时粒度（QUOTE_RAW_TICK_RETENTION_HOURS）：
-      // mock 行情高峰 ~36 万行/小时，若按「1 天」保留表会膨胀至数百万行，
-      // 明细/情绪查询与高频写入、批量清理争抢连接池导致全站 API 超时（2026-11-10 复盘）。
-      const rawTickCutoff = new Date(
-        Date.now() - this.rawTickRetentionHours * 60 * 60 * 1000,
-      );
+      // raw tick 保留窗口支持小时/天粒度（QUOTE_RAW_TICK_RETENTION_HOURS / _DAYS）：
+      // 生产保留 3 天（≈2,592 万行 / 5.6GB，实测 100 品种 × 1 tick/s），dev 保留 6 小时。
+      // 保留 ≥1 天且已按天分区时用 DROP PARTITION 清理（O(1)），否则回退批量 DELETE。
       if (this.rawTickRetentionHours > 0) {
-        await this.deleteOldRowsInBatches('stock_ticks', () =>
-          this.stockTickRepository.query(
-            `
-              DELETE FROM stock_ticks
-              WHERE tick_time < ?
-              LIMIT ?
-            `,
-            [rawTickCutoff, this.historyCleanupBatchSize],
-          ),
-        );
+        // 分区粒度是天：保留窗口不足 1 天时（如 dev 的 6 小时）只能走 DELETE，
+        // 否则 DROP PARTITION 会把当天数据一起删掉，窗口无法精确到小时。
+        const usePartition =
+          this.rawTickRetentionHours >= 24
+            ? await this.partitionService.maintain(
+                'stock_ticks',
+                Math.max(1, Math.ceil(this.rawTickRetentionHours / 24)),
+              )
+            : false;
+        if (!usePartition) {
+          const rawTickCutoff = new Date(
+            Date.now() - this.rawTickRetentionHours * 60 * 60 * 1000,
+          );
+          await this.deleteOldRowsInBatches('stock_ticks', () =>
+            this.stockTickRepository.query(
+              `
+                DELETE FROM stock_ticks
+                WHERE tick_time < ?
+                LIMIT ?
+              `,
+              [rawTickCutoff, this.historyCleanupBatchSize],
+            ),
+          );
+        }
       }
     } catch (error) {
       this.logger.error('清理历史行情失败:', error);
@@ -1580,11 +1592,169 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
+  /** 按 tick 的成交方向累计到分钟桶（1=买方向，2=卖方向，其余忽略） */
+  private accumulateSentiment(
+    code: string,
+    tickTime: Date,
+    direction: number | null | undefined,
+    volume: number,
+  ): void {
+    const dir = Number(direction);
+    if (!code || volume <= 0 || (dir !== 1 && dir !== 2)) {
+      return;
+    }
+
+    const minute = Math.floor(tickTime.getTime() / 60000);
+    let buckets = this.sentimentBuckets.get(code);
+    if (!buckets) {
+      buckets = new Map();
+      this.sentimentBuckets.set(code, buckets);
+    }
+
+    const slot = buckets.get(minute) ?? { buyVolume: 0, sellVolume: 0 };
+    if (dir === 1) {
+      slot.buyVolume += volume;
+    } else {
+      slot.sellVolume += volume;
+    }
+    buckets.set(minute, slot);
+  }
+
+  /**
+   * 全部品种近 30 分钟买卖占比（行情页情绪指数批量数据源）。
+   * 纯内存读取，不产生任何数据库查询；无成交方向的品种不返回，由前端展示 "--"。
+   */
+  getAllQuoteSentiment(): Array<{
+    code: string;
+    hasData: boolean;
+    buyVolume: number;
+    sellVolume: number;
+    buyRatio: number;
+    sellRatio: number;
+  }> {
+    const cutoffMinute = Math.floor(
+      (Date.now() - this.sentimentWindowMs) / 60000,
+    );
+    const result: Array<{
+      code: string;
+      hasData: boolean;
+      buyVolume: number;
+      sellVolume: number;
+      buyRatio: number;
+      sellRatio: number;
+    }> = [];
+
+    for (const [code, buckets] of this.sentimentBuckets) {
+      let buyVolume = 0;
+      let sellVolume = 0;
+      for (const [minute, slot] of buckets) {
+        if (minute < cutoffMinute) {
+          buckets.delete(minute);
+          continue;
+        }
+        buyVolume += slot.buyVolume;
+        sellVolume += slot.sellVolume;
+      }
+
+      if (buckets.size === 0) {
+        this.sentimentBuckets.delete(code);
+        continue;
+      }
+
+      const total = buyVolume + sellVolume;
+      if (total <= 0) {
+        continue;
+      }
+
+      const buyRatio = Number(((buyVolume / total) * 100).toFixed(2));
+      result.push({
+        code,
+        hasData: true,
+        buyVolume,
+        sellVolume,
+        buyRatio,
+        sellRatio: Number((100 - buyRatio).toFixed(2)),
+      });
+    }
+
+    return result;
+  }
+
+  /** 单品种情绪快照的 Redis key */
+  private sentimentKeyOf(code: string): string {
+    return `quote:sentiment:${code}`;
+  }
+
+  private startSentimentSnapshotWorker(): void {
+    if (this.sentimentSnapshotTimer) return;
+    void this.refreshSentimentSnapshot();
+    this.sentimentSnapshotTimer = setInterval(() => {
+      void this.refreshSentimentSnapshot();
+    }, QuoteService.SENTIMENT_SNAPSHOT_REFRESH_MS);
+  }
+
+  private stopSentimentSnapshotWorker(): void {
+    if (this.sentimentSnapshotTimer) {
+      clearInterval(this.sentimentSnapshotTimer);
+      this.sentimentSnapshotTimer = null;
+    }
+  }
+
+  /**
+   * 情绪快照预聚合：每 30s 把内存分钟桶的近 30 分钟买卖量写入 Redis（单品种一个 key）。
+   * 接口侧只读缓存，避免每次缓存过期都回源 stock_ticks 做 30 分钟聚合（实测 4s，阻塞连接池）。
+   */
+  private async refreshSentimentSnapshot(): Promise<void> {
+    if (this.sentimentSnapshotRefreshing) return;
+    this.sentimentSnapshotRefreshing = true;
+    try {
+      const list = this.getAllQuoteSentiment();
+      const updatedAt = new Date().toISOString();
+      // 覆盖全部已知品种（含本窗口无方向成交的品种），避免接口侧因缺 key 回源数据库
+      const codes = new Set<string>([...list.map((item) => item.code), ...this.productsCache.map((p) => p.code)]);
+      // 一次性批量取实时报价，给快照补最新价（不逐条查询，避免 30s 定时任务产生大量往返）
+      const quotes = codes.size
+        ? await this.redisService.getBatchStockQuotes([...codes])
+        : [];
+      const priceByCode = new Map(
+        quotes.map((quote) => [
+          String(quote.code),
+          Number(quote.realtime_price ?? quote.buy_price ?? quote.sale_price ?? 0),
+        ]),
+      );
+      const byCode = new Map(list.map((item) => [item.code, item]));
+      await Promise.all(
+        [...codes].map((code) => {
+          const item = byCode.get(code);
+          const payload = {
+            code,
+            hasData: item?.hasData ?? false,
+            buyVolume: item?.buyVolume ?? 0,
+            sellVolume: item?.sellVolume ?? 0,
+            buyRatio: item?.buyRatio ?? 50,
+            sellRatio: item?.sellRatio ?? 50,
+            latestPrice: priceByCode.get(code) ?? 0,
+            latestTime: null,
+            updatedAt,
+          };
+          return this.redisService.set(
+            this.sentimentKeyOf(code),
+            JSON.stringify(payload),
+            QuoteService.SENTIMENT_SNAPSHOT_TTL_SEC,
+          );
+        }),
+      );
+    } catch (error) {
+      this.logger.warn(`刷新情绪快照失败: ${error instanceof Error ? error.message : error}`);
+    } finally {
+      this.sentimentSnapshotRefreshing = false;
+    }
+  }
+
   /**
    * 买卖盘情绪（APP 看涨/看跌比例条数据源）：
-   * 基于近 30 分钟成交记录（stock_ticks）按交易方向聚合委托量——
-   * 买一占比 = 买方向委托量合计 / (买方向委托量合计 + 卖方向委托量合计)
-   * 最新价取最近一笔成交（与后台「实时行情详情-今日成交记录」同口径）。
+   * 优先读后台每 30s 预聚合的 Redis 快照；缺失时用内存分钟桶即时计算；
+   * 仅当内存窗口无该品种数据（如服务刚启动）才回源 stock_ticks。
    */
   async getQuoteSentiment(code: string): Promise<{
     code: string;
@@ -1601,19 +1771,35 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
       const resolved = await this.resolveQuoteCode(code);
       const codes = [...new Set([resolved, `${resolved}.US`])];
 
-      // 30s Redis 缓存：SUM 需扫描该品种今日全量 ticks，代价随当日数据量线性增长；
-      // 无缓存时并发轮询会占满 DB 连接池导致全站 API 雪崩（2026-11-10 事故复盘）。
-      // 情绪条允许 30s 延迟。
-      const sentimentCacheKey = `quote:sentiment:${resolved}`;
-      const cachedSentiment = await this.redisService.get(sentimentCacheKey);
-      if (cachedSentiment) {
-        return JSON.parse(cachedSentiment);
+      // 1) 预聚合快照（单次 GET，不查库）
+      for (const candidate of codes) {
+        const cached = await this.redisService.get(this.sentimentKeyOf(candidate));
+        if (!cached) continue;
+        try {
+          return JSON.parse(cached);
+        } catch {
+          // 快照损坏时继续走内存/回源
+        }
       }
 
-      // 近 30 分钟窗口聚合（替代「今日全天」扫描）：stock_ticks 高频写入下，
-      // 全天范围扫描需扫单品种数万行离散索引页（buffer pool 128MB 直接打穿），
-      // 单次 2-6 秒并占满 DB 连接池拖垮全站 API（2026-11-10 复盘）。
-      // 30s Redis 缓存兜底；30 分钟窗口与 admin 行情明细页累计买卖量口径一致。
+      // 2) 内存分钟桶（近 30 分钟滚动窗口）
+      const inMemory = this.getAllQuoteSentiment().find((item) => codes.includes(item.code));
+      if (inMemory) {
+        const quote = this.latestQuoteCache.get(inMemory.code);
+        return {
+          code: inMemory.code,
+          hasData: inMemory.hasData,
+          buyVolume: inMemory.buyVolume,
+          sellVolume: inMemory.sellVolume,
+          buyRatio: inMemory.buyRatio,
+          sellRatio: inMemory.sellRatio,
+          latestPrice: quote ? Number(quote.price ?? 0) : 0,
+          latestTime: null,
+          updatedAt: new Date().toISOString(),
+        };
+      }
+
+      // 3) 冷启动兜底：内存窗口尚无该品种时回源 30 分钟聚合（单次 2-6s，会写回同一 key）
       const windowStart = new Date(Date.now() - 30 * 60 * 1000);
 
       const [aggRow, latestTick] = await Promise.all([
@@ -1659,7 +1845,7 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
         updatedAt: new Date().toISOString(),
       };
 
-      await this.redisService.set(sentimentCacheKey, JSON.stringify(payload), 30);
+      await this.redisService.set(this.sentimentKeyOf(resolved), JSON.stringify(payload), 30);
       return payload;
     } catch (error) {
       this.logger.error(`获取 ${code} 买卖盘情绪失败:`, error);
@@ -2118,17 +2304,7 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
 
     // 初始化所有产品的缓存和价格
     const targetSymbols = await this.getTargetSymbols();
-    const cachedQuotes: QuoteSnapshot[] = await this.redisService.getBatchStockQuotes(targetSymbols);
-    const quotesByCode = new Map(cachedQuotes.map((quote) => [quote.code, quote]));
     for (const code of targetSymbols) {
-      const cached = quotesByCode.get(code);
-      const cachedPrice = Number(cached?.realtime_price);
-      if (cached && Number.isFinite(cachedPrice) && cachedPrice > 0) {
-        this.mockPrices.set(code, cachedPrice);
-        this.latestQuoteCache.set(code, cached);
-        continue;
-      }
-
       const product = this.productsCache.find((p) => p.code === code);
       // 优先使用产品基准价（贴近真实市场），无基准价时按类型随机兜底
       let initialPrice = 100;
@@ -2192,6 +2368,9 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
         (currentPrice * (1 + changePercent)).toFixed(2),
       );
 
+      // 更新价格
+      this.mockPrices.set(code, newPrice);
+
       // 生成随机成交量
       const volume = Math.floor(Math.random() * 500) + 100;
 
@@ -2204,11 +2383,14 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
         );
       }
 
-      // 先发布给下单服务，再推送同一笔行情。
-      if (!(await this.updateMockQuoteCache(code, newPrice, volume, tickTime))) {
-        continue;
-      }
-      this.mockPrices.set(code, newPrice);
+      // 更新缓存
+      await this.updateMockQuoteCache(code, newPrice, volume, tickTime);
+      // S0：模拟行情同样写入权威状态，便于开发/预发验证 stale 与结算链路
+      this.tickState.onValidTick(code, {
+        ts: tickTime,
+        priceRaw: newPrice.toString(),
+        seq: tickTime,
+      });
       this.scheduleDatabaseWrite(
         {
           code,
@@ -2244,7 +2426,7 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
     price: number,
     volume: number = 100,
     tickTime: number = Date.now(),
-  ): Promise<boolean> {
+  ): Promise<void> {
     try {
       // 获取价差设置
       const tradingSettings = await this.getTradingSettings(code);
@@ -2276,12 +2458,10 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
         bidSpread: tradingSettings?.bidSpread || 0,
         askSpread: tradingSettings?.askSpread || 0,
       });
-      return true;
     } catch (error) {
       this.logger.error(
         `更新模拟数据缓存失败 ${code}: ${this.formatErrorMessage(error)}`,
       );
-      return false;
     }
   }
 
@@ -2355,6 +2535,64 @@ export class QuoteService implements OnModuleInit, OnModuleDestroy {
         this.logger.log(`客户端断开 SSE 流: ${code}`);
         subscription?.unsubscribe();
         clearInterval(heartbeatInterval);
+      };
+    });
+  }
+
+  /**
+   * 多品种行情推送（SSE 多路复用）：
+   * 订阅全部品种的 tick，按 1 秒节流批量下发，供行情列表/自选页替代轮询。
+   * 客户端只需维持一条连接，断线由前端自行重连。
+   */
+  streamAllQuotes(): Observable<MessageEvent> {
+    return new Observable<MessageEvent>((observer) => {
+      let closed = false;
+      let flushTimer: NodeJS.Timeout | null = null;
+      const pending = new Map<string, { code: string; price: number; time: number | null }>();
+
+      const flush = () => {
+        flushTimer = null;
+        if (closed || pending.size === 0) return;
+        const ticks = [...pending.values()];
+        pending.clear();
+        observer.next({ data: { type: 'ticks', ticks } } as any);
+      };
+
+      // 握手消息：客户端据此确认通道可用
+      observer.next({
+        data: { type: 'connected', timestamp: new Date().toISOString() },
+      } as any);
+
+      const subscription = this.tickSubject.subscribe({
+        next: (tick) => {
+          if (closed) return;
+          const price = Number(tick.data?.price);
+          if (!Number.isFinite(price) || price <= 0) return;
+          const time = Number(tick.data?.time);
+          pending.set(tick.code, {
+            code: tick.code,
+            price,
+            time: Number.isFinite(time) ? time : null,
+          });
+          if (flushTimer === null) flushTimer = setTimeout(flush, 1000);
+        },
+        error: (err) => {
+          this.logger.error('多品种 SSE 流错误:', err);
+          observer.error(err);
+        },
+      });
+
+      // 心跳保活，避免代理层空闲断开
+      const heartbeat = setInterval(() => {
+        if (closed) return;
+        observer.next({ data: { type: 'heartbeat', timestamp: new Date().toISOString() } } as any);
+      }, 30000);
+
+      return () => {
+        closed = true;
+        subscription.unsubscribe();
+        if (flushTimer) clearTimeout(flushTimer);
+        clearInterval(heartbeat);
       };
     });
   }

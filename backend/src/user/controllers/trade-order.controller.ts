@@ -5,6 +5,7 @@ import {
   Body,
   Param,
   Query,
+  Headers,
   UseGuards,
   Request,
 } from '@nestjs/common';
@@ -31,13 +32,55 @@ export class TradeOrderController {
    * 创建交易订单（开仓）
    */
   @Post('order')
-  async createOrder(@Request() req, @Body() dto: CreateOrderDto) {
+  async createOrder(
+    @Request() req,
+    @Body() dto: CreateOrderDto,
+    // 客户端统一注入的下单端口（web / app），用于请求体未显式上报时兜底识别
+    @Headers('x-client-platform') clientPlatform?: string,
+  ) {
     const userId = req.user.id;
-    const order = await this.tradeOrderService.createOrder(userId, dto);
+    const order = await this.tradeOrderService.createOrder(userId, dto, clientPlatform);
     return {
       data: order,
       code: 0,
       msg: '订单创建成功',
+    };
+  }
+
+  /**
+   * 撤销待触发条件单（限价/定时）：仅本人、仅 trigger_pending，并发冲突返回 409
+   */
+  @Post('order/:id/cancel')
+  async cancelConditionalOrder(@Request() req, @Param('id') orderId: number) {
+    const userId = req.user.id;
+    const order = await this.tradeOrderService.cancelConditionalOrder(Number(orderId), userId, 'user');
+    return {
+      data: order,
+      code: 0,
+      msg: '条件单已撤销',
+    };
+  }
+
+  /**
+   * 获取待触发条件单列表（K 线标记 / 持仓页待触发分组）
+   */
+  @Get('conditional-orders')
+  async getConditionalOrders(
+    @Request() req,
+    @Query('accountType') accountType?: string,
+    @Query('stockCode') stockCode?: string,
+  ) {
+    const userId = req.user.id;
+    const type = accountType === 'real' ? AccountType.REAL : AccountType.DEMO;
+    const orders = await this.tradeOrderService.getUserConditionalOrders(
+      userId,
+      type,
+      stockCode?.trim() || undefined,
+    );
+    return {
+      data: orders,
+      code: 0,
+      msg: '请求成功',
     };
   }
 
@@ -89,6 +132,12 @@ export class TradeOrderController {
     @Query('page') page?: number,
     @Query('limit') limit?: number,
     @Query('accountType') accountType?: string,
+    @Query('status') status?: string,
+    @Query('symbol') symbol?: string,
+    @Query('startTime') startTime?: string,
+    @Query('endTime') endTime?: string,
+    @Query('tradeType') tradeType?: string,
+    @Query('pnl') pnl?: string,
   ) {
     const userId = req.user.id;
     const type = accountType === 'real' ? AccountType.REAL : AccountType.DEMO;
@@ -97,6 +146,14 @@ export class TradeOrderController {
       page ? parseInt(page.toString()) : 1,
       limit ? parseInt(limit.toString()) : 50,
       type,
+      {
+        status: Object.values(OrderStatus).includes(status as OrderStatus) ? (status as OrderStatus) : undefined,
+        symbol: symbol?.trim() || undefined,
+        startTime: startTime ? new Date(startTime) : undefined,
+        endTime: endTime ? new Date(endTime) : undefined,
+        tradeType: tradeType === 'bull' || tradeType === 'bear' ? tradeType : undefined,
+        pnl: pnl === 'win' || pnl === 'loss' ? pnl : undefined,
+      },
     );
     return {
       data: result,
@@ -183,6 +240,7 @@ export class TradeOrderController {
       historyOrders,
       historyTotal,
       todayPnl,
+      conditionalCount,
     ] = await Promise.all([
       this.tradeOrderService.getUserStats(userId, currentType),
       this.accountService.getBalance(userId, currentType),
@@ -198,6 +256,8 @@ export class TradeOrderController {
       this.tradeOrderService.countUserOrders(userId, OrderStatus.CLOSED, currentType),
       // 今日盈亏（真实/模拟）：按用户国家时区交易日统计，供持仓页资产卡片展示
       this.tradeOrderService.getTodayPnl(userId),
+      // 待触发条件单数量（持仓页 Tab 角标）
+      this.tradeOrderService.countUserConditionalOrders(userId, currentType),
     ]);
 
     return {
@@ -217,6 +277,7 @@ export class TradeOrderController {
       openOrders,
       historyOrders,
       historyTotal,
+      conditionalCount,
       serverTime: new Date().toISOString(),
     };
   }

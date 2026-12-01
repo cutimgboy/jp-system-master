@@ -254,6 +254,8 @@ function parseExtraConfig(setting?: TradingSettingsEntity | null) {
     allowBonus: extra['allowBonus'] !== false,
     allowDemo: extra['allowDemo'] !== false,
     defaultInvestment: (extra['defaultInvestment'] ?? {}) as Record<string, unknown>,
+    // 品种行情价格步长（触发价输入框 +/- 步进；0 = 按行情小数位自动）
+    priceStep: num('priceStep', 0),
   };
 }
 
@@ -288,6 +290,7 @@ function buildConfigDto(product: ProductEntity, setting?: TradingSettingsEntity 
     maxInvestment: Number(setting?.maxInvestment ?? 5000),
     defaultDurationSeconds: durationOptions.includes(defaultDuration) ? defaultDuration : durationOptions[0],
     priceDecimals: Number(setting?.decimalPlaces ?? product.decimalPlaces ?? 2),
+    priceStep: extra.priceStep,
     quoteSource: setting?.quoteSource || '模拟行情源',
     staleAlert: extra.staleAlert,
     quoteStaleSeconds: extra.quoteStaleSeconds,
@@ -808,6 +811,9 @@ export class AdminMarketController {
       staleAlert: typeof body['staleAlert'] === 'boolean' ? body['staleAlert'] : previousExtra.staleAlert,
       allowBonus: typeof body['allowBonus'] === 'boolean' ? body['allowBonus'] : previousExtra.allowBonus,
       allowDemo: typeof body['allowDemo'] === 'boolean' ? body['allowDemo'] : previousExtra.allowDemo,
+      // 品种行情价格步长：非负数值，0 = 自动（按行情小数位推导）
+      priceStep:
+        body['priceStep'] != null ? Math.max(0, Number(body['priceStep']) || 0) : previousExtra.priceStep,
     };
     // 各币种默认投资金额：仅接受支持的币种键、非负数值
     if (body['defaultInvestment'] && typeof body['defaultInvestment'] === 'object') {
