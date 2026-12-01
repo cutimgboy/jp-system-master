@@ -43,6 +43,8 @@ interface CountryForm {
   /** 自定义币种输入框内容 */
   customCurrencyInput: string;
   displayDecimals: string;
+  /** 本币投资金额步长（下单页投资金额 +/− 按钮步长，本币口径，0=自动） */
+  investmentStep: string;
   minDepositUsd: string;
   minWithdrawUsd: string;
   requireNationalityMatch: boolean;
@@ -98,6 +100,7 @@ const emptyForm: CountryForm = {
   switchable: ['USD', 'USDT'],
   customCurrencyInput: '',
   displayDecimals: '2',
+  investmentStep: '0',
   minDepositUsd: '10',
   minWithdrawUsd: '50',
   requireNationalityMatch: false,
@@ -235,6 +238,7 @@ export function RegistrationCountryConfig() {
       switchable: [...item.switchableCurrencies],
       customCurrencyInput: '',
       displayDecimals: String(item.displayDecimals),
+      investmentStep: String(item.investmentStep ?? 0),
       minDepositUsd: String(item.minDepositUsd),
       minWithdrawUsd: String(item.minWithdrawUsd),
       requireNationalityMatch: item.requireNationalityMatch,
@@ -301,6 +305,8 @@ export function RegistrationCountryConfig() {
     const switchable = form.switchable;
     if (!switchable.length) return setError('请至少保留一个可切换币种');
     if (!switchable.includes(form.defaultDisplayCurrency)) return setError('默认展示币种需包含在可切换币种中');
+    const investmentStep = Number(form.investmentStep);
+    if (!Number.isFinite(investmentStep) || investmentStep < 0) return setError('本币投资金额步长需为不小于 0 的数字（0 = 自动）');
     const minDepositUsd = Number(form.minDepositUsd);
     const minWithdrawUsd = Number(form.minWithdrawUsd);
     if (!Number.isFinite(minDepositUsd) || minDepositUsd < 0) return setError('入金最低额度需为不小于 0 的数字');
@@ -331,6 +337,7 @@ export function RegistrationCountryConfig() {
       defaultDisplayCurrency: form.defaultDisplayCurrency,
       switchableCurrencies: switchable,
       displayDecimals: Number(form.displayDecimals),
+      investmentStep,
       minDepositUsd,
       minWithdrawUsd,
       requireNationalityMatch: form.requireNationalityMatch,
@@ -701,6 +708,20 @@ export function RegistrationCountryConfig() {
                     onChange={(event) => setForm((prev) => ({ ...prev, displayDecimals: event.target.value }))}
                     placeholder="VND/IDR 等 0 位，THB 等 2 位"
                   />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs text-slate-500">本币投资金额步长（下单页金额 +/− 按钮，0 = 自动）</label>
+                  <input
+                    className={fieldClass}
+                    value={form.investmentStep}
+                    onChange={(event) => setForm((prev) => ({ ...prev, investmentStep: event.target.value }))}
+                    placeholder="如 10000；0 = 按默认投资额自动推导"
+                  />
+                </div>
+                <div className="flex items-end">
+                  <p className="text-xs text-slate-400">步长按本币口径配置；APP 展示币种非本币时按实时汇率换算</p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">

@@ -23,6 +23,7 @@ const bizTypeFilters: Array<{ label: string; value: FundBizType | 'all' }> = [
   { label: '返佣', value: 'rebate' },
   { label: '活动奖励', value: 'activity_reward' },
   { label: '人工调账', value: 'adjust' },
+  { label: '条件单冻结', value: 'conditional_freeze' },
 ];
 
 const bizTypeGroups: Partial<Record<FundBizType, FundBizType | 'all'>> = {
@@ -38,6 +39,7 @@ const bizTypeGroups: Partial<Record<FundBizType, FundBizType | 'all'>> = {
   activity_reward: 'activity_reward',
   bonus: 'activity_reward',
   adjust: 'adjust',
+  conditional_freeze: 'conditional_freeze',
 };
 
 const statusMeta: Record<number, { text: string; tone: 'yellow' | 'green' | 'red' }> = {
@@ -238,9 +240,16 @@ export function FundFlowTab({ user }: { user: MockUser }) {
             {
               key: 'status',
               title: '状态',
-              render: (flow) => (
-                <StatusBadge tone={statusMeta[flow.status].tone}>{statusMeta[flow.status].text}</StatusBadge>
-              ),
+              render: (flow) => {
+                // 条件单冻结/解冻：0=冻结中（资金占用），1=已解冻（撤单/过期/失败），备注区分是否已触发
+                const meta =
+                  flow.bizType === 'conditional_freeze'
+                    ? flow.status === 0
+                      ? { text: '冻结中', tone: 'yellow' as const }
+                      : { text: '已解冻', tone: 'green' as const }
+                    : statusMeta[flow.status];
+                return <StatusBadge tone={meta.tone}>{meta.text}</StatusBadge>;
+              },
             },
             { key: 'createTime', title: '时间', render: (flow) => flow.createTime },
             {

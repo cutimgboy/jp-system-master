@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Check, Download, ImagePlus, Loader2, MessagesSquare, Plus, RotateCcw, Search, Send, Trash2 } from 'lucide-react';
 import { Button, Modal, StatusBadge, fieldClass, textareaClass } from '../../components/AdminUI';
 import { Toast } from '../../components/Toast';
-import { apiClient, extractData, extractMessage, isSuccessResponse } from '../../utils/api';
+import { apiClient, extractData, extractMessage, isSuccessResponse, API_BASE_URL } from '../../utils/api';
 import { exportCsv } from '../../utils/exportCsv';
 import { fundBizTypeText, orderResultText, type FundBizType, type MockOrder } from '../../mock/userManagement';
 
@@ -17,6 +17,13 @@ const API_QUICK_REPLIES = '/api/admin/service/chat/quick-replies';
 
 /** 会话列表每页条数（服务端分页，避免几十万会话全量加载导致崩溃） */
 const PAGE_SIZE = 30;
+
+/**
+ * 消息图片地址解析：后端返回 /uploads/... 相对路径，admin 与后端不同源，
+ * 直接请求会命中 Vite 的 SPA 回退（返回 HTML）导致图片裂开，需拼后端地址
+ */
+const resolveMessageImageUrl = (url: string): string =>
+  /^(https?:|data:|blob:)/.test(url) ? url : `${API_BASE_URL}${url}`;
 
 type MsgSender = 'user' | 'agent';
 type MsgType = 'text' | 'image';
@@ -880,17 +887,19 @@ export function ServiceChat() {
                 <div className="space-y-3">
                   {messages.map((msg) => {
                     const isAgent = msg.sender === 'agent';
+                    const imageSrc =
+                      msg.msgType === 'image' && msg.imageUrl ? resolveMessageImageUrl(msg.imageUrl) : null;
                     return (
                       <div key={msg.id} className={`flex ${isAgent ? 'justify-end' : 'justify-start'}`}>
                         <div className={`flex max-w-[72%] flex-col gap-0.5 ${isAgent ? 'items-end' : 'items-start'}`}>
                           {isAgent && msg.agentName && (
                             <span className="px-1 text-[10px] text-slate-400">{msg.agentName}</span>
                           )}
-                          {msg.msgType === 'image' && msg.imageUrl ? (
+                          {imageSrc ? (
                             <img
-                              src={msg.imageUrl}
+                              src={imageSrc}
                               alt="图片消息"
-                              onClick={() => setPreviewImage(msg.imageUrl)}
+                              onClick={() => setPreviewImage(imageSrc)}
                               className="max-h-40 cursor-pointer rounded-lg border border-slate-200 object-cover"
                             />
                           ) : (

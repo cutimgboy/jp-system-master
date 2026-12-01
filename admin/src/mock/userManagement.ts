@@ -262,7 +262,9 @@ export type FundBizType =
   | 'invite_reward'
   // 后端原始 flowType（GET /admin/fund-flows 直接透传，见 admin-fund-flow.controller.ts serializeFlow）
   | 'trade_win'
-  | 'trade_loss';
+  | 'trade_loss'
+  // 条件单冻结（限价/定时创建即占用资金，非现金流出）
+  | 'conditional_freeze';
 
 export interface MockFundFlow {
   id: number;
@@ -299,6 +301,8 @@ export interface MockOrder {
   /** 平台交易订单号（TR+yyyymmdd+8位随机，接口下发；Mock 数据无此字段） */
   orderNo?: string | null;
   accountType: 'demo' | 'real';
+  /** 下单交易平台：app=APP 端，web=Web 端，unknown=未识别；存量/演示数据为 null 时展示「—」 */
+  platform?: 'app' | 'web' | 'unknown' | null;
   stockCode: string;
   stockName: string;
   tradeType: 'bull' | 'bear';
@@ -307,7 +311,16 @@ export interface MockOrder {
   openPrice: number;
   closePrice: number | null;
   profitLoss: number;
-  status: 'pending' | 'open' | 'closed' | 'cancelled';
+  status: 'pending' | 'trigger_pending' | 'open' | 'closed' | 'cancelled' | 'expired' | 'failed';
+  /** 订单类型：market=市价，limit=限价，time=时间 */
+  orderType?: 'market' | 'limit' | 'time';
+  triggerPrice?: number | null;
+  triggerTime?: string | null;
+  expireAt?: string | null;
+  triggeredAt?: string | null;
+  cancelReason?: string | null;
+  cancelledAt?: string | null;
+  failReason?: string | null;
   result: 'pending' | 'win' | 'loss' | 'draw';
   fundSource: OrderFundSource;
   realCashPortion: number;
@@ -367,6 +380,7 @@ export const fundBizTypeText: Record<FundBizType, string> = {
   adjust: '人工调账',
   trade_win: '交易盈利',
   trade_loss: '交易亏损',
+  conditional_freeze: '条件单冻结',
 };
 
 export const fundBizTypeTone: Record<FundBizType, 'blue' | 'green' | 'yellow' | 'red' | 'violet' | 'cyan' | 'slate'> = {
@@ -385,6 +399,7 @@ export const fundBizTypeTone: Record<FundBizType, 'blue' | 'green' | 'yellow' | 
   adjust: 'yellow',
   trade_win: 'green',
   trade_loss: 'red',
+  conditional_freeze: 'yellow',
 };
 
 /** 出金状态文案（OCT 原路退回口径：审核通过后 OCT 原路退回原卡） */
@@ -1296,10 +1311,51 @@ export const mockOrders: MockOrder[] = [
 
 export const orderStatusText: Record<MockOrder['status'], string> = {
   pending: '待开仓',
+  trigger_pending: '待触发',
   open: '持仓中',
   closed: '已平仓',
   cancelled: '已撤销',
+  expired: '已过期',
+  failed: '触发失败',
 };
+
+/** 订单类型文案（市价/限价/时间） */
+export const orderTypeText: Record<'market' | 'limit' | 'time', string> = {
+  market: '市价',
+  limit: '限价',
+  time: '时间',
+};
+
+/** 交易平台文案：APP 端 / Web 端；未识别展示「未知」，演示数据无该字段展示 — */
+export function orderPlatformText(order: MockOrder): string {
+  if (order.platform === 'web') return 'Web 端';
+  if (order.platform === 'app') return 'APP 端';
+  if (order.platform === 'unknown') return '未知';
+  return '—';
+}
+
+/** 条件单触发条件展示：限价 ≥/≤ 价格；时间 HH:mm；市价 — */
+export function orderTriggerText(order: MockOrder): string {
+  if (order.orderType === 'limit') {
+    const price = Number(order.triggerPrice ?? 0);
+    return `${order.tradeType === 'bull' ? '≥' : '≤'} ${price.toFixed(4)}`;
+  }
+  if (order.orderType === 'time' && order.triggerTime) {
+    const date = new Date(order.triggerTime);
+    if (!Number.isNaN(date.getTime())) {
+      return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+    }
+  }
+  return '—';
+}
+
+/** 撤单/过期原因文案 */
+export function orderCancelReasonText(order: MockOrder): string {
+  if (order.cancelReason === 'expired') return '已过期';
+  if (order.cancelReason === 'admin' || order.cancelReason === 'risk') return '后台撤单';
+  if (order.cancelReason === 'user') return '用户撤单';
+  return '—';
+}
 
 export const orderResultText: Record<MockOrder['result'], string> = {
   pending: '待结算',
@@ -1337,6 +1393,7 @@ export function mapApiOrder(raw: Record<string, any>): MockOrder {
     orderNo: raw.orderNo ?? null,
     userId: Number(raw.userId),
     accountType: raw.accountType === 'real' ? 'real' : 'demo',
+    platform: raw.platform === 'web' ? 'web' : raw.platform === 'app' ? 'app' : raw.platform === 'unknown' ? 'unknown' : null,
     stockCode: raw.stockCode ?? '',
     stockName: raw.stockName ?? raw.stockCode ?? '',
     tradeType: raw.tradeType === 'bear' ? 'bear' : 'bull',
@@ -1347,6 +1404,14 @@ export function mapApiOrder(raw: Record<string, any>): MockOrder {
     profitLoss: Number(raw.profitLoss || 0),
     status: (raw.status ?? 'open') as MockOrder['status'],
     result: (raw.result ?? 'pending') as MockOrder['result'],
+    orderType: raw.orderType === 'limit' || raw.orderType === 'time' ? raw.orderType : 'market',
+    triggerPrice: raw.triggerPrice != null ? Number(raw.triggerPrice) : null,
+    triggerTime: raw.triggerTime ?? null,
+    expireAt: raw.expireAt ?? null,
+    triggeredAt: raw.triggeredAt ?? null,
+    cancelReason: raw.cancelReason ?? null,
+    cancelledAt: raw.cancelledAt ?? null,
+    failReason: raw.failReason ?? null,
     fundSource,
     realCashPortion: raw.realCashPortion != null ? Number(raw.realCashPortion) : investmentAmount,
     bonusPortion: raw.bonusPortion != null ? Number(raw.bonusPortion) : 0,

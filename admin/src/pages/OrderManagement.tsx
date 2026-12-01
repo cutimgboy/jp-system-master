@@ -6,12 +6,17 @@ import { useUserDirectory } from '../utils/userDirectory';
 import { Button, DataTable, InfoTip, Modal, Pagination, StatCard, StatusBadge } from '../components/AdminUI';
 import { InfoField, SectionCard } from './user-management/shared';
 import {
+  formatApiTime,
   formatOrderLocalApprox,
   formatUsdAmount,
   fundBizTypeText,
   mapApiOrder,
+  orderCancelReasonText,
   orderResultText,
   orderStatusText,
+  orderPlatformText,
+  orderTriggerText,
+  orderTypeText,
   settlementCycleOf,
   type FundBizType,
   type MockFundFlow,
@@ -56,9 +61,12 @@ const withinOrderTimeRange = (time: string, range: TimeRange): boolean => {
 
 const statusTone: Record<MockOrder['status'], 'yellow' | 'slate' | 'red'> = {
   pending: 'yellow',
+  trigger_pending: 'yellow',
   open: 'yellow',
   closed: 'slate',
   cancelled: 'red',
+  expired: 'slate',
+  failed: 'red',
 };
 const resultTone: Record<MockOrder['result'], 'yellow' | 'green' | 'red' | 'slate'> = {
   pending: 'yellow',
@@ -91,6 +99,10 @@ export function OrderManagement() {
   const [fundFilter, setFundFilter] = useState<'all' | MockOrder['fundSource']>('all');
   const [timeRange, setTimeRange] = useState<TimeRange>('all');
   const [cycleFilter, setCycleFilter] = useState<string>('all');
+  const [typeFilter, setTypeFilter] = useState<'all' | 'market' | 'limit' | 'time'>('all');
+  const [statusFilter, setStatusFilter] = useState<
+    'all' | 'trigger_pending' | 'closed' | 'cancelled' | 'expired' | 'failed'
+  >('all');
   // 视图切换：订单明细（默认）/ 用户汇总（订单分析按用户聚合）
   const [viewMode, setViewMode] = useState<'orders' | 'users'>('orders');
   const [page, setPage] = useState(1);
@@ -102,11 +114,18 @@ export function OrderManagement() {
   const loadOrders = async (silent: boolean = false) => {
     if (!silent) setLoading(true);
     try {
-      // 目标接口：GET /admin/orders（历史订单查询）
-      const response = await apiClient.get('/admin/orders', { params: { limit: 100 } });
-      const payload = extractData<{ orders?: MockOrder[] }>(response);
-      const list = Array.isArray(payload?.orders) ? payload.orders : [];
-      setOrders(list.map((item: Record<string, any>) => mapApiOrder(item)));
+      // 历史订单（含已平仓/已撤销）+ 待触发条件单分两次拉取：
+      // 历史列表按时间倒序最多 100 条，订单量大时待触发条件单可能被挤出，导致「待触发」看不到
+      const [historyRes, pendingRes] = await Promise.all([
+        apiClient.get('/admin/orders', { params: { limit: 100 } }),
+        apiClient.get('/admin/orders', { params: { status: 'trigger_pending', limit: 100 } }),
+      ]);
+      const history = extractData<{ orders?: MockOrder[] }>(historyRes);
+      const pending = extractData<{ orders?: MockOrder[] }>(pendingRes);
+      const merged = new Map<number, MockOrder>();
+      (Array.isArray(history?.orders) ? history.orders : []).forEach((item) => merged.set(Number(item.id), item));
+      (Array.isArray(pending?.orders) ? pending.orders : []).forEach((item) => merged.set(Number(item.id), item));
+      setOrders(Array.from(merged.values()).map((item: Record<string, any>) => mapApiOrder(item)));
     } catch {
       // 接口失败：展示空态（不回退本地演示数据），等待下次轮询自动重试
       setOrders([]);
@@ -159,7 +178,11 @@ export function OrderManagement() {
       orders.filter(
         (order) =>
           order.accountType === accountTab &&
-          (order.status === 'closed' || order.status === 'cancelled'),
+          (order.status === 'trigger_pending' ||
+            order.status === 'closed' ||
+            order.status === 'cancelled' ||
+            order.status === 'expired' ||
+            order.status === 'failed'),
       ),
     [orders, accountTab],
   );
@@ -177,6 +200,8 @@ export function OrderManagement() {
       tabOrders.filter((order) => {
         if (symbolFilter !== 'all' && order.stockCode !== symbolFilter) return false;
         if (tradeTypeFilter !== 'all' && order.tradeType !== tradeTypeFilter) return false;
+        if (typeFilter !== 'all' && (order.orderType ?? 'market') !== typeFilter) return false;
+        if (statusFilter !== 'all' && order.status !== statusFilter) return false;
         if (resultFilter !== 'all' && order.result !== resultFilter) return false;
         if (accountTab === 'real') {
           if (fundFilter !== 'all' && order.fundSource !== fundFilter) return false;
@@ -193,12 +218,12 @@ export function OrderManagement() {
           order.stockCode.toLowerCase().includes(text)
         );
       }),
-    [tabOrders, symbolFilter, tradeTypeFilter, resultFilter, fundFilter, cycleFilter, timeRange, keyword, accountTab, userById],
+    [tabOrders, symbolFilter, tradeTypeFilter, typeFilter, statusFilter, resultFilter, fundFilter, cycleFilter, timeRange, keyword, accountTab, userById],
   );
 
   useEffect(() => {
     setPage(1);
-  }, [symbolFilter, tradeTypeFilter, resultFilter, fundFilter, cycleFilter, timeRange, keyword, limit, accountTab, viewMode]);
+  }, [symbolFilter, tradeTypeFilter, typeFilter, statusFilter, resultFilter, fundFilter, cycleFilter, timeRange, keyword, limit, accountTab, viewMode]);
 
   const totalPages = Math.max(Math.ceil(filtered.length / limit), 1);
   const pagedOrders = useMemo(
@@ -210,8 +235,11 @@ export function OrderManagement() {
     const settled = tabOrders.filter((order) => order.status === 'closed');
     const wins = settled.filter((order) => order.result === 'win');
     const losses = settled.filter((order) => order.result === 'loss');
+    // 待触发条件单（限价/定时）资金已占用但尚未开仓，单独统计，不计入累计订单数
+    const pendingCount = tabOrders.filter((order) => order.status === 'trigger_pending').length;
     return {
-      total: tabOrders.length,
+      total: tabOrders.length - pendingCount,
+      pendingCount,
       winCount: wins.length,
       lossCount: losses.length,
       winRate: wins.length + losses.length > 0 ? wins.length / (wins.length + losses.length) : 0,
@@ -384,9 +412,16 @@ export function OrderManagement() {
       <div className={accountTab === 'real' ? 'grid gap-3 md:grid-cols-3 xl:grid-cols-6' : 'grid gap-3 md:grid-cols-4'}>
         <StatCard
           label="累计订单数"
-          value={stats.total.toLocaleString()}
+          value={
+            <>
+              {stats.total.toLocaleString()}
+              <span className="ml-1.5 text-xs font-normal text-slate-500">
+                待触发 {stats.pendingCount}
+              </span>
+            </>
+          }
           tone="blue"
-          info="当前账户 Tab（真实/模拟）下已平仓与已取消订单总数，不含进行中订单（在「交易监控」模块统计）；不随下方筛选条件变化。"
+          info="当前账户 Tab（真实/模拟）下已结束订单（已平仓/已撤销/已失效）总数，不含进行中订单与待触发条件单；待触发条件单（限价/定时）资金已冻结但未开仓，数量见副标。「总投注金额」含待触发委托本金。"
         />
         <StatCard
           label="总投注金额（USD）"
@@ -511,6 +546,28 @@ export function OrderManagement() {
             </select>
             <select
               className="h-9 rounded-md border border-slate-300 bg-white px-2 text-sm"
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value as typeof statusFilter)}
+            >
+              <option value="all">全部状态</option>
+              <option value="trigger_pending">待触发</option>
+              <option value="closed">已平仓</option>
+              <option value="cancelled">已撤单</option>
+              <option value="expired">已过期</option>
+              <option value="failed">触发失败</option>
+            </select>
+            <select
+              className="h-9 rounded-md border border-slate-300 bg-white px-2 text-sm"
+              value={typeFilter}
+              onChange={(event) => setTypeFilter(event.target.value as typeof typeFilter)}
+            >
+              <option value="all">全部类型</option>
+              <option value="market">市价</option>
+              <option value="limit">限价</option>
+              <option value="time">时间</option>
+            </select>
+            <select
+              className="h-9 rounded-md border border-slate-300 bg-white px-2 text-sm"
               value={resultFilter}
               onChange={(event) => setResultFilter(event.target.value as typeof resultFilter)}
             >
@@ -591,6 +648,15 @@ export function OrderManagement() {
                   { key: 'id', title: '订单号', frozen: 'left', render: (order) => <span className="font-mono">{order.orderNo ?? `T${order.id}`}</span> },
                   { key: 'user', title: '用户', frozen: 'left', render: userCell },
                   {
+                    key: 'platform',
+                    title: '交易平台',
+                    render: (order) => (
+                      <StatusBadge tone={order.platform === 'web' ? 'blue' : order.platform === 'app' ? 'cyan' : 'slate'}>
+                        {orderPlatformText(order)}
+                      </StatusBadge>
+                    ),
+                  },
+                  {
                     key: 'stock',
                     title: '标的',
                     render: (order) => (
@@ -605,6 +671,19 @@ export function OrderManagement() {
                     title: '方向',
                     render: (order) => (
                       <StatusBadge tone={order.tradeType === 'bull' ? 'red' : 'cyan'}>{order.tradeType === 'bull' ? '看涨' : '看跌'}</StatusBadge>
+                    ),
+                  },
+                  {
+                    key: 'orderType',
+                    title: '类型 / 触发条件',
+                    render: (order) => (
+                      <div className="text-xs">
+                        <div className="font-medium text-slate-800">{orderTypeText[order.orderType ?? 'market']}</div>
+                        <div className="text-slate-500">{orderTriggerText(order)}</div>
+                        {order.cancelReason ? (
+                          <div className="text-[11px] text-rose-600">{orderCancelReasonText(order)}</div>
+                        ) : null}
+                      </div>
                     ),
                   },
                   { key: 'amount', title: '本金（USD）', render: amountCell },
@@ -717,6 +796,15 @@ export function OrderManagement() {
                   { key: 'id', title: '订单号', frozen: 'left', render: (order) => <span className="font-mono">{order.orderNo ?? `T${order.id}`}</span> },
                   { key: 'user', title: '用户', frozen: 'left', render: userCell },
                   {
+                    key: 'platform',
+                    title: '交易平台',
+                    render: (order) => (
+                      <StatusBadge tone={order.platform === 'web' ? 'blue' : order.platform === 'app' ? 'cyan' : 'slate'}>
+                        {orderPlatformText(order)}
+                      </StatusBadge>
+                    ),
+                  },
+                  {
                     key: 'stock',
                     title: '标的',
                     render: (order) => (
@@ -731,6 +819,19 @@ export function OrderManagement() {
                     title: '方向',
                     render: (order) => (
                       <StatusBadge tone={order.tradeType === 'bull' ? 'red' : 'cyan'}>{order.tradeType === 'bull' ? '看涨' : '看跌'}</StatusBadge>
+                    ),
+                  },
+                  {
+                    key: 'orderType',
+                    title: '类型 / 触发条件',
+                    render: (order) => (
+                      <div className="text-xs">
+                        <div className="font-medium text-slate-800">{orderTypeText[order.orderType ?? 'market']}</div>
+                        <div className="text-slate-500">{orderTriggerText(order)}</div>
+                        {order.cancelReason ? (
+                          <div className="text-[11px] text-rose-600">{orderCancelReasonText(order)}</div>
+                        ) : null}
+                      </div>
                     ),
                   },
                   { key: 'amount', title: '本金（USD）', render: amountCell },
@@ -870,8 +971,19 @@ export function OrderManagement() {
           <div className="divide-y divide-slate-100">
             <InfoField label="用户" value={`${userById.get(detail.userId)?.nickname ?? ''}（UID ${detail.userId}）`} />
             <InfoField label="账户类型" value={detail.accountType === 'real' ? '真实账户' : '模拟账户（USD 计价）'} />
+            <InfoField label="交易平台" value={orderPlatformText(detail)} />
             <InfoField label="标的" value={`${detail.stockCode} · ${detail.stockName}`} />
             <InfoField label="方向 / 盈利率" value={`${detail.tradeType === 'bull' ? '看涨' : '看跌'} · ${detail.profitRate}%`} />
+            <InfoField label="订单类型" value={orderTypeText[detail.orderType ?? 'market']} />
+            <InfoField label="触发条件" value={orderTriggerText(detail)} />
+            <InfoField label="触发时间" value={detail.triggeredAt ? formatApiTime(detail.triggeredAt) : '—'} />
+            {detail.cancelledAt ? (
+              <InfoField
+                label="撤单/过期"
+                value={`${formatApiTime(detail.cancelledAt)} · ${orderCancelReasonText(detail)}`}
+              />
+            ) : null}
+            {detail.failReason ? <InfoField label="失败原因" value={detail.failReason} /> : null}
             {detail.accountType === 'real' ? (
               <>
                 <InfoField label="本金（USD）" value={formatUsdAmount(detail.investmentAmount)} />

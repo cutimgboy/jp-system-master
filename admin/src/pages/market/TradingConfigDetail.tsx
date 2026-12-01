@@ -172,6 +172,10 @@ export function TradingConfigDetail() {
       setError('行情小数位须在 0 ~ 8 之间');
       return;
     }
+    if ((config.priceStep ?? 0) < 0) {
+      setError('品种行情价格步长不能为负数（0 = 按行情小数位自动推导）');
+      return;
+    }
     if (config.orderCutoffSeconds < 0 || config.quoteStaleSeconds <= 0) {
       setError('休市截单提前量不能为负，行情失效阈值须大于 0 秒');
       return;
@@ -207,6 +211,7 @@ export function TradingConfigDetail() {
       durationOptions: config.durationOptions,
       defaultDurationSeconds: config.defaultDurationSeconds,
       priceDecimals: config.priceDecimals,
+      priceStep: config.priceStep ?? 0,
       quoteSource: config.quoteSource,
       staleAlert: config.staleAlert,
       quoteStaleSeconds: config.quoteStaleSeconds,
@@ -380,6 +385,24 @@ export function TradingConfigDetail() {
               value={config.priceDecimals}
               onChange={(event) => setConfig({ ...config, priceDecimals: Number(event.target.value) })}
             />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs text-slate-500">品种行情（价格步长，0 = 自动）</label>
+            <input
+              className={fieldClass}
+              type="number"
+              min={0}
+              step="any"
+              value={config.priceStep ?? 0}
+              onChange={(event) => {
+                const next = Number(event.target.value);
+                if (!Number.isFinite(next)) return;
+                setConfig({ ...config, priceStep: next });
+              }}
+            />
+            <p className="mt-1 text-xs text-slate-400">
+              下单页限价单触发价「+ / −」按钮的步长；0 按行情小数位自动（2 位小数 = 0.01）
+            </p>
           </div>
           <div>
             <label className="mb-1 block text-xs text-slate-500">报价源</label>

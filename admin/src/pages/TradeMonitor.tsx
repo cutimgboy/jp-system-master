@@ -8,6 +8,9 @@ import { InfoField, SectionCard } from './user-management/shared';
 import {
   formatUsdAmount,
   mapApiOrder,
+  orderPlatformText,
+  orderTriggerText,
+  orderTypeText,
   persistManualSettle,
   type MockOrder,
 } from '../mock/userManagement';
@@ -49,6 +52,7 @@ export function TradeMonitor() {
   const [tradingConfigs, setTradingConfigs] = useState<InstrumentTradingConfig[]>([]);
   // 订单明细视图的品种过滤（可从品种汇总视图跳转带入）
   const [symbolFilter, setSymbolFilter] = useState<string>('all');
+  const [typeFilter, setTypeFilter] = useState<'all' | 'market' | 'limit' | 'time'>('all');
   const [detail, setDetail] = useState<MockOrder | null>(null);
   // 订单数据来源：api=后端真实订单（结算由服务端定时任务完成）；mock=接口不可用时的演示数据
   const [dataSource, setDataSource] = useState<'api' | 'mock'>('mock');
@@ -58,10 +62,14 @@ export function TradeMonitor() {
   const loadOrders = async (silent: boolean = false) => {
     if (!silent) setLoading(true);
     try {
-      // 目标接口：GET /admin/orders?status=open（仅进行中订单，供结算监控）
-      const response = await apiGet('/admin/orders');
-      const list = extractList(response);
-      // 有真实进行中订单：使用服务端数据（结算由后端定时任务完成，前端仅展示与轮询）
+      // 进行中订单与待触发条件单需分开拉取：/admin/orders?status=open 不含 trigger_pending，
+      // 只拉 open 会导致「待触发条件单」分组永远为空（限价/时间单不可见）
+      const [openRes, pendingRes] = await Promise.all([
+        apiClient.get('/admin/orders', { params: { status: 'open', limit: 100 } }),
+        apiClient.get('/admin/orders', { params: { status: 'trigger_pending', limit: 100 } }),
+      ]);
+      const list = [...extractList(openRes), ...extractList(pendingRes)];
+      // 有真实订单：使用服务端数据（结算由后端定时任务完成，前端仅展示与轮询）
       setOrders(list.map((item: Record<string, any>) => mapApiOrder(item)));
       setDataSource('api');
     } catch {
@@ -187,12 +195,19 @@ export function TradeMonitor() {
       allLive
         .filter((order) => order.accountType === accountTab)
         .filter((order) => symbolFilter === 'all' || order.stockCode === symbolFilter)
+        .filter((order) => typeFilter === 'all' || (order.orderType ?? 'market') === typeFilter)
         .sort((a, b) => {
           const ta = a.closeTime ? new Date(a.closeTime.replace(' ', 'T')).getTime() : Number.MAX_SAFE_INTEGER;
           const tb = b.closeTime ? new Date(b.closeTime.replace(' ', 'T')).getTime() : Number.MAX_SAFE_INTEGER;
           return ta - tb;
         }),
-    [allLive, accountTab, symbolFilter],
+    [allLive, accountTab, symbolFilter, typeFilter],
+  );
+
+  /** 待触发条件单（只读分组）：按当前账户 Tab 过滤 */
+  const pendingConditional = useMemo(
+    () => orders.filter((order) => order.status === 'trigger_pending' && order.accountType === accountTab),
+    [orders, accountTab],
   );
 
   // 品种维度汇总：该品种下进行中的看涨 / 看跌订单聚合
@@ -478,7 +493,64 @@ export function TradeMonitor() {
         </div>
       )}
       {viewMode === 'orders' ? (
-        /* ========== 订单维度：每一笔进行中订单的结算监控 ========== */
+        <>
+        {/* 待触发条件单：只读分组，不参与结算操作（撤单在用户详情/订单管理中执行） */}
+        <SectionCard
+          title={`待触发条件单（${accountTab === 'real' ? '真实账户' : '模拟账户'}）`}
+          extra={
+            <span className="text-xs text-slate-500">
+              限价/定时条件单，满足条件后由服务端自动开仓并进入右侧进行中列表；本分组只读
+            </span>
+          }
+        >
+          <DataTable
+            loading={loading}
+            rows={pendingConditional}
+            rowKey={(row) => row.id}
+            emptyText="暂无待触发条件单"
+            columns={[
+              { key: 'id', title: '订单号', frozen: 'left', render: (order) => <span className="font-mono">{order.orderNo ?? `T${order.id}`}</span> },
+              { key: 'user', title: '用户', frozen: 'left', render: userCell },
+              {
+                key: 'platform',
+                title: '交易平台',
+                render: (order) => (
+                  <StatusBadge tone={order.platform === 'web' ? 'blue' : order.platform === 'app' ? 'cyan' : 'slate'}>
+                    {orderPlatformText(order)}
+                  </StatusBadge>
+                ),
+              },
+              { key: 'stock', title: '标的', render: (order) => order.stockCode },
+              {
+                key: 'orderType',
+                title: '类型',
+                render: (order) => (
+                  <StatusBadge tone="violet">{orderTypeText[order.orderType ?? 'market']}</StatusBadge>
+                ),
+              },
+              {
+                key: 'trigger',
+                title: '触发条件',
+                render: (order) => <span className="font-mono text-xs">{orderTriggerText(order)}</span>,
+              },
+              {
+                key: 'tradeType',
+                title: '方向',
+                render: (order) => (
+                  <StatusBadge tone={order.tradeType === 'bull' ? 'red' : 'cyan'}>{order.tradeType === 'bull' ? '看涨' : '看跌'}</StatusBadge>
+                ),
+              },
+              { key: 'amount', title: '本金（USD）', render: (order) => <span className="font-medium text-slate-950">{fmtUsd(order.investmentAmount)}</span> },
+              {
+                key: 'expire',
+                title: '有效期至',
+                render: (order) => <span className="text-xs text-slate-600">{order.expireAt || '—'}</span>,
+              },
+            ]}
+          />
+        </SectionCard>
+
+        {/* ========== 订单维度：每一笔进行中订单的结算监控 ========== */}
         <SectionCard
           title={`进行中订单（${accountTab === 'real' ? '真实账户' : '模拟账户'}）`}
           extra={
@@ -497,6 +569,16 @@ export function TradeMonitor() {
                   <option key={code} value={code}>{code}</option>
                 ))}
               </select>
+              <select
+                className="h-9 rounded-md border border-slate-300 bg-white px-2 text-sm"
+                value={typeFilter}
+                onChange={(event) => setTypeFilter(event.target.value as typeof typeFilter)}
+              >
+                <option value="all">全部类型</option>
+                <option value="market">市价</option>
+                <option value="limit">限价</option>
+                <option value="time">时间</option>
+              </select>
               <Button variant="secondary" onClick={() => void loadOrders()} disabled={loading}>
                 <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
                 刷新
@@ -513,6 +595,15 @@ export function TradeMonitor() {
               { key: 'id', title: '订单号', frozen: 'left', render: (order) => <span className="font-mono">{order.orderNo ?? `T${order.id}`}</span> },
               { key: 'user', title: '用户', frozen: 'left', render: userCell },
               {
+                key: 'platform',
+                title: '交易平台',
+                render: (order) => (
+                  <StatusBadge tone={order.platform === 'web' ? 'blue' : order.platform === 'app' ? 'cyan' : 'slate'}>
+                    {orderPlatformText(order)}
+                  </StatusBadge>
+                ),
+              },
+              {
                 key: 'stock',
                 title: '标的',
                 render: (order) => (
@@ -527,6 +618,13 @@ export function TradeMonitor() {
                 title: '方向',
                 render: (order) => (
                   <StatusBadge tone={order.tradeType === 'bull' ? 'red' : 'cyan'}>{order.tradeType === 'bull' ? '看涨' : '看跌'}</StatusBadge>
+                ),
+              },
+              {
+                key: 'orderType',
+                title: '订单类型',
+                render: (order) => (
+                  <StatusBadge tone="violet">{orderTypeText[order.orderType ?? 'market']}</StatusBadge>
                 ),
               },
               {
@@ -671,6 +769,7 @@ export function TradeMonitor() {
             ]}
           />
         </SectionCard>
+        </>
       ) : (
         /* ========== 品种维度：品种下进行中看涨/看跌订单汇总，用于品种监控 ========== */
         <SectionCard
@@ -891,6 +990,7 @@ export function TradeMonitor() {
           <div className="divide-y divide-slate-100">
             <InfoField label="用户" value={`${userById.get(detail.userId)?.nickname ?? ''}（UID ${detail.userId}）`} />
             <InfoField label="账户类型" value={detail.accountType === 'real' ? '真实账户' : '模拟账户（USD 计价）'} />
+            <InfoField label="交易平台" value={orderPlatformText(detail)} />
             <InfoField label="标的" value={`${detail.stockCode} · ${detail.stockName}`} />
             <InfoField label="方向 / 盈利率" value={`${detail.tradeType === 'bull' ? '看涨' : '看跌'} · ${detail.profitRate}%`} />
             {detail.accountType === 'real' ? (
@@ -925,10 +1025,6 @@ export function TradeMonitor() {
 }
 
 /* ============ API 辅助：接口优先、回退演示数据 ============ */
-
-async function apiGet(path: string) {
-  return apiClient.get(path, { params: { status: 'open', limit: 200 } });
-}
 
 function extractList(response: unknown): MockOrder[] {
   const payload = extractData<{ orders?: MockOrder[] }>(response) as { orders?: MockOrder[] } | null;

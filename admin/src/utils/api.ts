@@ -77,7 +77,7 @@ apiClient.interceptors.response.use(
         }),
       );
     }
-    if (status === 401 && config?.url !== '/auth/admin-login') {
+    if (error.response?.status === 401) {
       const token = localStorage.getItem('admin_token');
       // 演示模式下不强制跳转登录页（后端在线时接口 401 由页面回退演示数据），
       // 避免硬跳转打断导航导致 net::ERR_ABORTED 并丢失当前页面。
