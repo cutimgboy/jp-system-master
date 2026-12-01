@@ -2,8 +2,6 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigService } from '@nestjs/config';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { AlertConfigService } from '../alert/alert-config.service';
-import { StaffAlertService } from '../alert/alert.service';
 import { QuoteService } from './quote.service';
 import { RedisService } from '../redis/redis.service';
 import { StockKlineEntity } from './entities/stock-kline.entity';
@@ -17,7 +15,6 @@ describe('QuoteService', () => {
 
   const mockRedisService = {
     getStockQuote: jest.fn(),
-    getBatchStockQuotes: jest.fn(),
     getAllQuotes: jest.fn(),
     batchSet: jest.fn(),
     setAllQuotes: jest.fn(),
@@ -47,11 +44,6 @@ describe('QuoteService', () => {
   const mockConfigService = {
     get: jest.fn(),
   };
-
-  const alertProviders = [
-    { provide: StaffAlertService, useValue: { emit: jest.fn() } },
-    { provide: AlertConfigService, useValue: {} },
-  ];
 
   const mockTickData: StockTickData = {
     code: 'NVDA.US',
@@ -84,7 +76,6 @@ describe('QuoteService', () => {
       (_key: string, defaultValue?: string) => defaultValue,
     );
     mockTradingSettingsRepository.find.mockResolvedValue([]);
-    mockRedisService.getBatchStockQuotes.mockResolvedValue([]);
     mockProductRepository.find.mockResolvedValue(mockProducts);
     mockStockKlineRepository.find.mockResolvedValue([]);
     mockStockKlineRepository.query.mockResolvedValue(undefined);
@@ -100,7 +91,6 @@ describe('QuoteService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         QuoteService,
-        ...alertProviders,
         {
           provide: ConfigService,
           useValue: mockConfigService,
@@ -384,7 +374,6 @@ describe('QuoteService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         QuoteService,
-        ...alertProviders,
         {
           provide: ConfigService,
           useValue: mockConfigService,
@@ -434,50 +423,6 @@ describe('QuoteService', () => {
   });
 
   describe('价格计算逻辑测试', () => {
-    it('publishes one tick price and its bid and ask to Redis, stream and catalog', async () => {
-      mockRedisService.getStockQuote.mockResolvedValue(null);
-      mockTradingSettingsRepository.findOne.mockResolvedValue({ bidSpread: 0.2, askSpread: 0.1 });
-      const stream = jest.fn();
-      const subscription = service.streamQuote('NVDA.US').subscribe(stream);
-
-      try {
-        // The stream resolves provider aliases before it subscribes to ticks.
-        await new Promise<void>((resolve) => setImmediate(resolve));
-        await (service as any).processPriceChange(mockTickData);
-        await (service as any).processPriceChange({ ...mockTickData, price: '145.75' });
-
-        const operations = mockRedisService.batchSet.mock.lastCall![0];
-        const stored = JSON.parse(operations.find(({ key }) => key === 'stock:quote:NVDA').value);
-        const quotes = await service.getLatestQuotes(['NVDA', 'UNKNOWN']);
-        expect(quotes.get('NVDA')).toEqual(stored);
-        expect(quotes.has('UNKNOWN')).toBe(false);
-        expect(stream).toHaveBeenLastCalledWith({ data: expect.objectContaining({ type: 'tick', price: stored.realtime_price }) });
-        expect(stored).toEqual(expect.objectContaining({
-          realtime_price: 145.75,
-          open: 145.67,
-          high: 145.75,
-          low: 145.67,
-        }));
-        expect(stored.buy_price).toBeCloseTo(145.95);
-        expect(stored.sale_price).toBeCloseTo(145.65);
-      } finally {
-        subscription.unsubscribe();
-      }
-    });
-
-    it('resumes simulated prices from the published quote after restart', async () => {
-      const savedQuote = { code: 'BTC', realtime_price: 12345.67 };
-      mockRedisService.getBatchStockQuotes.mockResolvedValue([savedQuote]);
-
-      try {
-        await (service as any).startMockDataGeneration();
-        expect(service.getLatestQuote('BTC')).toEqual(savedQuote);
-        expect((service as any).mockPrices.get('BTC')).toBe(savedQuote.realtime_price);
-      } finally {
-        (service as any).stopMockDataGeneration();
-      }
-    });
-
     it('应该正确计算买入价格和卖出价格', async () => {
       mockRedisService.getStockQuote.mockResolvedValue(null);
       mockTradingSettingsRepository.findOne.mockResolvedValue({

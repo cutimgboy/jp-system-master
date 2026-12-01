@@ -1499,6 +1499,14 @@ export class RebateService implements OnModuleInit {
         pendingTotal: Math.round((pendingInvite + pendingRebate) * 100) / 100,
         grandTotal: Math.round((issuedTotal + rebateTotal) * 100) / 100,
       },
+      // 活动规则展示口径：当前邀请人适用的返佣比例 + 后台配置的 L1/L2/L3 档位条件与奖励
+      rebateRate,
+      levels: [1, 2, 3].map((level) => ({
+        level,
+        deposit: LEVEL_CONDITIONS[level].deposit,
+        trades: LEVEL_CONDITIONS[level].trades,
+        reward: Math.round((levelRewards[level] ?? 0) * 100) / 100,
+      })),
       friends,
       tradeFriends,
     };

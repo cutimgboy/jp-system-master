@@ -12,6 +12,7 @@ import { ScheduledBroadcastEntity } from './entities/scheduled-broadcast.entity'
 import { NotificationService, BroadcastAudience } from './notification.service';
 import { BroadcastQueueService } from './broadcast-queue.service';
 import { APP_LANGUAGES } from '../common/app-languages';
+import { WEB_JUMP_LABEL, isValidWebJumpPage } from './notification-jump';
 
 /** 推送模板多语言集合（与 APP 全量 18 语一致，英语为兜底语言；my/ph 等旧无效码不再收） */
 const SUPPORTED_LANGS = [...APP_LANGUAGES];
@@ -27,6 +28,7 @@ export const JUMP_PAGE_LABEL: Record<string, string> = {
   withdraw: '提现页',
   invite: '邀请返佣（推广中心）',
   newbie: '新手任务中心',
+  challenge: '交易进阶挑战',
   checkin: '每日签到',
   kyc: '实名认证',
   'profile/security': '账户与安全（修改密码）',
@@ -42,6 +44,12 @@ const AUDIENCE_TYPE_TEXT: Record<string, string> = {
   custom: '自定义用户',
 };
 
+const toWebJumpLabel = (value: string | null | undefined): string | null => {
+  if (!value) return null;
+  if (value === 'none') return '不跳转（仅查看消息）';
+  return WEB_JUMP_LABEL[value] ?? value;
+};
+
 const toDto = (template: PushTemplateEntity) => ({
   id: template.id,
   templateCode: template.templateCode,
@@ -53,6 +61,8 @@ const toDto = (template: PushTemplateEntity) => ({
   bodyI18n: safeParse(template.bodyI18n),
   jumpPage: template.jumpPage,
   jumpPageLabel: JUMP_PAGE_LABEL[template.jumpPage] ?? template.jumpPage,
+  jumpPageWeb: template.jumpPageWeb,
+  jumpPageWebLabel: toWebJumpLabel(template.jumpPageWeb),
   jumpParams: template.jumpParams ? safeParse(template.jumpParams) : null,
   variables: template.variables ? safeParse(template.variables) : [],
   channelSwitch: safeParse(template.channelSwitch),
@@ -83,6 +93,8 @@ const toSummary = (template: PushTemplateEntity) => {
     },
     jumpPage: template.jumpPage,
     jumpPageLabel: JUMP_PAGE_LABEL[template.jumpPage] ?? template.jumpPage,
+    jumpPageWeb: template.jumpPageWeb,
+    jumpPageWebLabel: toWebJumpLabel(template.jumpPageWeb),
     variables: template.variables ? safeParse(template.variables) : [],
     channelSwitch: safeParse(template.channelSwitch),
     isEnabled: Boolean(template.isEnabled),
@@ -171,6 +183,11 @@ export class NotificationAdminController {
       freqPerDay = value;
     }
 
+    const jumpPageWeb = String(body.jumpPageWeb ?? '').trim();
+    if (!isValidWebJumpPage(jumpPageWeb)) {
+      throw new BadRequestException('Web 端跳转页面不正确');
+    }
+
     const template = this.templateRepository.create({
       templateCode: code,
       sceneGroup: 'manual',
@@ -180,6 +197,7 @@ export class NotificationAdminController {
       titleI18n: JSON.stringify(titleI18n),
       bodyI18n: JSON.stringify(bodyI18n),
       jumpPage: String(body.jumpPage || 'home').slice(0, 50),
+      jumpPageWeb: jumpPageWeb || null,
       jumpParams:
         body.jumpParams && typeof body.jumpParams === 'object' && Object.keys(body.jumpParams).length
           ? JSON.stringify(body.jumpParams)
@@ -240,6 +258,13 @@ export class NotificationAdminController {
       template.bodyI18n = JSON.stringify(i18n);
     }
     if (body.jumpPage !== undefined) template.jumpPage = String(body.jumpPage || 'home').slice(0, 50);
+    if (body.jumpPageWeb !== undefined) {
+      const jumpPageWeb = String(body.jumpPageWeb ?? '').trim();
+      if (!isValidWebJumpPage(jumpPageWeb)) {
+        throw new BadRequestException('Web 端跳转页面不正确');
+      }
+      template.jumpPageWeb = jumpPageWeb || null;
+    }
     if (body.jumpParams !== undefined) {
       template.jumpParams =
         body.jumpParams && typeof body.jumpParams === 'object' && Object.keys(body.jumpParams).length
@@ -333,7 +358,14 @@ export class NotificationAdminController {
   @Post('users/:id/messages')
   async sendUserMessage(
     @Param('id', ParseIntPipe) id: number,
-    @Body() body: { title?: string; content?: string; jumpPage?: string; jumpParams?: Record<string, unknown> },
+    @Body()
+    body: {
+      title?: string;
+      content?: string;
+      jumpPage?: string;
+      jumpPageWeb?: string;
+      jumpParams?: Record<string, unknown>;
+    },
   ) {
     const title = String(body.title ?? '').trim();
     const content = String(body.content ?? '').trim();
@@ -343,6 +375,8 @@ export class NotificationAdminController {
     if (content.length > 1000) throw new BadRequestException('内容不能超过 1000 字');
     const jumpPage = String(body.jumpPage || 'home').trim();
     if (!JUMP_PAGE_LABEL[jumpPage]) throw new BadRequestException('跳转页面不正确');
+    const jumpPageWeb = String(body.jumpPageWeb ?? '').trim();
+    if (!isValidWebJumpPage(jumpPageWeb)) throw new BadRequestException('Web 端跳转页面不正确');
     // 交易下单页须配置定位品种
     let jumpParams: Record<string, unknown> | null = null;
     if (jumpPage === 'trade') {
@@ -354,7 +388,14 @@ export class NotificationAdminController {
     }
     const user = await this.userRepository.findOne({ where: { id } });
     if (!user) throw new NotFoundException('用户不存在');
-    const data = await this.notificationService.sendDirectMessage({ userId: id, title, content, jumpPage, jumpParams });
+    const data = await this.notificationService.sendDirectMessage({
+      userId: id,
+      title,
+      content,
+      jumpPage,
+      jumpPageWeb: jumpPageWeb || null,
+      jumpParams,
+    });
     return { code: 0, msg: '发送成功', data };
   }
 

@@ -33,6 +33,9 @@ export class UserMessageEntity {
   @Column({ type: 'varchar', length: 50, nullable: true, name: 'jump_page', comment: 'APP 跳转页（空=消息中心）' })
   jumpPage: string | null;
 
+  @Column({ type: 'varchar', length: 64, nullable: true, name: 'jump_page_web', comment: 'Web 端跳转路由快照（空=按 APP 跳转页自动映射）' })
+  jumpPageWeb: string | null;
+
   @Column({ type: 'varchar', length: 500, nullable: true, name: 'jump_params', comment: '跳转参数 JSON' })
   jumpParams: string | null;
 

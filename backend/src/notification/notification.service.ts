@@ -15,6 +15,7 @@ import { DepositRecordEntity } from '../deposit/entities/deposit-record.entity';
 import { InviteRewardClaimEntity } from '../rebate/entities/invite-reward-claim.entity';
 import { CampaignConfigEntity } from '../rebate/entities/campaign-config.entity';
 import { PUSH_TEMPLATE_SEEDS, TEMPLATE_MESSAGE_TYPE } from './notification-templates';
+import { resolveWebJumpPage } from './notification-jump';
 
 /** 邀请档位达成条件（与 rebate.service LEVEL_CONDITIONS 对齐；本地副本以避免与 rebate 模块形成文件级循环依赖） */
 const INVITE_LEVEL_CONDITIONS: Record<number, { deposit: number; trades: number }> = {
@@ -282,6 +283,7 @@ export class NotificationService implements OnModuleInit {
               titleI18n: titleI18nSnapshot,
               contentI18n: contentI18nSnapshot,
               jumpPage: params.jumpPage || template.jumpPage,
+              jumpPageWeb: resolveWebJumpPage(template.jumpPageWeb, params.jumpPage || template.jumpPage),
               jumpParams: jumpParamsJson,
               type: messageType,
               isRead: 0,
@@ -338,6 +340,7 @@ export class NotificationService implements OnModuleInit {
     title: string;
     content: string;
     jumpPage?: string;
+    jumpPageWeb?: string | null;
     jumpParams?: Record<string, unknown> | null;
   }): Promise<{ recordId: number; messageId: number }> {
     const user = await this.userRepository.findOne({ where: { id: params.userId } });
@@ -370,6 +373,10 @@ export class NotificationService implements OnModuleInit {
         titleI18n: JSON.stringify({ [normalizeUserLanguage(language)]: params.title }),
         contentI18n: JSON.stringify({ [normalizeUserLanguage(language)]: params.content }),
         jumpPage,
+        jumpPageWeb:
+          params.jumpPageWeb !== undefined && params.jumpPageWeb !== null
+            ? params.jumpPageWeb || null
+            : resolveWebJumpPage(null, jumpPage),
         jumpParams: null,
         type: 'info',
         isRead: 0,
@@ -799,6 +806,35 @@ export class NotificationService implements OnModuleInit {
       await this.pushInviteMilestone(order.userId, 'real_trade');
     } catch (error) {
       this.logger.warn(`结算推送失败: ${error?.['message'] ?? error}`);
+    }
+  }
+
+  /**
+   * 条件单撤单/过期/触发失败推送（仅真实账户；模板缺失时 push 静默返回 0，不影响主流程）
+   */
+  async pushConditionalClosed(
+    order: TradeOrderEntity,
+    outcome: 'cancelled' | 'expired' | 'failed',
+  ): Promise<void> {
+    try {
+      if (String(order.accountType) !== OrderAccountType.REAL) return;
+      const amountText = await this.moneyTextOfAccount(
+        order.userId,
+        order.accountType,
+        Number(order.investmentAmount),
+      );
+      await this.push({
+        userIds: [order.userId],
+        templateCode: `trade_conditional_${outcome}`,
+        vars: { symbol: order.stockCode, amount: amountText },
+        bizKey: `trade_conditional:${outcome}:${order.id}`,
+        relatedNo: order.orderNo ?? `ORD${order.id}`,
+        // 直达该条件单的订单详情（APP /positions/order/:id），便于查看状态或重新下单
+        jumpPage: 'order',
+        jumpParams: { orderId: order.id },
+      });
+    } catch (error) {
+      this.logger.warn(`条件单状态推送失败: ${error?.['message'] ?? error}`);
     }
   }
 

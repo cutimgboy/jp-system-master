@@ -10,6 +10,9 @@ import { UserModule } from './user/user.module';
 import { RedisModule } from './redis/redis.module';
 import { CfdModule } from './cfd/cfd.module';
 import { QuoteModule } from './quote/quote.module';
+import { MarketStateModule } from './market/market-state.module';
+import { TickStateEntity } from './market/state/tick-state.entity';
+import { TickStateLogEntity } from './market/state/tick-state-log.entity';
 import { AdminModule } from './admin/admin.module';
 import { BankCardModule } from './bank-card/bank-card.module';
 import { SystemBankCardModule } from './system-bank-card/system-bank-card.module';
@@ -144,6 +147,8 @@ import { SystemConfigEntity } from './withdrawal/entities/system-config.entity';
             StockTickEntity,
             StockKlineEntity,
             MarketPushConfigEntity,
+            TickStateEntity,
+            TickStateLogEntity,
             BankCardEntity,
             SystemBankCardEntity,
             DepositRecordEntity,
@@ -212,6 +217,7 @@ import { SystemConfigEntity } from './withdrawal/entities/system-config.entity';
     UserModule,
     CfdModule,
     QuoteModule,
+    MarketStateModule,
     AdminModule,
     BankCardModule,
     SystemBankCardModule,

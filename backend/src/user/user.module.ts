@@ -9,6 +9,7 @@ import { NotificationModule } from '../notification/notification.module';
 import { TrackModule } from '../track/track.module';
 import { RejectReasonModule } from '../common/reject-reason.module';
 import { AlertModule } from '../alert/alert.module';
+import { MarketStateModule } from '../market/market-state.module';
 
 import { UserEntity } from './entities/user.entity';
 import { UserAccountEntity } from './entities/user-account.entity';
@@ -77,6 +78,7 @@ import { getJwtSecret } from '../config/security';
     TrackModule,
     RejectReasonModule,
     AlertModule,
+    MarketStateModule,
     PassportModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],

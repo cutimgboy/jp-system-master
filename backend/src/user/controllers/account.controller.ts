@@ -94,6 +94,8 @@ export class AccountController {
       FundFlowType.DEPOSIT,
       FundFlowType.TRADE_WIN,
       FundFlowType.TRADE_LOSS,
+      // 条件单冻结/解冻：限价/定时单创建即占用资金，APP 资金记录「交易」分类展示冻结状态
+      FundFlowType.CONDITIONAL_FREEZE,
       // 活动类资金：邀请奖励（领取档位奖励现金入账）/ 交易返佣（发放，冲正为出账）
       FundFlowType.INVITE_REWARD,
       FundFlowType.REBATE,
@@ -119,6 +121,7 @@ export class AccountController {
         direction: record.direction,
         amount: Number(record.amount),
         balanceAfter: Number(record.balanceAfter),
+        status: record.status,
         reasonKey: record.reasonKey,
         remark: record.remark,
         createTime: record.createdAt,

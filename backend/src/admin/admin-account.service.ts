@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { AdminAccountEntity } from './entities/admin-account.entity';
 import { AdminRoleEntity } from './entities/admin-role.entity';
+import { RedisService } from '../redis/redis.service';
 
 const BUILTIN_ADMIN_USERNAME = 'admin';
 
@@ -32,6 +33,7 @@ export class AdminAccountService {
     private readonly accountRepository: Repository<AdminAccountEntity>,
     @InjectRepository(AdminRoleEntity)
     private readonly roleRepository: Repository<AdminRoleEntity>,
+    private readonly redis: RedisService,
   ) {}
 
   /** 当前登录员工信息（staff 附角色名；旧 users 表管理员返回其权限标记） */
@@ -102,6 +104,9 @@ export class AdminAccountService {
         remark: input.remark?.trim() || null,
       }),
     );
+    // 同名账号被删除后重建时，Redis 里可能残留旧账号的失败计数/锁定态，
+    // 会让新账号首次登录直接提示「账号已锁定」，创建成功后显式清理
+    await this.clearLoginLock(username);
     return this.toSafeAccount(account);
   }
 
@@ -137,6 +142,11 @@ export class AdminAccountService {
       account.password = await bcrypt.hash(input.password, 10);
     }
     const updated = await this.accountRepository.save(account);
+    // 管理员重置密码或重新启用账号后，清除失败计数与 10 分钟锁定，
+    // 否则员工即便拿到新密码仍会因旧锁定态继续登录失败
+    if (input.password || input.status === 1) {
+      await this.clearLoginLock(account.username);
+    }
     return this.toSafeAccount(updated);
   }
 
@@ -282,6 +292,22 @@ export class AdminAccountService {
     const role = await this.roleRepository.findOne({ where: { key: roleKey } });
     if (!role) {
       throw new BadRequestException('角色不存在');
+    }
+  }
+
+  /**
+   * 清除登录失败计数与锁定态（键与 AuthService.adminLogin 保持一致：login:fail/login:lock + 用户名）
+   * Redis 异常不影响账号创建/更新主流程
+   */
+  private async clearLoginLock(username: string): Promise<void> {
+    if (!username) return;
+    try {
+      await Promise.all([
+        this.redis.del(`login:fail:${username}`),
+        this.redis.del(`login:lock:${username}`),
+      ]);
+    } catch {
+      // 忽略：锁定态最多 10 分钟后自然过期
     }
   }
 

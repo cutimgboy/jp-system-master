@@ -27,13 +27,25 @@ export enum TradeType {
 }
 
 /**
+ * 订单类型：市价即时下单 / 限价条件单 / 定时条件单
+ */
+export enum OrderType {
+  MARKET = 'market', // 市价单（现状，创建即开仓）
+  LIMIT = 'limit', // 限价单（触发价条件满足后开仓）
+  TIME = 'time', // 时间单（到点整分开仓）
+}
+
+/**
  * 订单状态
  */
 export enum OrderStatus {
-  PENDING = 'pending', // 待开仓
+  PENDING = 'pending', // 待开仓（保留历史含义，新流程不使用）
+  TRIGGER_PENDING = 'trigger_pending', // 待触发（条件单创建后）
   OPEN = 'open', // 已开仓（交易中）
   CLOSED = 'closed', // 已平仓
-  CANCELLED = 'cancelled', // 已取消
+  CANCELLED = 'cancelled', // 已取消/已撤单
+  EXPIRED = 'expired', // 已过期（条件单有效期结束未触发）
+  FAILED = 'failed', // 触发失败（品种下架/禁交易等）
 }
 
 /**
@@ -56,6 +68,15 @@ export enum FundSource {
 }
 
 /**
+ * 下单交易平台：APP 端 / Web 端（后台订单列表展示用，便于按端区分客诉与运营）
+ */
+export enum OrderPlatform {
+  APP = 'app', // APP 端（含 H5）
+  WEB = 'web', // Web 端（官网网页版）
+  UNKNOWN = 'unknown', // 无法识别下单端口（客户端未上报）：不再静默归类为 APP
+}
+
+/**
  * 交易订单实体
  */
 @Entity('trade_orders')
@@ -65,6 +86,10 @@ export enum FundSource {
 @Index(['status', 'expectedCloseTime'])
 @Index(['accountType', 'createdAt'])
 @Index(['accountType', 'status', 'createdAt'])
+@Index(['status', 'orderType', 'triggerTime'])
+@Index(['stockCode', 'status', 'orderType'])
+@Index(['userId', 'accountType', 'orderType', 'status'])
+@Index(['status', 'expireAt'])
 export class TradeOrderEntity {
   @PrimaryGeneratedColumn()
   id: number;
@@ -92,6 +117,15 @@ export class TradeOrderEntity {
   accountType: AccountType;
 
   @Column({
+    name: 'platform',
+    type: 'varchar',
+    length: 16,
+    default: OrderPlatform.UNKNOWN,
+    comment: '下单交易平台：app=APP 端，web=Web 端，unknown=未识别（存量订单默认 app）',
+  })
+  platform: OrderPlatform;
+
+  @Column({
     name: 'stock_code',
     type: 'varchar',
     length: 20,
@@ -115,6 +149,75 @@ export class TradeOrderEntity {
     comment: '交易类型：bull=看涨，bear=看跌',
   })
   tradeType: TradeType;
+
+  @Column({
+    name: 'order_type',
+    type: 'enum',
+    enum: OrderType,
+    default: OrderType.MARKET,
+    comment: '订单类型：market=市价，limit=限价，time=时间',
+  })
+  orderType: OrderType;
+
+  @Column({
+    name: 'trigger_price',
+    type: 'decimal',
+    precision: 18,
+    scale: 6,
+    nullable: true,
+    comment: '限价单触发价',
+  })
+  triggerPrice: number | null;
+
+  @Column({
+    name: 'trigger_time',
+    type: 'datetime',
+    nullable: true,
+    comment: '时间单触发时刻（分钟级，秒位固定为 00）',
+  })
+  triggerTime: Date | null;
+
+  @Column({
+    name: 'expire_at',
+    type: 'datetime',
+    nullable: true,
+    comment: '条件单有效期截止（限价单必填；时间单兜底为触发时刻+24h）',
+  })
+  expireAt: Date | null;
+
+  @Column({
+    name: 'triggered_at',
+    type: 'datetime',
+    nullable: true,
+    comment: '实际触发时间',
+  })
+  triggeredAt: Date | null;
+
+  @Column({
+    name: 'cancel_reason',
+    type: 'varchar',
+    length: 32,
+    nullable: true,
+    comment: '撤单/过期原因：user/expired/admin/risk',
+  })
+  cancelReason: string | null;
+
+  @Column({
+    name: 'cancelled_at',
+    type: 'datetime',
+    nullable: true,
+    comment: '撤单/过期时间',
+  })
+  cancelledAt: Date | null;
+
+  @Column({
+    name: 'fail_reason',
+    type: 'varchar',
+    length: 64,
+    nullable: true,
+    comment: '触发失败原因：product_inactive/trade_banned/market_closed/price_stale/internal_error',
+  })
+  failReason: string | null;
 
   @Column({
     type: 'enum',
@@ -196,9 +299,9 @@ export class TradeOrderEntity {
     precision: 18,
     scale: 6,
     nullable: true,
-    comment: '开仓价格',
+    comment: '开仓价格（条件单待触发时为 NULL）',
   })
-  openPrice: number;
+  openPrice: number | null;
 
   @Column({
     name: 'open_rate',
@@ -225,6 +328,41 @@ export class TradeOrderEntity {
     comment: '结算备注（人工结算原因/核定说明）',
   })
   remark: string | null;
+
+  @Column({
+    name: 'settle_status',
+    type: 'varchar',
+    length: 16,
+    default: 'pending',
+    comment: '结算状态：pending=待结算，settled=已用权威行情结算，stale_pending=行情 stale 待重试，manual=需人工介入',
+  })
+  settleStatus: 'pending' | 'settled' | 'stale_pending' | 'manual';
+
+  @Column({
+    name: 'settle_reason',
+    type: 'varchar',
+    length: 32,
+    nullable: true,
+    comment: '结算被拒原因：stale/halted/future/missing 等',
+  })
+  settleReason: string | null;
+
+  @Column({
+    name: 'settle_price_raw',
+    type: 'varchar',
+    length: 32,
+    nullable: true,
+    comment: '结算取价原始字符串（避免浮点往返误差，便于审计）',
+  })
+  settlePriceRaw: string | null;
+
+  @Column({
+    name: 'settle_epoch',
+    type: 'int',
+    nullable: true,
+    comment: '结算时行情采集任期（追溯是哪一任采集者写入的价格）',
+  })
+  settleEpoch: number | null;
 
   @Column({
     name: 'close_price',
@@ -257,9 +395,9 @@ export class TradeOrderEntity {
     name: 'open_time',
     type: 'timestamp',
     nullable: true,
-    comment: '开仓时间',
+    comment: '开仓时间（条件单待触发时为 NULL）',
   })
-  openTime: Date;
+  openTime: Date | null;
 
   @Column({
     name: 'entry_chart_time',
@@ -289,9 +427,9 @@ export class TradeOrderEntity {
     name: 'expected_close_time',
     type: 'timestamp',
     nullable: true,
-    comment: '预期平仓时间',
+    comment: '预期平仓时间（条件单待触发时为 NULL，触发瞬间按持仓时长计算）',
   })
-  expectedCloseTime: Date;
+  expectedCloseTime: Date | null;
 
   @CreateDateColumn({ name: 'created_at', comment: '创建时间' })
   createdAt: Date;

@@ -44,6 +44,9 @@ export class CountryConfigEntity {
   @Column({ type: 'int', default: 2, name: 'display_decimals', comment: '本币金额显示小数位（VND 等 0 位，USDT 等 2 位）' })
   displayDecimals: number;
 
+  @Column({ type: 'decimal', precision: 18, scale: 2, default: 0, name: 'investment_step', comment: '本币投资金额步长（下单页投资金额 +/- 按钮步长，本币口径，0=自动）' })
+  investmentStep: number;
+
   @Column({ type: 'decimal', precision: 18, scale: 2, default: 0, name: 'min_deposit_usd', comment: '入金最低额度（USD 计价，0=不限）' })
   minDepositUsd: number;
 

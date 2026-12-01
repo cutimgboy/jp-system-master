@@ -1,6 +1,7 @@
 import {
   Injectable,
   BadRequestException,
+  ConflictException,
   NotFoundException,
   Logger,
 } from '@nestjs/common';
@@ -11,9 +12,11 @@ import { Repository, DataSource, In } from 'typeorm';
 import {
   TradeOrderEntity,
   TradeType,
+  OrderType,
   OrderStatus,
   OrderResult,
   AccountType,
+  OrderPlatform,
 } from '../entities/trade-order.entity';
 import { UserAccountEntity } from '../entities/user-account.entity';
 import { UserEntity } from '../entities/user.entity';
@@ -34,10 +37,27 @@ import { generateUniqueBusinessNo } from '../../common/order-no.util';
 import { resolveTimezone, getTradingDayUtcRange } from '../../common/trading-day';
 import { resolveProfitRate } from '../../common/payout-tiers.util';
 import { StaffAlertService } from '../../alert/alert.service';
+import { SettlementPriceService } from '../../market/state/settlement-price.service';
+import { StalePriceError } from '../../market/state/stale-price.error';
 
 const MAX_USER_ORDER_LIMIT = 100;
 const MAX_ADMIN_ORDER_LIMIT = 100;
 const AUTO_CLOSE_BATCH_SIZE = 100;
+/** stale_pending 订单重试节奏（5s / 15s / 45s），三次仍失败转人工 */
+const SETTLE_RETRY_DELAYS_MS = [5000, 15000, 45000];
+/** 结算重试队列（Redis ZSET：member=orderId，score=下次重试时间戳） */
+const SETTLE_RETRY_QUEUE_KEY = 'settle:retry:queue';
+
+/** 条件单：触发价与最新价允许的最大偏离（20%，可由品种 extra_config.triggerDeviation 覆盖） */
+const CONDITIONAL_MAX_DEVIATION = 0.2;
+/** 条件单：限价单默认有效期（小时） */
+const CONDITIONAL_DEFAULT_EXPIRE_HOURS = 24;
+/** 条件单：限价单最长有效期（7 天） */
+const CONDITIONAL_MAX_EXPIRE_HOURS = 24 * 7;
+/** 条件单：单账号单品种最多待触发条数 */
+const CONDITIONAL_MAX_PER_SYMBOL = 20;
+/** 条件单：单次扫描批量 */
+const CONDITIONAL_SCAN_BATCH = 100;
 
 /** 管理端订单：附加用户国家货币的本币换算信息（按 user_account_open.country → 国家配置 currencyCode → 汇率 链路解析） */
 export type AdminOrderWithDisplayCurrency = TradeOrderEntity & {
@@ -73,7 +93,7 @@ export class CreateOrderDto {
   @Type(() => Number)
   @IsNumber()
   @Min(15)
-  @Max(300)
+  @Max(86400)
   durationSeconds: number;
 
   @IsOptional()
@@ -97,6 +117,27 @@ export class CreateOrderDto {
   @IsOptional()
   @IsEnum(AccountType)
   accountType?: AccountType; // 保留用于向后兼容，但会被验证
+
+  /** 订单类型：缺省 market（旧客户端不传，行为与现状一致） */
+  @IsOptional()
+  @IsEnum(OrderType)
+  orderType?: OrderType;
+
+  /** 限价单触发价（orderType=limit 必填） */
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  triggerPrice?: number;
+
+  /** 时间单触发时刻（orderType=time 必填：ISO 字符串或 unix 秒，按分钟整分触发） */
+  @IsOptional()
+  triggerTime?: string | number;
+
+  /** 下单交易平台：web=Web 端；缺省/其他值按 APP 端处理（旧客户端不传，行为不变） */
+  @IsOptional()
+  @IsEnum(OrderPlatform)
+  platform?: OrderPlatform;
 }
 
 /**
@@ -106,6 +147,7 @@ export class CreateOrderDto {
 export class TradeOrderService {
   private readonly logger = new Logger(TradeOrderService.name);
   private autoCloseJobRunning = false;
+  private conditionalTriggerRunning = false;
 
   constructor(
     @InjectRepository(TradeOrderEntity)
@@ -119,6 +161,7 @@ export class TradeOrderService {
     private notificationService: NotificationService,
     private trackService: TrackService,
     private readonly staffAlert: StaffAlertService,
+    private readonly settlementPrice: SettlementPriceService,
   ) {}
 
   private getUserAccountRepository(): Repository<UserAccountEntity> {
@@ -242,11 +285,35 @@ export class TradeOrderService {
   }
 
   /**
+   * 同一品种存在待触发条件单时禁止再下单（市价单与新的条件单都拦截）：
+   * 待触发单已占用该品种的持仓名额与冻结资金，前端会以下单面板的待触发卡片替换看涨/看跌按钮。
+   */
+  private async ensureNoPendingConditional(
+    userId: number,
+    accountType: AccountType,
+    stockCode: string,
+  ): Promise<void> {
+    const pendingOrder = await this.orderRepository.findOne({
+      where: {
+        userId,
+        accountType,
+        stockCode,
+        status: OrderStatus.TRIGGER_PENDING,
+      },
+    });
+
+    if (pendingOrder) {
+      throw new BadRequestException('该品种已有待触发条件单，请先撤单或等待触发后再下单');
+    }
+  }
+
+  /**
    * 创建交易订单（开仓）
    */
   async createOrder(
     userId: number,
     dto: CreateOrderDto,
+    headerPlatform?: string,
   ): Promise<TradeOrderEntity> {
     // 金额校验：按后台品种交易配置（trading_settings.min_investment/max_investment）动态判断
     await this.validateAmountAgainstSettings(dto.stockCode, dto.investmentAmount);
@@ -254,9 +321,9 @@ export class TradeOrderService {
     // 休市校验：命中后台交易日历（market_holiday）配置的休市日时禁止下单
     await this.ensureMarketOpen(dto.stockCode);
 
-    // 验证交易时长（15-300 秒：前端时长档位含 15 秒超短单，口径与 trading-config expiryOptions 一致）
-    if (dto.durationSeconds < 15 || dto.durationSeconds > 300) {
-      throw new BadRequestException('交易时长必须在15秒到300秒之间');
+    // 验证交易时长（15 秒–24 小时防呆；具体可选档位以后台品种配置 duration_options 为准）
+    if (dto.durationSeconds < 15 || dto.durationSeconds > 86400) {
+      throw new BadRequestException('交易时长必须在15秒到24小时之间');
     }
 
     const accountType = await this.resolveOrderAccountType(userId, dto);
@@ -275,6 +342,7 @@ export class TradeOrderService {
     }
 
     await this.ensureNoOpenOrder(userId, accountType, dto.stockCode);
+    await this.ensureNoPendingConditional(userId, accountType, dto.stockCode);
 
     // 品种上架校验：已下架品种（isActive=false）禁止新开仓，存量持仓结算不受影响
     const orderedProduct = await this.productRepository.findOne({
@@ -301,7 +369,7 @@ export class TradeOrderService {
       throw new BadRequestException('该品种暂不支持模拟账户交易');
     }
 
-    // duration_options 配置了可选到期时长时，下单时长必须命中配置档位（未配置保持 15-300 秒防呆）
+    // duration_options 配置了可选到期时长时，下单时长必须命中配置档位（未配置保持 15 秒–24 小时防呆）
     let durationOptions: number[] = [];
     try {
       const parsed = JSON.parse(setting?.durationOptions || '');
@@ -315,10 +383,65 @@ export class TradeOrderService {
       throw new BadRequestException('交易时长不在该品种可选范围内');
     }
 
+    // S0：行情 stale 期间拒绝开仓，避免用户在一个已经停更的价格上开单
+    try {
+      await this.settlementPrice.assertTradable(dto.stockCode);
+    } catch (error) {
+      if (error instanceof StalePriceError) {
+        throw new BadRequestException('该品种行情中断，暂不可下单，请稍后重试');
+      }
+      throw error;
+    }
+
     // 获取当前价格
     const currentPrice = await this.getCurrentPrice(dto.stockCode);
     if (!currentPrice) {
       throw new BadRequestException('无法获取当前价格');
+    }
+
+    // 条件单校验（限价/定时）：市价单跳过，保持旧客户端行为完全不变
+    const orderType = dto.orderType ?? OrderType.MARKET;
+    let triggerPrice: number | null = null;
+    let triggerTime: Date | null = null;
+    let expireAt: Date | null = null;
+
+    if (orderType !== OrderType.MARKET) {
+      await this.ensureConditionalQuota(userId, accountType, dto.stockCode);
+    }
+    if (orderType === OrderType.LIMIT) {
+      const price = Number(dto.triggerPrice);
+      if (!Number.isFinite(price) || price <= 0) {
+        throw new BadRequestException('请输入有效的触发价');
+      }
+      const deviation = Math.abs(price - currentPrice) / currentPrice;
+      const maxDeviation = this.resolveMaxDeviation(extra);
+      if (deviation > maxDeviation) {
+        throw new BadRequestException('触发价偏离当前价过大');
+      }
+      if (dto.tradeType === TradeType.BULL && price < currentPrice) {
+        throw new BadRequestException('看涨触发价不能低于当前价');
+      }
+      if (dto.tradeType === TradeType.BEAR && price > currentPrice) {
+        throw new BadRequestException('看跌触发价不能高于当前价');
+      }
+      triggerPrice = price;
+      const expireHours = this.resolveLimitExpireHours(extra);
+      expireAt = new Date(Date.now() + expireHours * 3600 * 1000);
+    }
+    if (orderType === OrderType.TIME) {
+      const rawTs = this.parseTriggerTime(dto.triggerTime);
+      const nowMs = Date.now();
+      // 分钟级：按所选分钟的整分（:00 秒）触发
+      const minuteTs = Math.floor(rawTs / 60000) * 60000;
+      if (!Number.isFinite(rawTs) || minuteTs <= nowMs) {
+        throw new BadRequestException('触发时间需晚于当前时间');
+      }
+      if (minuteTs > nowMs + 24 * 3600 * 1000) {
+        throw new BadRequestException('触发时间不能超过当前时间 24 小时');
+      }
+      triggerTime = new Date(minuteTs);
+      // 时间单兜底有效期：触发时刻 + 24h（正常在整分即触发，仅异常时兜底过期）
+      expireAt = new Date(minuteTs + 24 * 3600 * 1000);
     }
 
     // 记录下单时刻 USD/记账币种汇率（真实账户按记账币种，模拟账户 USD 固定 1）
@@ -346,13 +469,25 @@ export class TradeOrderService {
     }
 
     // 创建订单
+    const isMarket = orderType === OrderType.MARKET;
+    const now = new Date();
     const order = new TradeOrderEntity();
     order.userId = userId;
     order.accountType = accountType;
+    order.platform = this.resolveOrderPlatform(dto, headerPlatform);
     order.stockCode = dto.stockCode;
     order.stockName = dto.stockName || dto.stockCode;
     order.tradeType = dto.tradeType;
-    order.status = OrderStatus.OPEN;
+    order.orderType = orderType;
+    order.triggerPrice = triggerPrice;
+    order.triggerTime = triggerTime;
+    order.expireAt = expireAt;
+    order.triggeredAt = null;
+    order.cancelReason = null;
+    order.cancelledAt = null;
+    order.failReason = null;
+    // 市价单创建即开仓；条件单先进入待触发，资金创建时即冻结
+    order.status = isMarket ? OrderStatus.OPEN : OrderStatus.TRIGGER_PENDING;
     order.result = OrderResult.PENDING;
     order.investmentAmount = dto.investmentAmount;
     order.fundSource = fundSplit.fundSource;
@@ -362,15 +497,16 @@ export class TradeOrderService {
     // 赔率以服务端解析为准（基础赔率 payout_rate + extra_config.payoutTiers 分档），
     // 不采信客户端提交的 profitRate（旧逻辑直接落库客户端值，后台分档配置因此失效）
     order.profitRate = resolveProfitRate(setting, dto.investmentAmount);
-    order.openPrice = currentPrice;
+    order.openPrice = isMarket ? currentPrice : null;
     order.openRate = openRate;
     order.profitLoss = 0;
     order.durationSeconds = dto.durationSeconds;
-    order.openTime = new Date();
+    order.openTime = isMarket ? now : null;
     // 开仓点K线时间（行情源口径）：客户端在下单瞬间记录的 K 线点时间，服务端时钟 openTime 与行情源时间
-    // 可能存在秒级偏差，导致切页/刷新后开仓标识因 ±2s 匹配失败而消失；持久化该值用于精确恢复
-    order.entryChartTime = dto.entryChartTime != null ? Math.floor(dto.entryChartTime) : null;
-    order.expectedCloseTime = new Date(Date.now() + dto.durationSeconds * 1000);
+    // 可能存在秒级偏差，导致切页/刷新后开仓标识因 ±2s 匹配失败而消失；持久化该值用于精确恢复。
+    // 条件单在触发瞬间由服务端写入。
+    order.entryChartTime = isMarket && dto.entryChartTime != null ? Math.floor(dto.entryChartTime) : null;
+    order.expectedCloseTime = isMarket ? new Date(now.getTime() + dto.durationSeconds * 1000) : null;
 
     // 订单号：TR+yyyymmdd+8位随机，查库重试确保唯一
     order.orderNo = await generateUniqueBusinessNo('TR', async (no) => {
@@ -380,23 +516,445 @@ export class TradeOrderService {
 
     const savedOrder = await this.orderRepository.save(order);
 
-    // 注：开仓不再记录「开仓冻结」流水——资金流水只保留出入金与结算后的交易盈亏（盈利/亏损）
+    // 注：市价开仓不再记录「开仓冻结」流水——资金流水只保留出入金与结算后的交易盈亏（盈利/亏损）。
+    // 条件单例外：创建即占用资金但尚未形成持仓，写一条「条件单冻结」流水便于用户/后台追溯；
+    // 状态随订单生命周期迁移（撤单/过期/失败 → unfrozen，触发成功 → 备注改为已转持仓）。
+    if (!isMarket) {
+      try {
+        await this.accountService.recordFlow({
+          userId,
+          accountType,
+          flowType: FundFlowType.CONDITIONAL_FREEZE,
+          direction: FundFlowDirection.OUT,
+          amount: Number(dto.investmentAmount),
+          relatedNo: savedOrder.orderNo ?? `ORD${savedOrder.id}`,
+          status: 'frozen',
+          remark: `${dto.stockCode} 条件单冻结（${orderType === OrderType.LIMIT ? '限价' : '定时'}）`,
+        });
+      } catch (flowError) {
+        this.logger.warn(`条件单冻结流水记录失败: ${flowError?.message}`);
+      }
+    }
 
     this.logger.log(
-      `订单创建成功: ID=${savedOrder.id}, 用户=${userId}, 账户类型=${accountType}, 股票=${dto.stockCode}, 类型=${dto.tradeType}, 金额=${dto.investmentAmount}`,
+      `订单创建成功: ID=${savedOrder.id}, 用户=${userId}, 账户类型=${accountType}, 股票=${dto.stockCode}, 类型=${dto.tradeType}, 订单类型=${orderType}, 金额=${dto.investmentAmount}`,
     );
 
-    // T1：建仓成功推送（真实账户）
-    void this.notificationService.pushTradeOpened(savedOrder);
+    // T1：建仓成功推送（仅市价单；条件单在触发成功时推送）
+    if (isMarket) {
+      void this.notificationService.pushTradeOpened(savedOrder);
+    }
 
     return savedOrder;
+  }
+
+  // ── 条件单（限价/定时） ──
+
+  /**
+   * 下单端口解析：请求体显式值 > 客户端统一请求头 X-Client-Platform > unknown。
+   * 不再静默把缺失端口归类为 APP——旧前端（未上报）下单会被标记 unknown，
+   * 后台展示「未知」，避免 Web 单被误标为 APP 端。
+   */
+  private resolveOrderPlatform(dto: CreateOrderDto, headerPlatform?: string): OrderPlatform {
+    if (dto.platform === OrderPlatform.WEB || dto.platform === OrderPlatform.APP) {
+      return dto.platform;
+    }
+    const header = (headerPlatform || '').trim().toLowerCase();
+    if (header === OrderPlatform.WEB) return OrderPlatform.WEB;
+    if (header === OrderPlatform.APP) return OrderPlatform.APP;
+    return OrderPlatform.UNKNOWN;
+  }
+
+  /** 触发价最大偏离：默认 20%，可由品种 extra_config.triggerDeviation（0–1）覆盖 */
+  private resolveMaxDeviation(extra: Record<string, unknown>): number {
+    const configured = Number(extra['triggerDeviation']);
+    return Number.isFinite(configured) && configured > 0 && configured <= 1
+      ? configured
+      : CONDITIONAL_MAX_DEVIATION;
+  }
+
+  /** 限价单有效期：默认 24h，品种 extra_config.limitExpireHours 可覆盖（1–168h） */
+  private resolveLimitExpireHours(extra: Record<string, unknown>): number {
+    const configured = Number(extra['limitExpireHours']);
+    if (!Number.isFinite(configured) || configured <= 0) {
+      return CONDITIONAL_DEFAULT_EXPIRE_HOURS;
+    }
+    return Math.min(CONDITIONAL_MAX_EXPIRE_HOURS, Math.max(1, configured));
+  }
+
+  /** 触发时刻解析：unix 秒 / 毫秒 / ISO 字符串 → 毫秒时间戳（非法返回 NaN） */
+  private parseTriggerTime(value?: string | number): number {
+    if (value === null || value === undefined || value === '') return NaN;
+    if (typeof value === 'number') {
+      return value > 1e12 ? value : value * 1000;
+    }
+    const trimmed = String(value).trim();
+    const asNumber = Number(trimmed);
+    if (trimmed !== '' && Number.isFinite(asNumber)) {
+      return asNumber > 1e12 ? asNumber : asNumber * 1000;
+    }
+    return new Date(trimmed).getTime();
+  }
+
+  /** 条件单数量上限：单账号 + 品种待触发 ≤ 20 */
+  private async ensureConditionalQuota(
+    userId: number,
+    accountType: AccountType,
+    stockCode: string,
+  ): Promise<void> {
+    const count = await this.orderRepository.count({
+      where: { userId, accountType, stockCode, status: OrderStatus.TRIGGER_PENDING },
+    });
+    if (count >= CONDITIONAL_MAX_PER_SYMBOL) {
+      throw new BadRequestException('条件单数量已达上限，请先撤销部分订单');
+    }
+  }
+
+  /**
+   * 撤单（用户/管理员）：仅 trigger_pending 可撤；状态条件更新保证与触发任务并发时只有一方成功。
+   */
+  async cancelConditionalOrder(
+    orderId: number,
+    userId: number | undefined,
+    cancelReason: 'user' | 'admin' = 'user',
+    operator?: string,
+  ): Promise<TradeOrderEntity> {
+    const where = userId ? { id: orderId, userId } : { id: orderId };
+    const order = await this.orderRepository.findOne({ where });
+    if (!order) {
+      throw new NotFoundException('订单不存在');
+    }
+    if (order.status !== OrderStatus.TRIGGER_PENDING) {
+      throw new ConflictException('订单状态已变化，请刷新后重试');
+    }
+
+    const now = new Date();
+    const claim = await this.orderRepository
+      .createQueryBuilder()
+      .update()
+      .set({
+        status: OrderStatus.CANCELLED,
+        cancelReason,
+        cancelledAt: now,
+      })
+      .where('id = :id AND status = :status', { id: order.id, status: OrderStatus.TRIGGER_PENDING })
+      .execute();
+    if (claim.affected !== 1) {
+      throw new ConflictException('订单状态已变化，请刷新后重试');
+    }
+
+    await this.releaseConditionalFunds(order, 'cancelled').catch((error) =>
+      this.logger.error(`条件单解冻失败: ID=${order.id}, ${error?.message}`),
+    );
+
+    const saved = (await this.orderRepository.findOne({ where: { id: order.id } })) ?? order;
+    this.logger.log(
+      `条件单撤单成功: ID=${order.id}, 操作人=${cancelReason === 'admin' ? operator || 'admin' : 'user'}`,
+    );
+    void this.notificationService.pushConditionalClosed(saved, 'cancelled');
+    return saved;
+  }
+
+  /**
+   * 条件单资金全额解冻（真实出资 + 赠金出资），并把创建时写入的「条件单冻结」流水置为已解冻。
+   * 单条流水口径（与出金申请一致）：不额外记「解冻」流水，避免后台流入/流出合计双计。
+   */
+  private async releaseConditionalFunds(
+    order: TradeOrderEntity,
+    reason: 'cancelled' | 'expired' | 'failed',
+  ): Promise<void> {
+    await this.accountService.unfreezeForOrder(
+      order.userId,
+      Number(order.realCashPortion ?? order.investmentAmount),
+      Number(order.bonusPortion ?? 0),
+      order.accountType,
+    );
+    const reasonText = reason === 'cancelled' ? '已撤单' : reason === 'expired' ? '已过期' : '触发失败';
+    try {
+      await this.accountService.updateFlowStatus(
+        order.orderNo ?? `ORD${order.id}`,
+        'unfrozen',
+        `${order.stockCode} 条件单解冻（${reasonText}）`,
+      );
+    } catch (flowError) {
+      this.logger.warn(`条件单解冻流水更新失败: ${order.orderNo}, ${flowError?.message}`);
+    }
+  }
+
+  /** 用户待触发条件单（K 线标记 / 列表分组） */
+  async getUserConditionalOrders(
+    userId: number,
+    accountType: AccountType = AccountType.DEMO,
+    stockCode?: string,
+  ): Promise<TradeOrderEntity[]> {
+    const where: Record<string, unknown> = {
+      userId,
+      accountType,
+      status: OrderStatus.TRIGGER_PENDING,
+    };
+    if (stockCode) where.stockCode = stockCode;
+    return this.orderRepository.find({
+      where,
+      order: { createdAt: 'DESC' },
+    });
+  }
+
+  /** 用户待触发条件单数量（dashboard 角标） */
+  async countUserConditionalOrders(
+    userId: number,
+    accountType: AccountType = AccountType.DEMO,
+  ): Promise<number> {
+    return this.orderRepository.count({
+      where: { userId, accountType, status: OrderStatus.TRIGGER_PENDING },
+    });
+  }
+
+  /**
+   * 条件单触发任务：每秒扫描（进程内防重入 + Redis 分布式锁，多实例只触发一次）。
+   * 时间单：trigger_time <= now 即触发；限价单：按最新价比较触发价。
+   */
+  @Cron(CronExpression.EVERY_SECOND)
+  async processConditionalOrders(): Promise<void> {
+    if (this.conditionalTriggerRunning) {
+      return;
+    }
+    const lockKey = 'cron:trade-order:conditional';
+    if (!(await this.redisService.acquireLock(lockKey, 10))) {
+      return;
+    }
+    this.conditionalTriggerRunning = true;
+
+    try {
+      const now = new Date();
+      const timeOrders = await this.orderRepository
+        .createQueryBuilder('order')
+        .where('order.status = :status', { status: OrderStatus.TRIGGER_PENDING })
+        .andWhere('order.orderType = :orderType', { orderType: OrderType.TIME })
+        .andWhere('order.triggerTime <= :now', { now })
+        .orderBy('order.triggerTime', 'ASC')
+        .take(CONDITIONAL_SCAN_BATCH)
+        .getMany();
+
+      if (timeOrders.length > 0) {
+        for (const order of timeOrders) {
+          await this.tryTriggerConditional(order);
+        }
+      }
+
+      const limitOrders = await this.orderRepository
+        .createQueryBuilder('order')
+        .where('order.status = :status', { status: OrderStatus.TRIGGER_PENDING })
+        .andWhere('order.orderType = :orderType', { orderType: OrderType.LIMIT })
+        .orderBy('order.createdAt', 'ASC')
+        .take(CONDITIONAL_SCAN_BATCH)
+        .getMany();
+
+      if (limitOrders.length > 0) {
+        const priceCache = new Map<string, number | null>();
+        for (const order of limitOrders) {
+          let price = priceCache.get(order.stockCode);
+          if (price === undefined) {
+            price = await this.getCurrentPrice(order.stockCode);
+            priceCache.set(order.stockCode, price);
+          }
+          if (price === null) continue;
+          const triggerPrice = Number(order.triggerPrice);
+          if (!Number.isFinite(triggerPrice) || triggerPrice <= 0) continue;
+          const hit =
+            order.tradeType === TradeType.BULL
+              ? price >= triggerPrice
+              : price <= triggerPrice;
+          if (!hit) continue;
+          await this.tryTriggerConditional(order, price);
+        }
+      }
+    } catch (error) {
+      this.logger.error(`条件单触发任务异常: ${error?.message}`);
+    } finally {
+      this.conditionalTriggerRunning = false;
+      await this.redisService.releaseLock(lockKey);
+    }
+  }
+
+  /**
+   * 单个条件单触发：复核品种/禁交易/休市/行情新鲜/无同品种持仓 → 原子状态迁移 → 推送。
+   * 休市/行情 stale/已有持仓：本轮跳过，保持待触发，下一轮继续；品种下架/禁交易：转失败并解冻。
+   */
+  private async tryTriggerConditional(
+    order: TradeOrderEntity,
+    knownPrice?: number | null,
+  ): Promise<void> {
+    const price = knownPrice ?? (await this.getCurrentPrice(order.stockCode));
+    if (price === null) return;
+
+    // 品种下架 → 触发失败
+    const product = await this.productRepository.findOne({
+      where: { code: order.stockCode },
+      select: ['id', 'code', 'isActive'],
+    });
+    if (!product || !product.isActive) {
+      await this.failConditionalOrder(order, 'product_inactive');
+      return;
+    }
+
+    // 真实账户禁交易 → 触发失败（与下单口径一致，模拟账户不受影响）
+    if (order.accountType === AccountType.REAL) {
+      const user = await this.dataSource.getRepository(UserEntity).findOne({ where: { id: order.userId } });
+      if (user && Number(user.tradeBanStatus) === 1) {
+        await this.failConditionalOrder(order, 'trade_banned');
+        return;
+      }
+    }
+
+    // 休市：跳过本轮，保持待触发
+    try {
+      await this.ensureMarketOpen(order.stockCode);
+    } catch {
+      return;
+    }
+
+    // 行情 stale：跳过本轮，恢复后自动触发（PRD AC-30）
+    try {
+      await this.settlementPrice.assertTradable(order.stockCode);
+    } catch (error) {
+      if (error instanceof StalePriceError) return;
+      throw error;
+    }
+
+    // 同品种已有进行中持仓：顺延重试，避免并发开出两笔
+    const existing = await this.orderRepository.findOne({
+      where: {
+        userId: order.userId,
+        accountType: order.accountType,
+        stockCode: order.stockCode,
+        status: OrderStatus.OPEN,
+      },
+    });
+    if (existing) return;
+
+    const now = new Date();
+    // 成交价 = 触发瞬间最新价；条件更新确保与撤单并发时只成功一次
+    const claim = await this.orderRepository
+      .createQueryBuilder()
+      .update()
+      .set({
+        status: OrderStatus.OPEN,
+        openPrice: price,
+        openTime: now,
+        triggeredAt: now,
+        expectedCloseTime: new Date(now.getTime() + Number(order.durationSeconds) * 1000),
+        entryChartTime: Math.floor(now.getTime() / 1000),
+        settleStatus: 'pending',
+      })
+      .where('id = :id AND status = :status', { id: order.id, status: OrderStatus.TRIGGER_PENDING })
+      .execute();
+    if (claim.affected !== 1) {
+      // 已被用户撤单或其他实例处理
+      return;
+    }
+
+    const saved = await this.orderRepository.findOne({ where: { id: order.id } });
+    if (!saved) return;
+    // 冻结流水补充「已触发」说明：资金仍为占用（转为持仓冻结），状态不迁移为解冻
+    try {
+      await this.accountService.updateFlowStatus(
+        saved.orderNo ?? `ORD${saved.id}`,
+        'frozen',
+        `${saved.stockCode} 条件单已触发，资金转为持仓冻结`,
+      );
+    } catch (flowError) {
+      this.logger.warn(`条件单触发流水更新失败: ${saved.orderNo}, ${flowError?.message}`);
+    }
+    this.logger.log(
+      `条件单触发成功: ID=${order.id}, 类型=${order.orderType}, 股票=${order.stockCode}, 开仓价=${price}`,
+    );
+    // 触发即开仓：复用建仓推送（真实账户）
+    void this.notificationService.pushTradeOpened(saved);
+  }
+
+  /** 触发失败：原子迁移到 failed → 全额解冻 → 推送 */
+  private async failConditionalOrder(order: TradeOrderEntity, reason: string): Promise<void> {
+    const claim = await this.orderRepository
+      .createQueryBuilder()
+      .update()
+      .set({
+        status: OrderStatus.FAILED,
+        failReason: reason,
+        cancelledAt: new Date(),
+      })
+      .where('id = :id AND status = :status', { id: order.id, status: OrderStatus.TRIGGER_PENDING })
+      .execute();
+    if (claim.affected !== 1) return;
+
+    await this.releaseConditionalFunds(order, 'failed').catch((error) =>
+      this.logger.error(`条件单失败解冻失败: ID=${order.id}, ${error?.message}`),
+    );
+    this.logger.warn(`条件单触发失败: ID=${order.id}, 原因=${reason}`);
+    const saved = (await this.orderRepository.findOne({ where: { id: order.id } })) ?? order;
+    void this.notificationService.pushConditionalClosed(saved, 'failed');
+  }
+
+  /**
+   * 条件单过期任务：每 10 秒扫描 expire_at <= now 的待触发单 → expired + 全额解冻 + 推送。
+   * 时间单正常在整分触发，expire_at 仅作异常兜底（trigger_time + 24h）。
+   */
+  @Cron(CronExpression.EVERY_10_SECONDS)
+  async autoExpireConditionalOrders(): Promise<void> {
+    const lockKey = 'cron:trade-order:conditional-expire';
+    if (!(await this.redisService.acquireLock(lockKey, 20))) {
+      return;
+    }
+    try {
+      const now = new Date();
+      const expired = await this.orderRepository
+        .createQueryBuilder('order')
+        .where('order.status = :status', { status: OrderStatus.TRIGGER_PENDING })
+        .andWhere('order.expireAt IS NOT NULL')
+        .andWhere('order.expireAt <= :now', { now })
+        .orderBy('order.expireAt', 'ASC')
+        .take(CONDITIONAL_SCAN_BATCH)
+        .getMany();
+
+      for (const order of expired) {
+        const claim = await this.orderRepository
+          .createQueryBuilder()
+          .update()
+          .set({
+            status: OrderStatus.EXPIRED,
+            cancelReason: 'expired',
+            cancelledAt: new Date(),
+          })
+          .where('id = :id AND status = :status', { id: order.id, status: OrderStatus.TRIGGER_PENDING })
+          .execute();
+        if (claim.affected !== 1) continue;
+
+        await this.releaseConditionalFunds(order, 'expired').catch((error) =>
+          this.logger.error(`条件单过期解冻失败: ID=${order.id}, ${error?.message}`),
+        );
+        this.logger.log(`条件单已过期: ID=${order.id}`);
+        const saved = (await this.orderRepository.findOne({ where: { id: order.id } })) ?? order;
+        void this.notificationService.pushConditionalClosed(saved, 'expired');
+      }
+    } catch (error) {
+      this.logger.error(`条件单过期任务异常: ${error?.message}`);
+    } finally {
+      await this.redisService.releaseLock(lockKey);
+    }
   }
 
   /**
    * 平仓订单
    */
   async closeOrder(orderId: number, userId: number): Promise<TradeOrderEntity> {
-    return this.closeOrderInternal(orderId, userId, false);
+    try {
+      return await this.closeOrderInternal(orderId, userId, false);
+    } catch (error) {
+      // 行情中断时给用户明确提示，而不是 500
+      if (error instanceof StalePriceError) {
+        throw new BadRequestException('该品种行情中断，暂时无法平仓，请稍后重试');
+      }
+      throw error;
+    }
   }
 
   private async closeOrderInternal(
@@ -429,8 +987,11 @@ export class TradeOrderService {
       throw new BadRequestException('订单尚未到期，请等待倒计时结束');
     }
 
-    // 获取平仓价格（人工结算使用管理员核定价格，自动结算取行情价）
-    const closePrice = closePriceOverride ?? (await this.getCurrentPrice(order.stockCode));
+    // 获取平仓价格（人工结算使用管理员核定价格，自动结算取权威行情价）
+    // 严格模式：只认 tick_state 中 live 且 3 秒内接收的价格；不满足则抛 StalePriceError（不是 5xx）
+    const settlement =
+      closePriceOverride === undefined ? await this.resolveSettlementQuote(order) : null;
+    const closePrice = closePriceOverride ?? settlement?.price;
     if (!closePrice) {
       throw new BadRequestException('无法获取平仓价格');
     }
@@ -473,6 +1034,14 @@ export class TradeOrderService {
       if (closePriceOverride !== undefined) {
         order.manualSettled = true;
         order.remark = remark || '人工结算';
+      }
+
+      // 结算取价留痕：记录本次结算用的是哪一任采集者的哪条原始价格
+      if (settlement) {
+        order.settleStatus = 'settled';
+        order.settleReason = null;
+        order.settlePriceRaw = settlement.priceRaw;
+        order.settleEpoch = settlement.epoch;
       }
 
       // 出资拆分：存量订单（拆分字段为 NULL）回退为全额真实出资，行为不变
@@ -671,6 +1240,14 @@ export class TradeOrderService {
     page: number = 1,
     limit: number = 50,
     accountType: AccountType = AccountType.DEMO,
+    filters?: {
+      status?: OrderStatus;
+      symbol?: string;
+      startTime?: Date;
+      endTime?: Date;
+      tradeType?: 'bull' | 'bear';
+      pnl?: 'win' | 'loss';
+    },
   ): Promise<{ items: TradeOrderEntity[]; total: number; page: number; limit: number }> {
     const safeLimit = Math.min(Math.max(Number(limit) || 50, 1), MAX_USER_ORDER_LIMIT);
     const safePage = Math.max(Number(page) || 1, 1);
@@ -681,6 +1258,34 @@ export class TradeOrderService {
       .orderBy('order.createdAt', 'DESC')
       .skip((safePage - 1) * safeLimit)
       .take(safeLimit);
+    if (filters?.status) {
+      query.andWhere('order.status = :status', { status: filters.status });
+    } else {
+      // 用户端历史列表默认排除「待触发 / 持仓中」：两类分别由待触发区与持仓列表承载，
+      // 避免「加载更多」分页把它们混入已结算历史造成重复展示
+      query.andWhere('order.status NOT IN (:...excludedStatuses)', {
+        excludedStatuses: [OrderStatus.TRIGGER_PENDING, OrderStatus.OPEN],
+      });
+    }
+    if (filters?.symbol) {
+      query.andWhere('(order.stockCode LIKE :symbol OR order.stockName LIKE :symbol)', {
+        symbol: `%${filters.symbol}%`,
+      });
+    }
+    if (filters?.startTime && !Number.isNaN(filters.startTime.getTime())) {
+      query.andWhere('order.createdAt >= :startTime', { startTime: filters.startTime });
+    }
+    if (filters?.endTime && !Number.isNaN(filters.endTime.getTime())) {
+      query.andWhere('order.createdAt <= :endTime', { endTime: filters.endTime });
+    }
+    if (filters?.tradeType) {
+      query.andWhere('order.tradeType = :tradeType', { tradeType: filters.tradeType });
+    }
+    if (filters?.pnl === 'win') {
+      query.andWhere('order.profitLoss > 0');
+    } else if (filters?.pnl === 'loss') {
+      query.andWhere('order.profitLoss < 0');
+    }
     const [items, total] = await query.getManyAndCount();
     return { items, total, page: safePage, limit: safeLimit };
   }
@@ -761,7 +1366,10 @@ export class TradeOrderService {
    * 获取用户交易统计
    */
   async getUserStats(userId: number, accountType: AccountType = AccountType.DEMO): Promise<{
+    /** 已开仓订单数（open + closed），与「今日交易笔数」「胜率」同口径 */
     totalOrders: number;
+    /** 待触发条件单数（限价/定时），与 totalOrders 拆开展示 */
+    conditionalOrders: number;
     openOrders: number;
     closedOrders: number;
     winOrders: number;
@@ -771,13 +1379,22 @@ export class TradeOrderService {
     totalLoss: number;
     netProfit: number;
     todayProfitLoss: number;
+    /** 按品种类型聚合的订单占比（用于交易品种类型分析） */
+    typeBreakdown: Array<{ type: string; orders: number; netProfit: number }>;
   }> {
     // 「今日」按用户所选国家时区的交易日（本地 00:00–24:00）计算，跨过 24:00 归入下一交易日
     const { start, end } = await this.getUserTradingDayRange(userId);
 
     const raw = await this.orderRepository
       .createQueryBuilder('order')
-      .select('COUNT(*)', 'totalOrders')
+      .select(
+        'SUM(CASE WHEN order.status IN (:...openedStatuses) THEN 1 ELSE 0 END)',
+        'totalOrders',
+      )
+      .addSelect(
+        'SUM(CASE WHEN order.status = :pendingStatus THEN 1 ELSE 0 END)',
+        'conditionalOrders',
+      )
       .addSelect(
         'SUM(CASE WHEN order.status = :openStatus THEN 1 ELSE 0 END)',
         'openOrders',
@@ -809,6 +1426,10 @@ export class TradeOrderService {
       .where('order.userId = :userId', { userId })
       .andWhere('order.accountType = :accountType', { accountType })
       .setParameters({
+        // 总订单数只统计已开仓（open/closed）：待触发条件单由 conditionalCount 单独展示，
+        // 与「今日交易笔数」「胜率」等口径保持一致
+        openedStatuses: [OrderStatus.OPEN, OrderStatus.CLOSED],
+        pendingStatus: OrderStatus.TRIGGER_PENDING,
         openStatus: OrderStatus.OPEN,
         closedStatus: OrderStatus.CLOSED,
         winResult: OrderResult.WIN,
@@ -819,6 +1440,7 @@ export class TradeOrderService {
       .getRawOne();
 
     const totalOrders = Number(raw?.totalOrders || 0);
+    const conditionalOrders = Number(raw?.conditionalOrders || 0);
     const openOrders = Number(raw?.openOrders || 0);
     const closedOrders = Number(raw?.closedOrders || 0);
     const winOrders = Number(raw?.winOrders || 0);
@@ -830,8 +1452,43 @@ export class TradeOrderService {
     const netProfit = totalProfit - totalLoss;
     const todayProfitLoss = Number(raw?.todayProfitLoss || 0);
 
+    // 按品种聚合订单量，再映射到后台品种类型（股票/指数/商品/Crypto/外汇）
+    const codeRows = await this.orderRepository
+      .createQueryBuilder('order')
+      .select('order.stockCode', 'code')
+      .addSelect('COUNT(*)', 'orders')
+      .addSelect(
+        'SUM(CASE WHEN order.status = :closedStatus THEN order.profitLoss ELSE 0 END)',
+        'netProfit',
+      )
+      .where('order.userId = :userId', { userId })
+      .andWhere('order.accountType = :accountType', { accountType })
+      // 品种占比与 totalOrders 同口径：只统计已开仓（open/closed），待触发条件单不计入
+      .andWhere('order.status IN (:...openedStatuses)', {
+        openedStatuses: [OrderStatus.OPEN, OrderStatus.CLOSED],
+      })
+      .groupBy('order.stockCode')
+      .setParameters({ closedStatus: OrderStatus.CLOSED })
+      .getRawMany<{ code: string; orders: string; netProfit: string }>();
+
+    const codes = codeRows.map((row) => row.code).filter(Boolean);
+    const products = codes.length
+      ? await this.productRepository.find({ where: { code: In(codes) }, select: ['code', 'type'] })
+      : [];
+    const typeByCode = new Map(products.map((product) => [product.code, product.type]));
+    const buckets = new Map<string, { type: string; orders: number; netProfit: number }>();
+    codeRows.forEach((row) => {
+      const type = typeByCode.get(row.code) || '其他';
+      const bucket = buckets.get(type) ?? { type, orders: 0, netProfit: 0 };
+      bucket.orders += Number(row.orders || 0);
+      bucket.netProfit += Number(row.netProfit || 0);
+      buckets.set(type, bucket);
+    });
+    const typeBreakdown = [...buckets.values()].sort((a, b) => b.orders - a.orders);
+
     return {
       totalOrders,
+      conditionalOrders,
       openOrders,
       closedOrders,
       winOrders,
@@ -841,6 +1498,7 @@ export class TradeOrderService {
       totalLoss,
       netProfit,
       todayProfitLoss,
+      typeBreakdown,
     };
   }
 
@@ -893,11 +1551,12 @@ export class TradeOrderService {
     try {
       const now = new Date();
 
-      // 查找所有到期的订单
+      // 查找所有到期的订单（stale_pending 由结算重试队列接管，避免每秒重复入队）
       const expiredOrders = await this.orderRepository
         .createQueryBuilder('order')
         .where('order.status = :status', { status: OrderStatus.OPEN })
         .andWhere('order.expectedCloseTime <= :now', { now })
+        .andWhere('order.settleStatus <> :stalePending', { stalePending: 'stale_pending' })
         .orderBy('order.expectedCloseTime', 'ASC')
         .take(AUTO_CLOSE_BATCH_SIZE)
         .getMany();
@@ -917,6 +1576,11 @@ export class TradeOrderService {
         try {
           await this.closeOrderInternal(order.id);
         } catch (error) {
+          // 严格模式下行情 stale：订单挂起并进入重试队列，不计入「断链未结算」告警
+          if (error instanceof StalePriceError && this.settlementPrice.isStrict()) {
+            await this.markStalePending(order, error.reason);
+            continue;
+          }
           this.logger.error(
             `自动平仓失败: 订单ID=${order.id}, 错误=${error.message}`,
           );
@@ -953,6 +1617,107 @@ export class TradeOrderService {
   }
 
   /**
+   * 行情 stale 导致无法结算：订单挂起 + 入重试队列（不产生盈亏、不抛 5xx）
+   */
+  private async markStalePending(order: TradeOrderEntity, reason: string): Promise<void> {
+    await this.orderRepository.update(order.id, {
+      settleStatus: 'stale_pending',
+      settleReason: reason,
+    });
+    await this.enqueueSettleRetry(order.id, 0);
+    this.logger.warn(`订单行情 stale 挂起: ID=${order.id}, 代码=${order.stockCode}, 原因=${reason}`);
+  }
+
+  private settleAttemptKey(orderId: number): string {
+    return `settle:retry:attempt:${orderId}`;
+  }
+
+  private async enqueueSettleRetry(orderId: number, attempt: number): Promise<void> {
+    const delay = SETTLE_RETRY_DELAYS_MS[Math.min(attempt, SETTLE_RETRY_DELAYS_MS.length - 1)];
+    await this.redisService.set(this.settleAttemptKey(orderId), String(attempt), 3600);
+    await this.redisService
+      .getClient()
+      .zadd(SETTLE_RETRY_QUEUE_KEY, Date.now() + delay, String(orderId));
+  }
+
+  private async cleanupSettleRetry(orderId: number): Promise<void> {
+    await this.redisService.getClient().zrem(SETTLE_RETRY_QUEUE_KEY, String(orderId));
+    await this.redisService.del(this.settleAttemptKey(orderId));
+  }
+
+  /**
+   * 定时任务：stale_pending 订单重试结算
+   * 5s / 15s / 45s 三次仍拿不到有效行情 → settle_status=manual 并 P0 告警，转入人工结算
+   */
+  @Cron(CronExpression.EVERY_5_SECONDS)
+  async processSettleRetries(): Promise<void> {
+    const lockKey = 'cron:trade-order:settle-retry';
+    if (!(await this.redisService.acquireLock(lockKey, 30))) {
+      return;
+    }
+
+    try {
+      const client = this.redisService.getClient();
+      const due = await client.zrangebyscore(SETTLE_RETRY_QUEUE_KEY, '-inf', Date.now(), 'LIMIT', 0, 50);
+      if (!due.length) {
+        return;
+      }
+
+      for (const idStr of due) {
+        const orderId = Number(idStr);
+        await client.zrem(SETTLE_RETRY_QUEUE_KEY, idStr);
+
+        const order = await this.orderRepository.findOne({ where: { id: orderId } });
+        if (!order || order.status !== OrderStatus.OPEN) {
+          await this.cleanupSettleRetry(orderId);
+          continue;
+        }
+
+        const attempt = Number(await this.redisService.get(this.settleAttemptKey(orderId))) || 0;
+        try {
+          await this.closeOrderInternal(orderId);
+          await this.cleanupSettleRetry(orderId);
+          this.logger.log(`stale_pending 订单重试结算成功: ID=${orderId}，第 ${attempt + 1} 次`);
+        } catch (error) {
+          const reason = error instanceof StalePriceError ? error.reason : 'error';
+          const next = attempt + 1;
+          if (next >= SETTLE_RETRY_DELAYS_MS.length) {
+            await this.orderRepository.update(orderId, {
+              settleStatus: 'manual',
+              settleReason: reason,
+            });
+            await this.cleanupSettleRetry(orderId);
+            void this.staffAlert.emit({
+              module: 'orders',
+              eventType: 'orders.stale',
+              level: 'P0',
+              title: '订单转人工结算',
+              summary: `订单 ${order.orderNo || orderId} 连续 ${next} 次重试仍无法取得有效行情（${reason}），已转人工结算`,
+              payload: {
+                orderId,
+                orderNo: order.orderNo,
+                stockCode: order.stockCode,
+                reason,
+                attempts: next,
+              },
+              dedupKey: `orders:settle-manual:${orderId}`,
+              deepLink: '/order-management',
+              occurredAt: new Date(),
+              mentionRoles: [],
+            });
+          } else {
+            await this.enqueueSettleRetry(orderId, next);
+          }
+        }
+      }
+    } catch (error) {
+      this.logger.error(`结算重试任务失败: ${error.message}`);
+    } finally {
+      await this.redisService.releaseLock(lockKey);
+    }
+  }
+
+  /**
    * 管理员：获取所有订单（分页，支持按用户过滤）
    */
   async getAllOrdersWithPagination(
@@ -962,6 +1727,7 @@ export class TradeOrderService {
     accountType?: AccountType,
     search?: string,
     userId?: number,
+    orderType?: OrderType,
   ): Promise<{
     orders: AdminOrderWithDisplayCurrency[];
     total: number;
@@ -988,6 +1754,10 @@ export class TradeOrderService {
 
     if (status) {
       query.andWhere('order.status = :status', { status });
+    }
+
+    if (orderType) {
+      query.andWhere('order.orderType = :orderType', { orderType });
     }
 
     if (search) {
@@ -1113,7 +1883,10 @@ export class TradeOrderService {
    * 管理员：获取全局统计
    */
   async getGlobalStats(accountType?: AccountType): Promise<{
+    /** 已开仓订单数（open + closed）：与用户统计同口径，不含待触发/已撤销/已失效 */
     totalOrders: number;
+    /** 待触发条件单数（限价/定时） */
+    conditionalOrders: number;
     openOrders: number;
     winOrders: number;
     lossOrders: number;
@@ -1122,7 +1895,14 @@ export class TradeOrderService {
   }> {
     const query = this.orderRepository
       .createQueryBuilder('order')
-      .select('COUNT(*)', 'totalOrders')
+      .select(
+        'SUM(CASE WHEN order.status IN (:...openedStatuses) THEN 1 ELSE 0 END)',
+        'totalOrders',
+      )
+      .addSelect(
+        'SUM(CASE WHEN order.status = :pendingStatus THEN 1 ELSE 0 END)',
+        'conditionalOrders',
+      )
       .addSelect(
         'SUM(CASE WHEN order.status = :openStatus THEN 1 ELSE 0 END)',
         'openOrders',
@@ -1144,6 +1924,8 @@ export class TradeOrderService {
         'totalLoss',
       )
       .setParameters({
+        openedStatuses: [OrderStatus.OPEN, OrderStatus.CLOSED],
+        pendingStatus: OrderStatus.TRIGGER_PENDING,
         openStatus: OrderStatus.OPEN,
         winResult: OrderResult.WIN,
         lossResult: OrderResult.LOSS,
@@ -1157,12 +1939,38 @@ export class TradeOrderService {
 
     return {
       totalOrders: Number(raw?.totalOrders || 0),
+      conditionalOrders: Number(raw?.conditionalOrders || 0),
       openOrders: Number(raw?.openOrders || 0),
       winOrders: Number(raw?.winOrders || 0),
       lossOrders: Number(raw?.lossOrders || 0),
       totalProfit: Number(raw?.totalProfit || 0),
       totalLoss: Math.abs(Number(raw?.totalLoss || 0)),
     };
+  }
+
+  /**
+   * 结算取价（S0）：严格模式走行情权威状态表，非严格模式保留旧 Redis 展示缓存路径
+   */
+  private async resolveSettlementQuote(order: TradeOrderEntity): Promise<{
+    price: number;
+    priceRaw: string;
+    epoch: number | null;
+  }> {
+    const expiryMs = order.expectedCloseTime
+      ? new Date(order.expectedCloseTime).getTime()
+      : Date.now();
+
+    if (this.settlementPrice.isStrict()) {
+      const quote = await this.settlementPrice.resolve(order.stockCode, expiryMs);
+      return { price: quote.price, priceRaw: quote.priceRaw, epoch: quote.epoch };
+    }
+
+    // 旧行为：读 Redis 展示缓存（展示停更时可能取到旧价，因此仅作为回滚开关）
+    const legacyPrice = await this.getCurrentPrice(order.stockCode);
+    if (!legacyPrice) {
+      throw new StalePriceError(order.stockCode, 'missing');
+    }
+    return { price: legacyPrice, priceRaw: String(legacyPrice), epoch: null };
   }
 
   /**

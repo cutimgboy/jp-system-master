@@ -21,6 +21,7 @@ export enum FundFlowType {
   TRADE_WIN = 'trade_win', // 交易盈利入账
   TRADE_LOSS = 'trade_loss', // 交易亏损扣除
   TRADE_DRAW = 'trade_draw', // 【已停用】持平结算不再写流水，仅保留枚举兼容历史解析
+  CONDITIONAL_FREEZE = 'conditional_freeze', // 条件单冻结：限价/定时单创建即占用资金；撤单/过期/失败置 unfrozen，触发后备注改为已转持仓
   BONUS = 'bonus', // 赠金
   INVITE_REWARD = 'invite_reward', // 邀请好友档位奖励
   REBATE = 'rebate', // 交易返佣发放（冲正为出账）
